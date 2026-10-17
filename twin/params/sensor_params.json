@@ -1,0 +1,52 @@
+{
+  "air_temp": [
+    79.94723343723012,
+    0.0066156802912799885
+  ],
+  "oil_pressure": 59.23686158401184,
+  "fuel_pressure": [
+    43.89790847579064,
+    -0.021328921215321317
+  ],
+  "battery_v": 26.081629629629628,
+  "noise_sd": {
+    "Exhaust_Temp": 11.815550970845013,
+    "Water_Temp": 1.8752680912743165,
+    "Oil_Temp": 3.3210199597309042,
+    "Air_Temp": 1.9661517190809632,
+    "Oil_Pressure": 3.9584606335662214,
+    "Fuel_Pressure": 1.1484897182453906,
+    "Battery_Voltage": 0.15056170625124768,
+    "Amperage": 16.75839896172241,
+    "Frequency": 0.05200671929021348,
+    "RPM": 1.134813130047626
+  },
+  "offset_sd": {
+    "Exhaust_Temp": 13.597904923015372,
+    "Water_Temp": 2.859090619393403,
+    "Oil_Temp": 2.846859624270391,
+    "Air_Temp": 2.4756333998728026,
+    "Oil_Pressure": 4.137945140362654,
+    "Fuel_Pressure": 0.7661876217117206,
+    "Battery_Voltage": 0.4952627822560767,
+    "Amperage": 1.99615534066687,
+    "Frequency": 0.02391848638860384,
+    "RPM": 0.4819054548285287
+  },
+  "step": {
+    "Exhaust_Temp": 5,
+    "Water_Temp": 1,
+    "Oil_Temp": 1,
+    "Air_Temp": 1,
+    "Oil_Pressure": 1,
+    "Fuel_Pressure": 1,
+    "Battery_Voltage": 0.1,
+    "Amperage": 1,
+    "Frequency": 0.1,
+    "RPM": 1
+  },
+  "gauge_exhaust_b_range": [
+    0.08640554568442502,
+    0.5627956242726014
+  ]
+}

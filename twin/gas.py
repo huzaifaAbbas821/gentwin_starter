@@ -74,3 +74,38 @@ def exhaust_heat_per_kg(air_fuel_ratio, T_k, n=120):
 def air_mass_flow(m3_per_min, T_k=T_REF_K, p_kpa=100.0):
     """Air volume flow at the inlet (m3/min) -> kg/s."""
     return m3_per_min / 60.0 * p_kpa / (0.287058 * T_k)
+
+
+# ---- fast, vectorised version for large simulations (fault dataset) ----
+_AFR_GRID = np.geomspace(14.0, 400.0, 80)
+_T_GRID = np.arange(T_REF_K, 1600.0, 2.0)
+_H_TABLE = None
+
+
+def _h_table():
+    """Heat per kg above 25 C, tabulated over air-fuel ratio x temperature."""
+    global _H_TABLE
+    if _H_TABLE is None:
+        tab = np.empty((len(_AFR_GRID), len(_T_GRID)))
+        for i, afr in enumerate(_AFR_GRID):
+            cp = cp_exhaust(afr, _T_GRID)
+            tab[i] = np.concatenate([[0.0], np.cumsum(0.5 * (cp[1:] + cp[:-1]) * np.diff(_T_GRID))])
+        _H_TABLE = tab
+    return _H_TABLE
+
+
+def exhaust_temp_fast(heat_kj_per_kg, air_fuel_ratio):
+    """Inverse of exhaust_heat_per_kg for arrays: temperature (K) whose heat above 25 C equals heat_kj_per_kg."""
+    h = np.asarray(heat_kj_per_kg, dtype=float)
+    afr = np.clip(np.asarray(air_fuel_ratio, dtype=float), _AFR_GRID[0], _AFR_GRID[-1])
+    h, afr = np.broadcast_arrays(h, afr)
+    tab = _h_table()
+    j = np.clip(np.searchsorted(_AFR_GRID, afr) - 1, 0, len(_AFR_GRID) - 2)
+    w = (np.log(afr) - np.log(_AFR_GRID[j])) / (np.log(_AFR_GRID[j + 1]) - np.log(_AFR_GRID[j]))
+    out = np.empty(h.shape)
+    for k in np.unique(j):
+        m = j == k
+        t_lo = np.interp(h[m], tab[k], _T_GRID)
+        t_hi = np.interp(h[m], tab[k + 1], _T_GRID)
+        out[m] = (1 - w[m]) * t_lo + w[m] * t_hi
+    return out

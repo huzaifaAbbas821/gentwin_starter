@@ -356,10 +356,39 @@ These targets were set for this module because the proposal did not give numeric
 
 Modules 1–4 give, for any load, fuel, heat flows, gas and gauge temperatures and electrical readings, each checked against Caterpillar data or the ARC Gloria logs. `twin/simulate.py` returns them in the logbook's own column names.
 
-## Next: fault injection and the labelled dataset
+## Faults and labelled dataset (first version done)
 
-1. Fault library: change physical parameters of the twin (air filter → air flow; injector → combustion efficiency; turbine → air flow and exhaust heat; aftercooler fouling → charge-air temperature; coolant pump / heat exchanger → thermostat gain; oil cooler → oil-cooler resistance; governor → droop; sensor faults → gauge offsets and stuck readings), each at several severities.
-2. Sensor layer: add reading noise and resolution matching the logbook (exhaust in 5–10 °C steps, coolant and oil in 1 °C steps, current scatter about 11 A).
-3. Load profiles from the real ARC Gloria kW series, so the synthetic data follow real operating patterns.
-4. L3 check: fault directions and sizes against Aalto (air filter clogging at 60% load first).
-5. Detectability: which faults the ARC sensors can see (exhaust gauge slope 0.086 and the 0.45 sensitivity case).
+Code: `twin/faults.py` (fault library, sensor layer), `scripts/07_faults_check.py` (checks), `scripts/08_generate_dataset.py` (dataset). Parameters: `twin/params/sensor_params.json`. Results: `data/processed/fault_detectability.csv`, `docs/figures/faults_detectability.png`, `docs/figures/dataset_examples.png`, `data/synthetic/gentwin_dataset.csv` (not in Git; fixed seed 2026).
+
+**Fault library.** Each fault changes one physical part of the twin; severity s runs 0 → 1, and the twin's physics decides what each sensor shows. Health class: s = 0 Normal, < 1/3 Warning, < 2/3 High, ≥ 2/3 Critical. The s = 1 ends of the scales are engineering assumptions, listed in `FAULTS` in `twin/faults.py`:
+
+| Code | Fault | What changes (s = 0 → 1) |
+|---|---|---|
+| AF | Air filter clogging | inlet restriction 0 → 6 kPa (less air, extra pumping loss) |
+| INJ | Injector wear | combustion efficiency 0 → 8% lower (more fuel, more exhaust heat) |
+| TC | Turbocharger degradation | air flow 0 → 15% lower, up to 3 kW pumping loss |
+| CAC | Charge-air cooler fouling | cooler loses 0 → 100% of its cooling (hotter, thinner charge air) |
+| COOL | Cooling system degradation | pump / heat-exchanger capacity 0 → 90% lower |
+| OILC | Oil cooler fouling | oil-cooler resistance 0 → 200% higher |
+| OILP | Lube oil pressure loss | oil pressure 0 → 60% lower |
+| FUELF | Fuel filter clogging | fuel supply pressure 0 → 50% lower |
+| BATT | Battery charging failure | battery voltage 0 → 3.5 V lower |
+| SENS | Gauge drift | exhaust 0 → +40 °C, or coolant / oil 0 → +12 °C |
+
+**Sensor layer (from the logbook).** Remaining signals tuned on port 2021: charge air 79.9 + 0.007 × kW °C, oil pressure 59.2 psi, fuel pressure 43.9 − 0.021 × kW psi, battery 26.1 V. Reading noise from port 2021 residuals (rounding removed): exhaust 11.8 °C, coolant 1.9, oil 3.3, charge air 2.0, oil pressure 4.0 psi, fuel pressure 1.2 psi, battery 0.15 V, current 16.8 A. Gauge offsets between the 8 unit-years: exhaust 13.6 °C, coolant 2.9, oil 2.9 (one random offset per episode). Exhaust-gauge sensitivity across unit-years 0.09–0.56; drawn per episode (domain randomisation). Extra sensors the ship does not log, with typical instrument noise: fuel flow (0.3 L/h), exhaust thermocouple (2 °C), boost pressure (1 kPa).
+
+**Check: Aalto air filter clogging (60% load, filter loss 0.163 → 0.581 kPa).** Twin: exhaust mass flow −0.39%, gas temperature +1.2 °C (+2.9 °C/kPa). Aalto: −1.21% (of which about −1.2% is the test load drifting down) and +2.8 °C (+5.0 °C/kPa). Same direction; air flow matches once the load drift is removed; the twin's exhaust reacts about half as much per kPa (different engine).
+
+**Detectability at 110 kW, Critical onset (change / reading noise).** Visible in one logbook reading: charge-air cooler (charge air 4.3), oil cooler (oil 4.7), oil pressure loss (−6.0), fuel filter (−12.1), battery (−15.5), coolant gauge drift (4.3). Not visible in one logbook reading: air filter, injector, turbocharger (exhaust gauge ≤ 0.2), cooling system (coolant 2.3), exhaust and oil gauge drift (2.3–2.4). With the 3 extra sensors, air filter (exhaust TC 5.2, boost −5.8), injector (fuel 6.0, exhaust TC 10.6) and turbocharger (exhaust TC 13.8, boost −14.8) become visible. Result for the platform: a sensor recommendation (fuel flow meter, exhaust thermocouple, boost gauge).
+
+**Realism (port 2023–2025 loads, one random draw of gauge offsets).** Synthetic healthy readings have similar means and spreads to the real logbook (exhaust sd 17.1 vs 17.0 °C; current 32 vs 29 A; coolant and oil spreads 1.5–2.5× the real ones, because a random year offset is drawn per year).
+
+**Dataset.** 460 episodes × 300 readings = 138,000 rows: 60 healthy episodes and 40 per fault. Each episode uses a real stretch of ARC Gloria's kW log, its own gauge offsets and exhaust-gauge sensitivity, and (for faults) a random onset (15–50% of the episode), rate (full severity after 0.4–1.5 episode lengths) and shape (steady or speeding up). Labels: fault, sensor_drifting, severity, health_class, steps_to_critical.
+
+**First learnability check (internal, not a result).** A random forest on 24-reading rolling means and change-from-start, split by episode: balanced accuracy 0.60 (health class) and 0.58 (fault type, from High onwards) with logbook gauges only; 0.68 and 0.68 with the 3 extra sensors. Leaves room for the ML stage.
+
+**Pending.** L3 check of the other Aalto faults (injector, turbine, charge-air cooler, pump cavitation at all loads): needs `aalto_fault_signatures.csv` and `dataset_index.csv` from the user's full Aalto folder. Alarm limits from the ARC data dictionary to anchor the severity scales.
+
+## Next: machine learning on the dataset
+
+Train and compare models (random forest / gradient boosting on window features, then a small sequence model): health class, fault type, and steps_to_critical. Test sim-to-real by applying the trained model to the real ARC Gloria logs (it should call them Normal, and flag starboard 2021).

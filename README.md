@@ -9,7 +9,7 @@ Final-year project starter. The data preparation is done; the twin is built modu
 | `data/raw/` | Downloaded source files (not in Git). See `PUT_FILES_HERE.txt` in each subfolder. |
 | `data/processed/` | Cleaned and derived files, ready to use (included). |
 | `docs/` | Proposal PDF, feasibility/timeline document, running setup summary. |
-| `scripts/` | `00_check_setup.py`, `01_clean_arc_gloria.py`, `02_aalto_signatures.py`, `03_calibrate_fuel.py`, `04_heat_split.py`, `05_temperatures.py`, `06_electrical.py` |
+| `scripts/` | `00_check_setup.py`, `01_clean_arc_gloria.py`, `02_aalto_signatures.py`, `03_calibrate_fuel.py`, `04_heat_split.py`, `05_temperatures.py`, `06_electrical.py`, `07_faults_check.py`, `08_generate_dataset.py` |
 | `twin/` | Digital-twin code (Module 1 onwards). |
 | `notebooks/` | Jupyter notebooks for exploration and plots. |
 
@@ -61,6 +61,19 @@ from twin.simulate import simulate
 r = simulate(110)                         # port generator at 110 kW; unit="stbd" for starboard
 print(r["Exhaust_Temp"], r["Water_Temp"], r["Oil_Temp"], r["Amperage"], r["Frequency"])
 ```
+
+## Faults and the labelled dataset
+
+```
+python scripts/07_faults_check.py       # sensor noise model, Aalto check, detectability (run first)
+python scripts/08_generate_dataset.py   # -> data/synthetic/gentwin_dataset.csv (138,000 rows)
+```
+
+10 faults (`twin/faults.py`): air filter, injector, turbocharger, charge-air cooler, cooling system, oil cooler,
+oil pressure, fuel filter, battery charging, gauge drift. Each row is labelled with the fault, its severity (0–1),
+health class (Normal / Warning / High / Critical) and `steps_to_critical`. Columns starting with `true_` are the
+twin's hidden values: never use them as model inputs. The dataset is not stored in Git; re-create it with the script
+(fixed random seed, so everyone gets the same file).
 
 ## Data sources (all CC BY 4.0, cite them)
 
