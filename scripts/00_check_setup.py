@@ -48,7 +48,8 @@ for folder, files in raw.items():
 
 print("\n5. Twin code (one line per module file)")
 for f in ["twin/engine.py", "scripts/03_calibrate_fuel.py", "twin/gas.py", "twin/heat.py", "scripts/04_heat_split.py",
-          "twin/temperatures.py", "scripts/05_temperatures.py"]:
+          "twin/temperatures.py", "scripts/05_temperatures.py", "twin/electrical.py", "scripts/06_electrical.py",
+          "twin/simulate.py"]:
     report((ROOT / f).exists(), f)
 
 print("\nAll set." if ok else "\nSome items are missing; see [MISS] lines above.")

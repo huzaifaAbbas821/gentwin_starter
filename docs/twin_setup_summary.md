@@ -327,6 +327,39 @@ Checkpoint (all three within target): **PASS.** Per year: exhaust 15.0–17.9, c
 4. Air_Temp (about 81 °C) is not modelled yet. It reads a few degrees below the coolant outlet, which fits a jacket-water aftercooler fed by the cooler engine-inlet water, but the sensor's location is not documented.
 5. Unit and year offsets (gauges, thermostats) dominate the starboard error; each generator needs a one-time calibration of its gauge offsets.
 
-## Next: Module 4, electrical
+## Module 4: electrical (done)
 
-Amperage and frequency from load: current = kW / (√3 × V × power factor), with ARC Gloria's 440 V and the logged power factor implied by V × PF ≈ 425 V; frequency from the governor (droop or isochronous). Then: sensor layer and validation L2 wrap-up, fault injection.
+Code: `twin/electrical.py` (model), `scripts/06_electrical.py` (tuning and validation), `twin/simulate.py` (the whole healthy twin in one call, returning ARC-style readings). Parameters: `twin/params/electrical_params.json`. Results: `data/processed/module4_validation.csv`, `docs/figures/module4_electrical.png`.
+
+**Model.**
+- Current = √(P² + Q²) / (√3 × 440 V), with Q the reactive load of the ship's equipment (motors, transformers). Only V × power factor matters for the current; 440 V is the nominal switchboard voltage (assumption).
+- Frequency = governor set point − droop × load. Speed = 30 × frequency (4-pole generator).
+
+**Check 1: governor type.** Port 2021 frequency changes −0.019 Hz per 100 kW; a 3% droop governor would drop 0.69 Hz per 100 kW. The governor is isochronous, so droop = 0 (kept as a parameter for governor-fault simulation).
+
+**Check 2: tuned on port 2021 (2 numbers).** Reactive load 29.1 kvar, so the power factor is 0.81 at 40 kW, 0.97 at 110 kW, 0.98 at 160 kW. Frequency set point 60.05 Hz as logged.
+
+**Check 3: validation (data never used for tuning).**
+
+| Data | Current RMSE | % of mean current | Best straight line fitted on the test data itself | Frequency RMSE |
+|---|---|---|---|---|
+| Port 2023–2025 (4,289 rows) | 11.6 A | 8.1% | 11.5 A | 0.093 Hz |
+| Starboard 2021–2025 (3,205 rows) | 13.7 A | 9.5% | 13.5 A | 0.066 Hz |
+
+Checkpoint (current within 10% of the best straight line; frequency within 0.1 Hz, the logged resolution): **PASS** on port, and starboard passes too without recalibration (the load–current relation is electrical physics, not unit-specific).
+
+These targets were set for this module because the proposal did not give numeric ones for current and frequency. The current target is relative: the remaining 11–14 A is scatter that load cannot explain (power-factor changes from whatever equipment is running, and readings taken at slightly different moments), so no load-based model can do better than the straight line on the test data itself.
+
+**Limitations.** Voltage is not logged, so 440 V is assumed. Reactive load is taken as constant; in reality it depends on which equipment is running. Frequency is steady-state only; load-step transients (ISO 8528-5, validation L4) are not modelled yet.
+
+## Healthy twin complete
+
+Modules 1–4 give, for any load, fuel, heat flows, gas and gauge temperatures and electrical readings, each checked against Caterpillar data or the ARC Gloria logs. `twin/simulate.py` returns them in the logbook's own column names.
+
+## Next: fault injection and the labelled dataset
+
+1. Fault library: change physical parameters of the twin (air filter → air flow; injector → combustion efficiency; turbine → air flow and exhaust heat; aftercooler fouling → charge-air temperature; coolant pump / heat exchanger → thermostat gain; oil cooler → oil-cooler resistance; governor → droop; sensor faults → gauge offsets and stuck readings), each at several severities.
+2. Sensor layer: add reading noise and resolution matching the logbook (exhaust in 5–10 °C steps, coolant and oil in 1 °C steps, current scatter about 11 A).
+3. Load profiles from the real ARC Gloria kW series, so the synthetic data follow real operating patterns.
+4. L3 check: fault directions and sizes against Aalto (air filter clogging at 60% load first).
+5. Detectability: which faults the ARC sensors can see (exhaust gauge slope 0.086 and the 0.45 sensitivity case).

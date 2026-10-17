@@ -1,0 +1,6 @@
+{
+  "voltage_v": 440.0,
+  "reactive_kvar": 29.12399704324126,
+  "frequency_hz": 60.04907475943745,
+  "droop_hz_per_kw": 0.0
+}
