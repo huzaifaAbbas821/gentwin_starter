@@ -1,0 +1,4 @@
+Extract Marine_Engine_Fault_Data_v1.zip here so this folder contains
+  Reference_Data.csv, variable_dictionary.csv, dataset_index.csv, README.md
+  and the fault folders AF_Clogging/, AC_Fouling/, Injector_Nozzle/, Pump_Cavitation/, Turbine_Degradation/
+Source: https://zenodo.org/records/19857425

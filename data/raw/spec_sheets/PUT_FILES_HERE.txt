@@ -1,0 +1,5 @@
+Put the four Caterpillar spec sheets here, renamed:
+  LEHM1604.pdf  (320 ekW marine, 60 Hz)
+  LEHM1609.pdf  (250 ekW marine, 60 Hz, radiator)  <- main calibration sheet
+  LEHM5121.pdf  (245 ekW marine, 50 Hz)
+  3406C_industrial_300kVA.pdf  (240 ekW / 300 kVA industrial, 50 Hz)

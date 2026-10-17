@@ -1,0 +1,17 @@
+sheet,type,Hz,rpm,rated_ekW,load_pct,ekW,fuel_L_per_h,fuel_energy_kW,electrical_eff_pct,sfc_g_per_kWh_e
+LEHM1604,marine,60,1800,320,100,320,85.5,852.3,37.5,224.1
+LEHM1604,marine,60,1800,320,75,240,63.5,633.0,37.9,222.0
+LEHM1604,marine,60,1800,320,50,160,44.2,440.6,36.3,231.7
+LEHM1604,marine,60,1800,320,25,80,26.0,259.2,30.9,272.6
+LEHM1609,marine radiator,60,1800,250,100,260,72.6,723.7,35.9,234.2
+LEHM1609,marine radiator,60,1800,250,75,195,54.5,543.3,35.9,234.5
+LEHM1609,marine radiator,60,1800,250,50,130,38.3,381.8,34.0,247.2
+LEHM1609,marine radiator,60,1800,250,25,65,23.4,233.3,27.9,302.0
+LEHM5121,marine MCS,50,1500,245,100,245,67.5,672.9,36.4,231.1
+LEHM5121,marine MCS,50,1500,245,75,184,50.5,503.4,36.5,230.2
+LEHM5121,marine MCS,50,1500,245,50,123,35.0,348.9,35.3,238.7
+LEHM5121,marine MCS,50,1500,245,25,61,20.7,206.4,29.6,284.7
+SS-8428275 (industrial),industrial standby,50,1500,240,100,240,69.4,691.8,34.7,242.6
+SS-8428275 (industrial),industrial standby,50,1500,240,75,180.0,53.9,537.3,33.5,251.2
+SS-8428275 (industrial),industrial standby,50,1500,240,50,120.0,38.5,383.8,31.3,269.1
+SS-8428275 (industrial),industrial standby,50,1500,240,25,60.0,24.6,245.2,24.5,343.9

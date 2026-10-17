@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+
+# Raw downloads are large and public: keep them out of Git, re-download from the links in README
+data/raw/**
+!data/raw/**/
+!data/raw/**/PUT_FILES_HERE.txt
+
+# Large generated datasets (re-create with the scripts)
+data/synthetic/

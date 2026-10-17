@@ -1,0 +1,12 @@
+sheet,condition,quantity,value,unit
+"SS-8428275 (industrial 240 ekW/300 kVA, 50 Hz, 1500 rpm, standby, 100% load)",100% load,combustion_air_flow,17.7,m3/min
+"SS-8428275 (industrial 240 ekW/300 kVA, 50 Hz, 1500 rpm, standby, 100% load)",100% load,max_inlet_air_temp,84,C
+"SS-8428275 (industrial 240 ekW/300 kVA, 50 Hz, 1500 rpm, standby, 100% load)",100% load,exhaust_stack_temp,578.8,C
+"SS-8428275 (industrial 240 ekW/300 kVA, 50 Hz, 1500 rpm, standby, 100% load)",100% load,exhaust_gas_flow,52.7,m3/min
+"SS-8428275 (industrial 240 ekW/300 kVA, 50 Hz, 1500 rpm, standby, 100% load)",100% load,max_exhaust_backpressure,6.7,kPa
+"SS-8428275 (industrial 240 ekW/300 kVA, 50 Hz, 1500 rpm, standby, 100% load)",100% load,heat_to_jacket_water,159,kW
+"SS-8428275 (industrial 240 ekW/300 kVA, 50 Hz, 1500 rpm, standby, 100% load)",100% load,heat_to_exhaust_total,260,kW
+"SS-8428275 (industrial 240 ekW/300 kVA, 50 Hz, 1500 rpm, standby, 100% load)",100% load,heat_to_aftercooler,11,kW
+"SS-8428275 (industrial 240 ekW/300 kVA, 50 Hz, 1500 rpm, standby, 100% load)",100% load,heat_to_atmosphere_engine,52,kW
+"SS-8428275 (industrial 240 ekW/300 kVA, 50 Hz, 1500 rpm, standby, 100% load)",100% load,heat_to_atmosphere_generator,19,kW
+"SS-8428275 (industrial 240 ekW/300 kVA, 50 Hz, 1500 rpm, standby, 100% load)",100% load,generator_temp_rise,163,C
