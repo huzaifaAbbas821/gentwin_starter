@@ -1,0 +1,9 @@
+performance_no,ekW,kVA,Hz,rpm,rating,fuel_L_h_100,fuel_L_h_75,fuel_L_h_50,fuel_L_h_25,air_m3_min,stack_temp_C,exhaust_m3_min,jacket_water_kW,exhaust_total_kW,aftercooler_kW,atmosphere_engine_kW,atmosphere_generator_kW,aftercooler_circuit_C,source_url
+DM2267,300,375,60,1800,standby,86.6,66.4,47.8,29.9,24.7,538.2,69.6,200,322,28,67,18,78,https://emc.cat.com/pubdirect.ashx?media_string_id=TSS-DM2267-03-GS-EPG-8424557.pdf
+DM2271,350,438,60,1800,standby,100.5,75.7,53.7,32.9,26.6,551.1,76.6,229,374,37,83,21,78,https://emc.cat.com/n/api/pubdirect?media_string_id=TSS-DM2271-03-GS-EPG-8426875.pdf
+DM2274,365,456,60,1800,prime,98.4,72.5,50.5,30.4,30.2,540.1,86.9,225,346,48,81,23,78,https://emc.cat.com/n/api/pubdirect?media_string_id=TSS-DM2274-03-GS-EPG-8427647.pdf
+DM7523,240,300,50,1500,standby,69.4,53.9,38.5,24.6,17.7,578.8,52.7,159,260,11,50,19,50,https://emc.cat.com/n/api/pubdirect?media_string_id=TSS-DM7523-01-GS-EPG-8428091.pdf
+DM2268,256,320,50,1500,prime,73.0,56.0,39.7,24.8,18.5,586.7,55.6,169,274,14,57,14,78,https://emc.cat.com/n/api/pubdirect?media_string_id=TSS-DM2268-03-GS-EPG-8426247.pdf
+DM2269,280,350,50,1500,standby,79.6,60.7,42.7,26.2,19.8,595.9,60.3,183,297,19,65,17,78,https://emc.cat.com/pubdirect.ashx?media_string_id=TSS-DM2269-03-GS-EPG-8425359.pdf
+DM2272,292,365,50,1500,prime,78.3,59.0,41.0,24.3,21.7,574.2,64.3,181,276,24,63,18,78,https://emc.cat.com/pubdirect.ashx?media_string_id=TSS-DM2272-03-GS-EPG-8427305.pdf
+DM2273,320,400,50,1500,standby,86.1,64.3,44.4,25.9,23.4,583.8,70.4,197,303,31,73,20,78,https://emc.cat.com/pubdirect.ashx?media_string_id=TSS-DM2273-03-GS-EPG-8427519.pdf

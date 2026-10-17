@@ -9,7 +9,7 @@ Final-year project starter. The data preparation is done; the twin is built modu
 | `data/raw/` | Downloaded source files (not in Git). See `PUT_FILES_HERE.txt` in each subfolder. |
 | `data/processed/` | Cleaned and derived files, ready to use (included). |
 | `docs/` | Proposal PDF, feasibility/timeline document, running setup summary. |
-| `scripts/` | `00_check_setup.py`, `01_clean_arc_gloria.py`, `02_aalto_signatures.py` |
+| `scripts/` | `00_check_setup.py`, `01_clean_arc_gloria.py`, `02_aalto_signatures.py`, `03_calibrate_fuel.py`, `04_heat_split.py` |
 | `twin/` | Digital-twin code (Module 1 onwards). |
 | `notebooks/` | Jupyter notebooks for exploration and plots. |
 
@@ -29,9 +29,31 @@ python scripts/01_clean_arc_gloria.py     # -> data/processed/arc_gloria_generat
 python scripts/02_aalto_signatures.py     # -> Aalto reference tables + fault signatures
 ```
 
+## Build the twin, module by module
+
+| Module | Run | Checkpoint | Status |
+|---|---|---|---|
+| 1. Fuel and power | `python scripts/03_calibrate_fuel.py` | Within 5% of spec-sheet fuel at all loads | Done (worst 4.6%) |
+| 2. Heat split | `python scripts/04_heat_split.py` | Every heat flow within 2% of fuel energy on 5 test sheets | Done (worst 1.3%) |
+| 3. Temperatures | | Exhaust ≤ 18 °C, coolant ≤ 2.7 °C, oil ≤ 3.5 °C RMSE on ARC Gloria | Next |
+| 4. Electrical | | Amperage and frequency match ARC Gloria | |
+
+Use the model in your own code:
+
+```python
+from twin.engine import fuel_model
+r = fuel_model(110)                       # 110 kW electrical load, 1800 rpm, ARC Gloria set
+print(r["fuel_l_per_h"], r["eta_electrical"])
+
+from twin.heat import heat_split
+h = heat_split(110)                       # where the fuel energy goes at 110 kW
+print(h["exhaust_kw"], h["coolant_kw"], h["surface_kw"], h["aftercooler_kw"])
+```
+
 ## Data sources (all CC BY 4.0, cite them)
 
 - ARC Gloria hourly logs 2021–2025: https://doi.org/10.5281/zenodo.18307281
 - ARC Gloria 1 Hz sensor data 2025: https://doi.org/10.5281/zenodo.18330661
 - Aalto Marine Engine Fault dataset: https://doi.org/10.5281/zenodo.19857425 (preprint arXiv:2607.19444)
 - Caterpillar 3406C spec sheets LEHM1604, LEHM1609, LEHM5121 and the 300 kVA industrial sheet
+- Caterpillar 3406C generator-set performance sheets DM2267, DM2268, DM2269, DM2271, DM2272, DM2273, DM2274, DM7523 (links in `data/processed/cat3406c_industrial_sheets.csv`)

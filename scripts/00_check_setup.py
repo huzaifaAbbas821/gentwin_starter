@@ -29,8 +29,9 @@ for pkg in ["numpy", "pandas", "scipy", "matplotlib", "openpyxl", "sklearn"]:
         report(False, f"{pkg} not installed -> run: pip install -r requirements.txt")
 
 print("\n3. Prepared files (already included)")
-for f in ["cat3406c_fuel_targets.csv", "cat3406c_thermal_targets.csv", "arc_gloria_generators_clean.csv",
-          "aalto_af60_fault_signature.csv", "aalto_reference_by_load.csv", "aalto_reference_heat_balance.csv"]:
+for f in ["cat3406c_fuel_targets.csv", "cat3406c_thermal_targets.csv", "cat3406c_industrial_sheets.csv",
+          "arc_gloria_generators_clean.csv", "aalto_af60_fault_signature.csv", "aalto_reference_by_load.csv",
+          "aalto_reference_heat_balance.csv"]:
     report((ROOT / "data/processed" / f).exists(), f"data/processed/{f}")
 
 print("\n4. Raw data you downloaded (needed to re-run the cleaning scripts)")
@@ -44,5 +45,9 @@ raw = {
 for folder, files in raw.items():
     for f in files:
         report((ROOT / folder / f).exists(), f"{folder}/{f}")
+
+print("\n5. Twin code (one line per module file)")
+for f in ["twin/engine.py", "scripts/03_calibrate_fuel.py", "twin/gas.py", "twin/heat.py", "scripts/04_heat_split.py"]:
+    report((ROOT / f).exists(), f)
 
 print("\nAll set." if ok else "\nSome items are missing; see [MISS] lines above.")

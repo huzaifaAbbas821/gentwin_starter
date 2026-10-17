@@ -208,6 +208,87 @@ Engine room temperature drifted +0.4 °C during the test, so small temperature c
 
 All sources are checked. Remaining Aalto files (other loads and faults) are loaded later, during the L3 validation, with the same script.
 
-## Next: start building the twin
+## Module 1: fuel and power model (done)
 
-Module 1, engine fuel and power model: calibrate electrical efficiency vs load to LEHM1609 / LEHM1604 (`cat3406c_fuel_targets.csv`).
+Code: `twin/engine.py` (model), `scripts/03_calibrate_fuel.py` (fit and checks). Parameters: `twin/params/fuel_params.json`. Results: `data/processed/module1_fuel_check.csv`, `docs/figures/module1_efficiency.png`.
+
+**Model.** Energy chain from the electrical load back to the fuel:
+
+- Brake power = electrical load + generator losses + radiator fan (radiator sets only).
+- Generator losses at full load = 19 kW per 240 ekW (industrial sheet), split half constant and half proportional to load squared (assumption).
+- Indicated power = brake power + engine friction; friction scales with speed (constant friction mean effective pressure).
+- Indicated efficiency falls slightly with brake power: eta = eta0 (1 − c P_b / 300 kW).
+- Fuel power converted with the spec-sheet fuel: 838.9 g/L, LHV 42 780 kJ/kg.
+
+**Calibration.** Four free parameters fitted by least squares on relative error to the 8 points of the two 60 Hz / 1800 rpm sheets (LEHM1604, LEHM1609).
+
+| Parameter | Value | Meaning |
+|---|---|---|
+| Friction at 1800 rpm | 29.1 kW | Engine friction and pumping power |
+| eta0 | 0.492 | Indicated efficiency at light load |
+| c | 0.098 | Efficiency fall per 300 kW brake power |
+| Radiator fan | 7.4 kW | Explains why LEHM1609 (radiator) is about 1.5 points less efficient than LEHM1604 |
+
+**Checks (checkpoint: within 5% of the sheets everywhere).**
+
+| Check | Points | Worst error |
+|---|---|---|
+| Calibration fit | 8 (60 Hz) | 1.8% |
+| Leave-one-out (refit without each point, predict it) | 8 | 3.7% |
+| Holdout: LEHM5121, 50 Hz / 1500 rpm, never used in fitting | 4 | 4.6% (model under-predicts fuel by 2.9–4.6%) |
+
+Result: **PASS.** Efficiency against load follows the spec sheets, including the steep drop below 50% load where the ARC Gloria sets run.
+
+**Limitations to state in the thesis.**
+
+1. The holdout error is systematic (always under-prediction at 1500 rpm), so friction-speed scaling is only approximate. The twin is scoped to 1800 rpm, the ARC Gloria speed; 50 Hz operation is outside scope.
+2. The 300 kVA industrial standby sheet is not used for fuel: it is a different configuration and is 1.7 points less efficient at full load than the marine 50 Hz sheet (the model under-predicts its fuel by 8–20%). It is used only for heat-split ratios in Module 2.
+3. ARC Gloria does not log fuel flow, so fuel cannot be checked against the ship data. Fuel is validated against the manufacturer sheets only (L1).
+
+**Twin output for the ARC Gloria configuration (heat exchanger, 1800 rpm, 260 ekW).**
+
+| Load (kW) | 65 | 80 | 110 | 130 | 150 | 195 | 260 |
+|---|---|---|---|---|---|---|---|
+| Fuel (L/h) | 21.9 | 25.3 | 32.1 | 36.8 | 41.5 | 52.6 | 69.5 |
+| Efficiency (%) | 29.7 | 31.7 | 34.4 | 35.5 | 36.3 | 37.2 | 37.6 |
+
+## Module 2: heat split (done)
+
+Code: `twin/heat.py` (model), `twin/gas.py` (air, diesel and exhaust properties), `scripts/04_heat_split.py` (fit and checks). Parameters: `twin/params/heat_params.json`. Results: `data/processed/module2_heat_check.csv`, `docs/figures/module2_energy_split.png`, `docs/figures/module2_check.png`.
+
+**New data.** Eight Caterpillar 3406C generator-set performance sheets (Technical Spec Sheets on emc.cat.com), saved in `data/processed/cat3406c_industrial_sheets.csv` with their links: DM2267, DM2271, DM2274 at 1800 rpm (60 Hz, 300–365 ekW) and DM7523, DM2268, DM2269, DM2272, DM2273 at 1500 rpm (50 Hz, 240–320 ekW). Each gives fuel at 4 loads and, at full load, air flow, exhaust flow and stack temperature, and heat to jacket water, exhaust, aftercooler, room air (engine) and room air (generator). All are radiator-cooled industrial packages; fuel is "with fan". These replace the single industrial sheet as the heat-split source. DM7523-01 lists engine heat to atmosphere as 50 kW; an older copy listed 52 kW, which is the value in `cat3406c_thermal_targets.csv` (that file is kept unchanged but is no longer used for the heat split).
+
+**Check 1: the sheets agree with themselves.**
+- Mass: exhaust mass flow (from its volume at stack temperature) equals air + fuel mass flow within 1.2% on all 8 sheets. This also checks our gas-property code (`twin/gas.py`, NIST Shomate heat capacities).
+- Energy: "exhaust (total)" includes the heat of condensing the combustion water. With that removed (our fuel energy is on the lower heating value), electricity + all listed heat = 100–104% of fuel energy. Without removing it the sheets would over-balance by 7–11%, so this interpretation is the consistent one.
+
+**Check 2: Module 1 on 32 new fuel points.** None of these sheets were used to fit Module 1. With one constant package loss fitted per sheet (radiator fan and alternator differences, not listed on the sheets; fitted 4–24 kW), Module 1's curve shape matches all 32 points within 2.8% (7 of 8 sheets within 1%). The fitted losses fall in two groups (about 20 kW for 5 sheets, about 5 kW for 3), consistent with two package types.
+
+**Model.** Waste heat W = fuel energy − brake power (from Module 1, so the balance always closes).
+- Coolant (jacket water, incl. oil cooler) = friction + 0.323 × (W − friction). All friction heat goes to oil and water, so the coolant share rises at low load.
+- Engine surface to room air = 0.126 × W.
+- Aftercooler = 0.100 × W² / 1000 (grows faster than load because boost rises with load).
+- Exhaust (heat above 25 °C) = what is left.
+
+**Check 3: fitted on the 3 sheets at 1800 rpm (ARC Gloria speed), tested on the 5 sheets at 1500 rpm.**
+
+| Heat flow | Worst error, fitted sheets | Worst error, test sheets | Worst error as % of fuel energy (test) |
+|---|---|---|---|
+| Coolant | 0.7% | 3.6% | 0.8 |
+| Exhaust | 4.0% | 4.5% | 1.3 |
+| Engine surface | 4.4% | 8.5% | 0.6 |
+| Aftercooler | 17% | 69% | 1.1 |
+
+Checkpoint (every heat flow within 2% of fuel energy on the test sheets): **PASS** (worst 1.3%).
+
+**Twin output, ARC Gloria configuration (heat exchanger, 1800 rpm, 260 ekW).** At 110 kW: electricity 34.4%, exhaust 26.7%, coolant 26.1%, engine surface 7.8%, generator heat 3.8%, aftercooler 1.2% of the fuel energy. At full load the coolant share falls to 22% and electricity rises to 38%.
+
+**Limitations to state in the thesis.**
+1. Heat data exist only at full load. The part-load split comes from the model structure (friction heat to coolant, aftercooler growing with boost), not from measured part-load heat data. Module 3 tests it indirectly: ARC Gloria exhaust and coolant temperatures at 30–58% load.
+2. The sheets are radiator-cooled industrial packages; ARC Gloria's sets are marine heat-exchanger sets. The engine is the same 3406C, so the split of waste heat is assumed to carry over.
+3. The aftercooler flow depends on hardware (separate circuit at 50 °C or 78 °C on these sheets), so its relative error is large; it is the smallest heat flow (1–2.5% of fuel energy for ARC Gloria). ARC Gloria's logged Air_Temp of about 81 °C suggests a jacket-water aftercooler, in which case this heat joins the coolant in Module 3 (to confirm there).
+4. Generator loss in Module 1 (19 kW per 240 ekW, from DM7523) is the highest of the 8 sheets (others 5.5–6.3% of rating). Refitting Module 1 with 6.1% or 5.0% changes fuel errors by at most 0.2 points (friction absorbs it), so the result does not depend on this assumption.
+
+## Next: Module 3, temperatures
+
+Turn the heat flows into exhaust, coolant, oil and charge-air temperatures and compare them with ARC Gloria: tune on port 2021, validate on port 2023–25 and on the starboard set. Needs an air-flow model at part load (turbocharger) and a seawater heat-exchanger model.

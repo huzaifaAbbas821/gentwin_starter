@@ -1,0 +1,33 @@
+check,sheet,rpm,bucket,sheet_kW,model_kW,error_pct,error_pct_of_fuel
+calibration,DM2267,1800,Coolant,200.0,199.53,-0.23,-0.05
+calibration,DM2271,1800,Coolant,229.0,230.65,0.72,0.17
+calibration,DM2274,1800,Coolant,225.0,223.69,-0.58,-0.13
+test,DM7523,1500,Coolant,159.0,155.86,-1.97,-0.45
+test,DM2268,1500,Coolant,169.0,166.04,-1.75,-0.41
+test,DM2269,1500,Coolant,183.0,180.71,-1.25,-0.29
+test,DM2272,1500,Coolant,181.0,174.54,-3.57,-0.83
+test,DM2273,1500,Coolant,197.0,192.17,-2.45,-0.56
+calibration,DM2267,1800,Engine surface,67.0,69.96,4.42,0.34
+calibration,DM2271,1800,Engine surface,83.0,82.06,-1.13,-0.09
+calibration,DM2274,1800,Engine surface,81.0,79.36,-2.03,-0.17
+test,DM7523,1500,Engine surface,50.0,54.25,8.49,0.61
+test,DM2268,1500,Engine surface,57.0,58.21,2.12,0.17
+test,DM2269,1500,Engine surface,65.0,63.91,-1.67,-0.14
+test,DM2272,1500,Engine surface,63.0,61.51,-2.36,-0.19
+test,DM2273,1500,Engine surface,73.0,68.37,-6.34,-0.54
+calibration,DM2267,1800,Aftercooler,28.0,30.92,10.44,0.34
+calibration,DM2271,1800,Aftercooler,37.0,42.55,15.0,0.55
+calibration,DM2274,1800,Aftercooler,48.0,39.79,-17.1,-0.84
+test,DM7523,1500,Aftercooler,11.0,18.59,69.03,1.1
+test,DM2268,1500,Aftercooler,14.0,21.41,52.9,1.02
+test,DM2269,1500,Aftercooler,19.0,25.81,35.83,0.86
+test,DM2272,1500,Aftercooler,24.0,23.91,-0.39,-0.01
+test,DM2273,1500,Aftercooler,31.0,29.53,-4.73,-0.17
+calibration,DM2267,1800,Exhaust,261.45,256.03,-2.07,-0.63
+calibration,DM2271,1800,Exhaust,303.73,297.46,-2.06,-0.63
+calibration,DM2274,1800,Exhaust,277.2,288.35,4.02,1.14
+test,DM7523,1500,Exhaust,211.47,202.77,-4.11,-1.26
+test,DM2268,1500,Exhaust,222.96,217.31,-2.53,-0.78
+test,DM2269,1500,Exhaust,241.34,237.92,-1.42,-0.43
+test,DM2272,1500,Exhaust,221.25,229.3,3.64,1.03
+test,DM2273,1500,Exhaust,242.8,253.73,4.5,1.27
