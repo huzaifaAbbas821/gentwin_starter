@@ -1,0 +1,20 @@
+{
+  "af_restriction_kpa_max": 7.5,
+  "inj_eff_loss_max": 0.08,
+  "tc_backpressure_kpa_max": 10.05,
+  "tc_air_loss_pct_per_kpa": 0.35577810948919525,
+  "tc_exhaust_heat_pct_per_kpa": 1.7310407015904075,
+  "cac_charge_rise_c_max": 25.0,
+  "cac_eff_loss_pct_per_c": 0.12061277251534847,
+  "cac_boost_share": 0.14383369856747624,
+  "cool_flow_loss_at_critical": 0.7615017320981076,
+  "oilc_resistance_rise_max": 0.9591480496384257,
+  "oilp_drop_max": 0.4871171700258656,
+  "fuelf_drop_max": 0.5975104386936445,
+  "batt_drop_v_max": 3.122444444444442,
+  "sens_drift_max": {
+    "Exhaust_Temp": 104.33147300555012,
+    "Water_Temp": 13.836773177027368,
+    "Oil_Temp": 11.247283283606372
+  }
+}

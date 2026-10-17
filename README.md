@@ -65,12 +65,15 @@ print(r["Exhaust_Temp"], r["Water_Temp"], r["Oil_Temp"], r["Amperage"], r["Frequ
 ## Faults and the labelled dataset
 
 ```
-python scripts/07_faults_check.py       # sensor noise model, Aalto check, detectability (run first)
+python scripts/07_faults_check.py       # sensor layer, severity scales, Aalto check, detectability (needs data/raw/aalto)
 python scripts/08_generate_dataset.py   # -> data/synthetic/gentwin_dataset.csv (138,000 rows)
 ```
 
-10 faults (`twin/faults.py`): air filter, injector, turbocharger, charge-air cooler, cooling system, oil cooler,
-oil pressure, fuel filter, battery charging, gauge drift. Each row is labelled with the fault, its severity (0–1),
+10 faults (`twin/faults.py`): air filter, injector, turbocharger / exhaust restriction, charge-air cooler, cooling-water
+pump / heat exchanger, oil cooler, oil pressure, fuel filter, battery charging, gauge drift. Where "Critical" starts is
+tied to a published limit (ARC Gloria's normal operating ranges, Caterpillar's 6.7 kPa exhaust back-pressure limit,
+the filter industry's 5–7.5 kPa air-filter limit, Aalto's tested range), and the fault physics is checked against
+the real Aalto fault experiments (direction agrees in 32 of 32 comparisons). Each row is labelled with the fault, its severity (0–1),
 health class (Normal / Warning / High / Critical) and `steps_to_critical`. Columns starting with `true_` are the
 twin's hidden values: never use them as model inputs. The dataset is not stored in Git; re-create it with the script
 (fixed random seed, so everyone gets the same file).

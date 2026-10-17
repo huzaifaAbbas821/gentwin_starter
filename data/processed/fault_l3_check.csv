@@ -1,0 +1,41 @@
+fault,load_pct,dose,signal,aalto,twin,fitted,aalto_clear,same_direction,twin_over_aalto
+AF,40,filter loss 0.30 kPa,air flow %,-0.4,-0.281,False,False,True,
+AF,40,filter loss 0.30 kPa,boost %,-2.619,-0.843,False,True,True,0.322
+AF,40,filter loss 0.30 kPa,exhaust C,1.689,0.732,False,True,True,0.433
+AF,60,filter loss 0.42 kPa,air flow %,-0.145,-0.396,False,False,True,
+AF,60,filter loss 0.42 kPa,boost %,-2.023,-0.962,False,True,True,0.476
+AF,60,filter loss 0.42 kPa,exhaust C,3.711,1.204,False,True,True,0.325
+AF,75,filter loss 0.69 kPa,air flow %,-0.617,-0.656,False,True,True,1.063
+AF,75,filter loss 0.69 kPa,boost %,-1.718,-1.42,False,True,True,0.826
+AF,75,filter loss 0.69 kPa,exhaust C,3.824,2.166,False,True,True,0.566
+AF,85,filter loss 0.75 kPa,air flow %,-0.807,-0.714,False,True,True,0.885
+AF,85,filter loss 0.75 kPa,boost %,-1.952,-1.453,False,True,True,0.744
+AF,85,filter loss 0.75 kPa,exhaust C,7.729,2.461,False,True,True,0.318
+CAC,40,charge air +9.7 C,exhaust C,20.374,13.282,False,True,True,0.652
+CAC,40,charge air +9.7 C,efficiency %,-0.474,-1.169,False,True,True,2.468
+CAC,40,charge air +9.7 C,boost %,2.255,2.369,False,True,True,1.051
+CAC,60,charge air +14.6 C,exhaust C,19.705,20.265,False,True,True,1.028
+CAC,60,charge air +14.6 C,efficiency %,-1.76,-1.76,True,True,True,1.0
+CAC,60,charge air +14.6 C,boost %,3.241,3.241,True,True,True,1.0
+CAC,75,charge air +15.2 C,exhaust C,27.881,21.091,False,True,True,0.756
+CAC,75,charge air +15.2 C,efficiency %,-1.923,-1.834,False,True,True,0.954
+CAC,75,charge air +15.2 C,boost %,4.962,3.217,False,True,True,0.648
+CAC,85,charge air +19.2 C,exhaust C,24.23,26.438,False,True,True,1.091
+CAC,85,charge air +19.2 C,efficiency %,-2.098,-2.311,False,True,True,1.101
+CAC,85,charge air +19.2 C,boost %,4.307,3.967,False,True,True,0.921
+TC,40,back pressure 1.86 kPa,air flow %,-0.965,-0.569,False,True,True,0.59
+TC,40,back pressure 1.86 kPa,boost %,-5.368,-1.706,False,True,True,0.318
+TC,40,back pressure 1.86 kPa,exhaust C,8.902,9.759,False,True,True,1.096
+TC,40,back pressure 1.86 kPa,efficiency %,-1.028,-0.281,False,True,True,0.274
+TC,60,back pressure 3.28 kPa,air flow %,-1.167,-1.02,True,True,True,0.874
+TC,60,back pressure 3.28 kPa,boost %,-3.699,-2.475,False,True,True,0.669
+TC,60,back pressure 3.28 kPa,exhaust C,20.734,20.734,True,True,True,1.0
+TC,60,back pressure 3.28 kPa,efficiency %,-0.585,-0.361,False,True,True,0.617
+TC,85,back pressure 4.56 kPa,air flow %,-1.996,-1.441,False,True,True,0.722
+TC,85,back pressure 4.56 kPa,boost %,-4.24,-2.933,False,True,True,0.692
+TC,85,back pressure 4.56 kPa,exhaust C,36.925,33.531,False,True,True,0.908
+TC,85,back pressure 4.56 kPa,efficiency %,-2.054,-0.372,False,True,True,0.181
+COOL,60,cooler water flow -28%,oil C,2.234,5.043,False,True,True,2.257
+COOL,60,cooler water flow -28%,coolant C,0.294,1.406,False,False,True,
+COOL,85,cooler water flow -34%,oil C,5.225,7.347,False,True,True,1.406
+COOL,85,cooler water flow -34%,coolant C,0.388,2.422,False,False,True,

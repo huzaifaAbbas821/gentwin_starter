@@ -356,38 +356,42 @@ These targets were set for this module because the proposal did not give numeric
 
 Modules 1–4 give, for any load, fuel, heat flows, gas and gauge temperatures and electrical readings, each checked against Caterpillar data or the ARC Gloria logs. `twin/simulate.py` returns them in the logbook's own column names.
 
-## Faults and labelled dataset (first version done)
+## Faults and labelled dataset (done)
 
-Code: `twin/faults.py` (fault library, sensor layer), `scripts/07_faults_check.py` (checks), `scripts/08_generate_dataset.py` (dataset). Parameters: `twin/params/sensor_params.json`. Results: `data/processed/fault_detectability.csv`, `docs/figures/faults_detectability.png`, `docs/figures/dataset_examples.png`, `data/synthetic/gentwin_dataset.csv` (not in Git; fixed seed 2026).
+Code: `twin/faults.py` (fault library, sensor layer), `scripts/07_faults_check.py` (calibration and checks, including validation L3 against all Aalto faults), `scripts/08_generate_dataset.py` (dataset). Parameters: `twin/params/sensor_params.json`, `twin/params/fault_params.json`. Data: `data/processed/arc_normal_ranges.csv` (from the ARC Gloria data dictionary), full Aalto folder in `data/raw/aalto/`. Results: `data/processed/aalto_fault_effects.csv`, `data/processed/fault_l3_check.csv`, `data/processed/fault_detectability.csv`, `docs/figures/faults_vs_aalto.png`, `docs/figures/faults_detectability.png`, `docs/figures/dataset_examples.png`, `data/synthetic/gentwin_dataset.csv` (not in Git; fixed seed 2026).
 
-**Fault library.** Each fault changes one physical part of the twin; severity s runs 0 → 1, and the twin's physics decides what each sensor shows. Health class: s = 0 Normal, < 1/3 Warning, < 2/3 High, ≥ 2/3 Critical. The s = 1 ends of the scales are engineering assumptions, listed in `FAULTS` in `twin/faults.py`:
+**Fault library.** Each fault changes one physical part of the twin; severity s runs 0 → 1 and the twin's physics decides what each sensor shows. Health class: s = 0 Normal, < 1/3 Warning, < 2/3 High, ≥ 2/3 Critical. Where Critical starts is tied to a published limit (s = 1 is 1.5 × that change):
 
-| Code | Fault | What changes (s = 0 → 1) |
-|---|---|---|
-| AF | Air filter clogging | inlet restriction 0 → 6 kPa (less air, extra pumping loss) |
-| INJ | Injector wear | combustion efficiency 0 → 8% lower (more fuel, more exhaust heat) |
-| TC | Turbocharger degradation | air flow 0 → 15% lower, up to 3 kW pumping loss |
-| CAC | Charge-air cooler fouling | cooler loses 0 → 100% of its cooling (hotter, thinner charge air) |
-| COOL | Cooling system degradation | pump / heat-exchanger capacity 0 → 90% lower |
-| OILC | Oil cooler fouling | oil-cooler resistance 0 → 200% higher |
-| OILP | Lube oil pressure loss | oil pressure 0 → 60% lower |
-| FUELF | Fuel filter clogging | fuel supply pressure 0 → 50% lower |
-| BATT | Battery charging failure | battery voltage 0 → 3.5 V lower |
-| SENS | Gauge drift | exhaust 0 → +40 °C, or coolant / oil 0 → +12 °C |
+| Code | Fault | Critical starts at (s = 2/3) | Source of the limit |
+|---|---|---|---|
+| AF | Air filter clogging | 5.0 kPa filter restriction | Filter Manufacturers Council TSB 89-3: maximum allowable restriction for diesels 5.0–7.5 kPa |
+| INJ | Injector wear | combustion efficiency −5.3% | Aalto plugged-nozzle tests: −2.8 to −10.4% (55–85% load) |
+| TC | Turbocharger / exhaust restriction | 6.7 kPa exhaust back pressure | Caterpillar 3406C sheets: maximum allowable exhaust back pressure 6.7 kPa |
+| CAC | Charge-air cooler fouling | charge air +16.7 °C | Aalto cooler-fouling tests reached +10 to +19 °C |
+| COOL | Cooling-water pump / heat exchanger | coolant flow −76% | coolant reaches 95 °C at 110 kW (ARC normal range max) |
+| OILC | Oil cooler fouling | oil-cooler resistance +64% | oil reaches 105 °C at 110 kW (ARC normal range max) |
+| OILP | Lube oil pressure loss | oil pressure −32% | 40 psi (ARC normal range min) |
+| FUELF | Fuel filter clogging | fuel pressure −40% | 25 psi (ARC normal range min) |
+| BATT | Battery charging failure | battery −2.1 V | 24 V (ARC normal range min) |
+| SENS | Gauge drift | reading at the edge of the normal range | exhaust 360 °C, coolant 95 °C, oil 105 °C (ARC normal ranges) |
 
-**Sensor layer (from the logbook).** Remaining signals tuned on port 2021: charge air 79.9 + 0.007 × kW °C, oil pressure 59.2 psi, fuel pressure 43.9 − 0.021 × kW psi, battery 26.1 V. Reading noise from port 2021 residuals (rounding removed): exhaust 11.8 °C, coolant 1.9, oil 3.3, charge air 2.0, oil pressure 4.0 psi, fuel pressure 1.2 psi, battery 0.15 V, current 16.8 A. Gauge offsets between the 8 unit-years: exhaust 13.6 °C, coolant 2.9, oil 2.9 (one random offset per episode). Exhaust-gauge sensitivity across unit-years 0.09–0.56; drawn per episode (domain randomisation). Extra sensors the ship does not log, with typical instrument noise: fuel flow (0.3 L/h), exhaust thermocouple (2 °C), boost pressure (1 kPa).
+ARC normal ranges (data dictionary): RPM 1795–1810, oil pressure 40–88 psi, fuel pressure 25–45 psi, exhaust 220–360 °C, oil 40–105 °C, coolant 35–95 °C, battery 24–26 V, current 50–200 A, kW 80–150, frequency 59.5–60.5 Hz. The dictionary calls Air_Temp "ambient/intake air, 20–40 °C", but the logged values are about 80 °C, so the twin treats it as charge-air temperature and uses no dictionary limit for it.
 
-**Check: Aalto air filter clogging (60% load, filter loss 0.163 → 0.581 kPa).** Twin: exhaust mass flow −0.39%, gas temperature +1.2 °C (+2.9 °C/kPa). Aalto: −1.21% (of which about −1.2% is the test load drifting down) and +2.8 °C (+5.0 °C/kPa). Same direction; air flow matches once the load drift is removed; the twin's exhaust reacts about half as much per kPa (different engine).
+**Constants measured on the Aalto engine (fitted at 60% load only; other loads are the check).** Exhaust back pressure: −0.36% air flow and +1.7% exhaust heat per kPa. Charge-air cooler fouling: −0.121% efficiency per °C of charge-air rise; boost rises by 14% of what would keep the air density unchanged; air mass flow unchanged, as measured on the Aalto engine.
 
-**Detectability at 110 kW, Critical onset (change / reading noise).** Visible in one logbook reading: charge-air cooler (charge air 4.3), oil cooler (oil 4.7), oil pressure loss (−6.0), fuel filter (−12.1), battery (−15.5), coolant gauge drift (4.3). Not visible in one logbook reading: air filter, injector, turbocharger (exhaust gauge ≤ 0.2), cooling system (coolant 2.3), exhaust and oil gauge drift (2.3–2.4). With the 3 extra sensors, air filter (exhaust TC 5.2, boost −5.8), injector (fuel 6.0, exhaust TC 10.6) and turbocharger (exhaust TC 13.8, boost −14.8) become visible. Result for the platform: a sensor recommendation (fuel flow meter, exhaust thermocouple, boost gauge).
+**Aalto effects (most severe 20% of each test vs before; load drift removed with the reference data).** Air filter (filter loss +0.3 to +0.75 kPa): boost −1.7 to −2.6%, exhaust +1.7 to +7.7 °C. Cooler fouling (charge air +9.7 to +19.2 °C): exhaust +20 to +28 °C, efficiency −0.5 to −2.1%, boost +2.3 to +5.0%. Back pressure (+1.9 to +4.6 kPa): air flow −1.0 to −2.0%, boost −3.7 to −5.4%, exhaust +9 to +37 °C. Pump cavitation: oil-cooler water flow −28 to −34%, oil +2.2 to +5.2 °C, coolant barely changes (+0.3 to +0.4 °C). Plugged injector: stack exhaust changes little (−8 to +15 °C) but cylinder 3 runs 68–81 °C colder; the one-hole nozzle at 60% (efficiency −32%) and all bands below 55% load were left out as implausible fuel-meter readings.
 
-**Realism (port 2023–2025 loads, one random draw of gauge offsets).** Synthetic healthy readings have similar means and spreads to the real logbook (exhaust sd 17.1 vs 17.0 °C; current 32 vs 29 A; coolant and oil spreads 1.5–2.5× the real ones, because a random year offset is drawn per year).
+**Validation L3: twin vs Aalto (same fault size, same load fraction).** Direction agrees in **32 of 32** clear comparisons not used for fitting (checkpoint ≥ 80%: **PASS**). Size, twin / Aalto: median 0.73, middle half 0.54–1.03. The twin under-reacts most for the air filter (exhaust 0.3–0.4×) and over-reacts for pump trouble on oil (1.4–2.3×). Different engine (3 cylinders, about 350 rpm vs 6 cylinders, 1800 rpm), so only directions and rough sizes are expected to carry over. The injector fault's real signature (one cold cylinder) cannot be compared: neither the twin nor ARC Gloria has per-cylinder exhaust temperatures.
 
-**Dataset.** 460 episodes × 300 readings = 138,000 rows: 60 healthy episodes and 40 per fault. Each episode uses a real stretch of ARC Gloria's kW log, its own gauge offsets and exhaust-gauge sensitivity, and (for faults) a random onset (15–50% of the episode), rate (full severity after 0.4–1.5 episode lengths) and shape (steady or speeding up). Labels: fault, sensor_drifting, severity, health_class, steps_to_critical.
+**Detectability at 110 kW, Critical onset (change / reading noise; ≥ 3 visible in one reading).** Visible with the logbook gauges: charge-air cooler (charge air 8.5), cooling-water pump (oil 10.4, coolant 4.9), oil pressure loss (−4.9), fuel filter (−14.4), battery (−13.8), exhaust and coolant gauge drift (5.9, 4.9). Not visible in one reading: air filter, injector, turbocharger (exhaust gauge ≤ 0.3), oil cooler fouling and oil gauge drift (2.3; need a trend over many readings). With a fuel flow meter, an exhaust thermocouple and a boost gauge, air filter (6.5, −7.3), injector (6.0, 10.6) and turbocharger (18.3) become visible.
 
-**First learnability check (internal, not a result).** A random forest on 24-reading rolling means and change-from-start, split by episode: balanced accuracy 0.60 (health class) and 0.58 (fault type, from High onwards) with logbook gauges only; 0.68 and 0.68 with the 3 extra sensors. Leaves room for the ML stage.
+**Sensor layer and realism.** Reading noise (rounding removed) from port 2021: exhaust 11.8 °C, coolant 1.9, oil 3.3, charge air 2.0, oil pressure 4.0 psi, fuel pressure 1.2 psi, battery 0.15 V, current 16.8 A. Gauge offsets between the 8 unit-years: exhaust 13.6 °C, coolant 2.9, oil 2.9 (one random offset per episode). Exhaust-gauge sensitivity drawn per episode from the observed 0.09–0.56 (domain randomisation). Extra sensors with typical instrument noise: fuel flow 0.3 L/h, exhaust thermocouple 2 °C, boost 1 kPa. Synthetic healthy readings have similar means and spreads to the real port 2023–2025 logbook.
 
-**Pending.** L3 check of the other Aalto faults (injector, turbine, charge-air cooler, pump cavitation at all loads): needs `aalto_fault_signatures.csv` and `dataset_index.csv` from the user's full Aalto folder. Alarm limits from the ARC data dictionary to anchor the severity scales.
+**Dataset.** 460 episodes × 300 readings = 138,000 rows: 60 healthy episodes and 40 per fault, each on a real stretch of ARC Gloria's kW log, with its own gauge offsets and a random fault onset (15–50% of the episode), rate (full severity after 0.4–1.5 episode lengths) and shape (steady or speeding up). Labels: fault, sensor_drifting, severity, health_class, steps_to_critical.
+
+**Learnability check (internal, not a result).** Random forest on 24-reading rolling means and change-from-start, split by episode: balanced accuracy 0.62 (health class) and 0.63 (fault type, from High onwards) with logbook gauges only; 0.69 and 0.78 with the three extra sensors.
+
+**Limitations to state in the thesis.** Fault physics is simplified: one physical change per fault and no interactions between faults. Aalto is a different engine, so its numbers calibrate directions and rough sizes, not exact values. The injector's main real signature (one cold cylinder) is not modelled. The s = 1 end of each scale is set at 1.5 × the Critical-onset change by construction.
 
 ## Next: machine learning on the dataset
 

@@ -1,0 +1,12 @@
+variable,unit,normal_min,normal_max,description,note
+RPM,rpm,1795.0,1810.0,Generator engine speed.,
+Oil_Pressure,PSI,40.0,88.0,Lubrication system pressure.,
+Fuel_Pressure,PSI,25.0,45.0,Supplied fuel pressure.,
+Exhaust_Temp,°C,220.0,360.0,Exhaust gas temperature.,
+Oil_Temp,°C,40.0,105.0,Oil temperature.,
+Water_Temp,°C,35.0,95.0,Cooling water temperature.,"called Coolant_Temp in the dictionary, Water_Temp in the logbook files"
+Air_Temp,°C,20.0,40.0,Ambient/Intake air temperature.,"dictionary says ambient/intake 20-40 C, but logged values are about 80 C (treated as charge air)"
+Battery_Voltage,V,24.0,26.0,Voltage supplied by batteries.,
+Amperage,A,50.0,200.0,Generated electrical current.,
+kW,kW,80.0,150.0,Generated active power.,
+Frequency,Hz,59.5,60.5,Generated electrical frequency.,

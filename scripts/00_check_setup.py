@@ -30,6 +30,7 @@ for pkg in ["numpy", "pandas", "scipy", "matplotlib", "openpyxl", "sklearn"]:
 
 print("\n3. Prepared files (already included)")
 for f in ["cat3406c_fuel_targets.csv", "cat3406c_thermal_targets.csv", "cat3406c_industrial_sheets.csv",
+          "arc_normal_ranges.csv",
           "arc_gloria_generators_clean.csv", "aalto_af60_fault_signature.csv", "aalto_reference_by_load.csv",
           "aalto_reference_heat_balance.csv"]:
     report((ROOT / "data/processed" / f).exists(), f"data/processed/{f}")
@@ -39,7 +40,9 @@ raw = {
     "data/raw/arc_gloria": ["port_generator_2021_2025.xlsx", "starboard_generator_2021_2025.xlsx",
                             "data_dictionary_generators.xlsx"],
     "data/raw/aalto": ["Reference_Data.csv", "variable_dictionary.csv", "dataset_index.csv",
-                       "AF_Clogging/AF_Clogging_60_Load.csv"],
+                       "AF_Clogging/AF_Clogging_60_Load.csv", "AC_Fouling/AC_Fouling_60_Load.csv",
+                       "Turbine_Degradation/Turbine_Degradation_60_Load.csv", "Pump_Cavitation/CW_Pump_Cavitation_60_Load.csv",
+                       "Injector_Nozzle/Clogged_Injector_Nozzle2_LoadProgram.csv"],
     "data/raw/spec_sheets": ["LEHM1604.pdf", "LEHM1609.pdf", "LEHM5121.pdf", "3406C_industrial_300kVA.pdf"],
 }
 for folder, files in raw.items():

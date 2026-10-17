@@ -83,7 +83,7 @@ def plot_examples(data):
                          "xtick.color": "#52514e", "ytick.color": "#52514e"})
     status = {"Warning": "#fab219", "High": "#ec835a", "Critical": "#d03b3b"}
     picks = [("COOL", "Water_Temp", "Coolant temperature (C)"), ("OILC", "Oil_Temp", "Oil temperature (C)"),
-             ("OILP", "Oil_Pressure", "Oil pressure (psi)"), ("TC", "Boost_Pressure", "Boost pressure (kPa, extra sensor)")]
+             ("OILP", "Oil_Pressure", "Oil pressure (psi)"), ("CAC", "Air_Temp", "Charge-air temperature (C)")]
     fig, axes = plt.subplots(2, 2, figsize=(11, 6.2), sharex=True)
     for ax, (fault, col, title) in zip(axes.ravel(), picks):
         eps = data[data.fault == fault].groupby("episode").severity.max()
