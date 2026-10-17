@@ -289,6 +289,44 @@ Checkpoint (every heat flow within 2% of fuel energy on the test sheets): **PASS
 3. The aftercooler flow depends on hardware (separate circuit at 50 °C or 78 °C on these sheets), so its relative error is large; it is the smallest heat flow (1–2.5% of fuel energy for ARC Gloria). ARC Gloria's logged Air_Temp of about 81 °C suggests a jacket-water aftercooler, in which case this heat joins the coolant in Module 3 (to confirm there).
 4. Generator loss in Module 1 (19 kW per 240 ekW, from DM7523) is the highest of the 8 sheets (others 5.5–6.3% of rating). Refitting Module 1 with 6.1% or 5.0% changes fuel errors by at most 0.2 points (friction absorbs it), so the result does not depend on this assumption.
 
-## Next: Module 3, temperatures
+## Module 3: temperatures (done)
 
-Turn the heat flows into exhaust, coolant, oil and charge-air temperatures and compare them with ARC Gloria: tune on port 2021, validate on port 2023–25 and on the starboard set. Needs an air-flow model at part load (turbocharger) and a seawater heat-exchanger model.
+Code: `twin/temperatures.py` (model), `scripts/05_temperatures.py` (tuning and validation). Parameters: `twin/params/temperature_params.json`, `twin/params/unit_offsets.json`. Results: `data/processed/module3_validation.csv`, `docs/figures/module3_temperatures.png`.
+
+**What the ARC Gloria logbook shows (before modelling).** The logged temperatures change little with load. Coolant is thermostat-controlled (about 82–86 °C), oil runs about 10–13 °C above coolant, and the exhaust reading is about 250–320 °C. Most of the variation is between units and years, not with load: for example, starboard coolant reads 76–78 °C in 2023–2024 but 82–83 °C in 2021. The exhaust reading of port 2021 is unusually flat (+11 °C per 100 kW, against +36 to +74 °C per 100 kW in every other unit-year).
+
+**Model.**
+- Air flow = 0.20 kg/s (no load, 1800 rpm) + 14 × fuel flow (turbo boost). Matches the Caterpillar 1800 rpm sheets' air flow within 2% for DM2267 and DM2271 (DM2274, a prime rating with a larger air flow, is 11% lower).
+- Exhaust gas temperature: the temperature at which the exhaust mass flow carries Module 2's exhaust heat plus the heat of the warm intake air (engine room assumed 40 °C). NIST gas properties (`twin/gas.py`).
+- Coolant = thermostat opening temperature + gain × (coolant + aftercooler heat).
+- Oil = coolant + oil-cooler resistance × (friction + share × combustion heat to coolant).
+- Exhaust gauge (sensor layer) = a + b × gas temperature.
+
+**Check 1: full-load gas temperature vs the Caterpillar 1800 rpm sheets (no ARC data).** The twin gives 489–513 °C against printed stack temperatures of 538–551 °C (−6 to −9%). Same direction and size as Module 2's Check 1 finding that the sheets' exhaust heat is lower than their flow × temperature implies.
+
+**Check 2: tuned on port 2021 only (6 numbers).** Thermostat 82.9 °C + 0.033 °C/kW; oil cooler 0.364 °C/kW with 5.7% of combustion heat to oil; exhaust gauge reading = 265 + 0.086 × gas temperature.
+
+**Check 3: validation on port 2023–2025 (4,289 rows, never used for tuning).**
+
+| Temperature | Twin RMSE | Target | Bias | Average-of-2021 baseline | Best straight line fitted on the test data itself |
+|---|---|---|---|---|---|
+| Exhaust | 16.7 °C | 18 °C | +6.9 | 18.0 | 11.7 |
+| Coolant | 2.3 °C | 2.7 °C | −1.8 | 2.5 | 1.5 |
+| Oil | 3.1 °C | 3.5 °C | −2.1 | 3.3 | 2.2 |
+
+Checkpoint (all three within target): **PASS.** Per year: exhaust 15.0–17.9, coolant 1.9–3.5 (2024 is above target), oil 2.3–3.2. Exhaust with physics only (no gauge model, nothing tuned on ARC): 20.6 °C.
+
+**Check 4: transfer to the starboard generator.** Without calibration the levels are off (coolant −7.8 °C, oil −6.2 °C, exhaust +14.9 °C), so RMSE is 22.4 / 7.3 / 5.7 °C. With a one-time offset per gauge from the first 10% of starboard 2023–2025 (226 rows, May–June 2023), tested on the other 2,037 rows: 20.0 / 3.6 / 3.6 °C, against targets 18 / 2.7 / 3.5. The best straight line fitted on that test data itself gets 15.0 / 3.3 / 3.2 °C, so the starboard logs themselves are noisier than port's; the twin is within 5 / 0.3 / 0.4 °C of that reference. Report starboard as a transfer result, not a pass.
+
+**Observation: starboard 2021.** Against the twin, starboard 2021 reads +45 °C on exhaust and its oil pressure averages 72 psi against 60 psi in 2023–2025. Something changed on starboard between 2021 and 2023 (maintenance, a gauge change, or a fault that was repaired); there is no record of what. This is the kind of deviation the platform is meant to flag, but it cannot be confirmed.
+
+**Limitations to state in the thesis.**
+1. The temperatures are hand-logged gauge readings (exhaust in 5–10 °C steps, coolant and oil in 1 °C steps), so part of the RMSE is reading resolution and logging habit.
+2. The exhaust gauge model tuned on 2021 is nearly flat (b = 0.086) because the 2021 readings are flat. Later years respond about five times more to load. For the detectability study, also run the case b ≈ 0.45 (typical of the other unit-years) so the conclusion does not rest on one odd year.
+3. Seawater temperature is not logged hourly, so the coolant model has no seawater input; in the thermostat's working range this matters little, but it is untested.
+4. Air_Temp (about 81 °C) is not modelled yet. It reads a few degrees below the coolant outlet, which fits a jacket-water aftercooler fed by the cooler engine-inlet water, but the sensor's location is not documented.
+5. Unit and year offsets (gauges, thermostats) dominate the starboard error; each generator needs a one-time calibration of its gauge offsets.
+
+## Next: Module 4, electrical
+
+Amperage and frequency from load: current = kW / (√3 × V × power factor), with ARC Gloria's 440 V and the logged power factor implied by V × PF ≈ 425 V; frequency from the governor (droop or isochronous). Then: sensor layer and validation L2 wrap-up, fault injection.

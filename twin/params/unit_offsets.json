@@ -1,0 +1,12 @@
+{
+  "port": {
+    "exhaust": 0,
+    "coolant": 0,
+    "oil": 0
+  },
+  "stbd": {
+    "exhaust": 14.9,
+    "coolant": -7.8,
+    "oil": -6.2
+  }
+}

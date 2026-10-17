@@ -9,7 +9,7 @@ Final-year project starter. The data preparation is done; the twin is built modu
 | `data/raw/` | Downloaded source files (not in Git). See `PUT_FILES_HERE.txt` in each subfolder. |
 | `data/processed/` | Cleaned and derived files, ready to use (included). |
 | `docs/` | Proposal PDF, feasibility/timeline document, running setup summary. |
-| `scripts/` | `00_check_setup.py`, `01_clean_arc_gloria.py`, `02_aalto_signatures.py`, `03_calibrate_fuel.py`, `04_heat_split.py` |
+| `scripts/` | `00_check_setup.py`, `01_clean_arc_gloria.py`, `02_aalto_signatures.py`, `03_calibrate_fuel.py`, `04_heat_split.py`, `05_temperatures.py` |
 | `twin/` | Digital-twin code (Module 1 onwards). |
 | `notebooks/` | Jupyter notebooks for exploration and plots. |
 
@@ -35,8 +35,8 @@ python scripts/02_aalto_signatures.py     # -> Aalto reference tables + fault si
 |---|---|---|---|
 | 1. Fuel and power | `python scripts/03_calibrate_fuel.py` | Within 5% of spec-sheet fuel at all loads | Done (worst 4.6%) |
 | 2. Heat split | `python scripts/04_heat_split.py` | Every heat flow within 2% of fuel energy on 5 test sheets | Done (worst 1.3%) |
-| 3. Temperatures | | Exhaust ≤ 18 °C, coolant ≤ 2.7 °C, oil ≤ 3.5 °C RMSE on ARC Gloria | Next |
-| 4. Electrical | | Amperage and frequency match ARC Gloria | |
+| 3. Temperatures | `python scripts/05_temperatures.py` | Exhaust ≤ 18 °C, coolant ≤ 2.7 °C, oil ≤ 3.5 °C RMSE on ARC Gloria port 2023–25 | Done (16.7 / 2.3 / 3.1 °C) |
+| 4. Electrical | | Amperage and frequency match ARC Gloria | Next |
 
 Use the model in your own code:
 
@@ -48,6 +48,10 @@ print(r["fuel_l_per_h"], r["eta_electrical"])
 from twin.heat import heat_split
 h = heat_split(110)                       # where the fuel energy goes at 110 kW
 print(h["exhaust_kw"], h["coolant_kw"], h["surface_kw"], h["aftercooler_kw"])
+
+from twin.temperatures import engine_temperatures
+t = engine_temperatures(110)              # temperatures at 110 kW
+print(t["exhaust_gas_c"], t["coolant_c"], t["oil_c"], t["gauge_exhaust_c"])
 ```
 
 ## Data sources (all CC BY 4.0, cite them)

@@ -1,0 +1,7 @@
+temperature,twin_RMSE_C,target_C,pass,bias_C,baseline_2021_average_RMSE_C,best_possible_line_RMSE_C,check,no_calibration_RMSE,offset_C,after_offset_RMSE,best_possible_line_RMSE
+Exhaust,16.67,18.0,True,6.85,17.95,11.68,port 2023-2025,,,,
+Coolant,2.33,2.7,True,-1.76,2.47,1.51,port 2023-2025,,,,
+Oil,3.06,3.5,True,-2.06,3.32,2.21,port 2023-2025,,,,
+Exhaust,,18.0,,,,,starboard 2023-2025,22.36,14.87,19.97,15.01
+Coolant,,2.7,,,,,starboard 2023-2025,7.3,-7.82,3.57,3.32
+Oil,,3.5,,,,,starboard 2023-2025,5.65,-6.23,3.63,3.24
