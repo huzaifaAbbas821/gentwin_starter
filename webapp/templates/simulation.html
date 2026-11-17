@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% from "_macros.html" import chip, csrf, advance_buttons with context %}
+{% block title %}Simulation{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Simulation</h1>
+    <p>The demo runs on its own clock, starting {{ demo_start|when }}. Advancing it brings in the next readings: the real ARC Gloria logbook for the two ship sets, and the digital twin for the others. You can start any fault on a twin generator and watch whether the AI finds it.</p>
+  </div>
+  <div class="advance on-light"><span>Advance the clock</span>{{ advance_buttons(url_for('simulation')) }}</div>
+</div>
+
+<section class="panel">
+  <div class="panel-head"><h2>Generators and the hidden truth</h2></div>
+  <p class="note">The truth column is never shown to the AI. It is here so the panel can check the AI against what is really happening in the twin.</p>
+  <div class="table-wrap"><table>
+    <tr><th>Generator</th><th>Data</th><th>AI says</th><th>Truth in the twin</th><th>Start a fault</th></tr>
+    {% for r in rows %}{% set x = r.gen %}
+    <tr>
+      <td><a href="{{ url_for('generator', gid=x.id) }}">{{ x.code }}</a><br><span class="small muted">{{ x.name }}{{ ', 3 extra sensors' if x.sensor_set == 'logbook+3' }}</span></td>
+      <td class="small">{{ 'Real ARC Gloria logbook, replayed' if x.source == 'arc' else 'Digital twin' }}</td>
+      <td>{{ chip(r.st.health) }}{% if r.st.fault %}<br><span class="small">{{ fault_name(r.st.fault) }}</span>{% endif %}</td>
+      <td class="small">
+        {% if x.source == 'arc' %}Unknown (real ship)
+        {% elif r.truth %}<b>{{ fault_name(r.truth.fault) }}</b>, {{ '%.0f'|format(100 * r.truth.severity) }}% severity<br>started {{ r.truth.onset|when }}<br>Critical from {{ r.truth.critical_at|when }}
+        {% else %}Healthy{% endif %}
+      </td>
+      <td>
+        {% if x.source == 'twin' %}
+        <form method="post" action="{{ url_for('simulation_fault') }}" class="fault-form">
+          {{ csrf() }}<input type="hidden" name="generator_id" value="{{ x.id }}">
+          <select name="fault" aria-label="Fault">{% for code, f in faults.items() %}<option value="{{ code }}">{{ f[0] }}</option>{% endfor %}</select>
+          <select name="days" aria-label="Days until Critical">{% for d in [3, 5, 7, 10, 14] %}<option value="{{ d }}" {{ 'selected' if d == 5 }}>Critical in {{ d }} days</option>{% endfor %}</select>
+          <select name="shape" aria-label="How it develops"><option value="steady">Steady wear</option><option value="speeding">Speeding up</option></select>
+          <button class="btn small quiet">Start fault</button>
+        </form>
+        {% else %}—{% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </table></div>
+</section>
+
+<section class="panel" style="margin-top:18px">
+  <h2>Reset the demo</h2>
+  <p>Puts everything back to the start: one week of readings, no alerts, no jobs. Use it before a demonstration.</p>
+  <form method="post" action="{{ url_for('simulation_reset') }}" onsubmit="return confirm('Reset the demo? All alerts, jobs and typed readings will be removed.')">{{ csrf() }}
+    <button class="btn danger">Reset the demo</button>
+  </form>
+</section>
+{% endblock %}

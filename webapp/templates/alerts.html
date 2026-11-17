@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% from "_macros.html" import chip with context %}
+{% block title %}Alerts{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Alerts</h1>
+    <p>An alert opens when the AI says High or Critical for 3 readings in a row. It closes when the technician sent to it reports back.</p>
+  </div>
+</div>
+<section class="panel">
+  {% if rows %}
+  <div class="table-wrap"><table>
+    <tr><th>Opened</th><th>Generator</th><th>AI now</th><th>Worst</th><th>Suggested fault</th><th>Status</th><th>Technician</th><th></th></tr>
+    {% for a in rows %}
+    <tr>
+      <td class="small">{{ a.opened_ts|when }}</td>
+      <td><a href="{{ url_for('generator', gid=a.generator_id) }}">{{ a.code }}</a><br><span class="small muted">{{ a.site }}</span></td>
+      <td>{{ chip(a.health) }}</td><td>{{ chip(a.peak_health) }}</td>
+      <td>{{ fault_name(a.fault) }}</td>
+      <td>{{ {'open': 'Waiting for a technician', 'assigned': 'Technician sent', 'closed': 'Closed ' ~ (a.closed_ts|when)}[a.status] }}</td>
+      <td>{% if a.wo_id %}<a href="{{ url_for('job', wid=a.wo_id) }}">{{ a.full_name }}</a>{% else %}—{% endif %}</td>
+      <td>{% if a.status == 'open' %}<a class="btn small" href="{{ url_for('assign', aid=a.id) }}">Choose technician</a>{% endif %}</td>
+    </tr>
+    {% endfor %}
+  </table></div>
+  {% else %}<p class="empty">No alerts yet. Advance the demo clock on the Fleet page to let faults develop.</p>{% endif %}
+</section>
+{% endblock %}

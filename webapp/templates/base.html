@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}GenTwin{% endblock %} | GenTwin</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+{% if user %}
+<header class="topbar">
+  <a class="brand" href="{{ url_for('home') }}"><b>GenTwin</b><span>Caterpillar 3406C fleet</span></a>
+  {% set here = request.endpoint %}
+  <nav class="nav" aria-label="Main">
+    {% if user.role == 'manager' %}
+      <a href="{{ url_for('dashboard') }}" class="{{ 'on' if here in ('dashboard', 'generator') }}">Fleet</a>
+      <a href="{{ url_for('alerts') }}" class="{{ 'on' if here in ('alerts', 'assign') }}">Alerts{% if open_alerts %}<span class="badge">{{ open_alerts }}</span>{% endif %}</a>
+      <a href="{{ url_for('jobs') }}" class="{{ 'on' if here in ('jobs', 'job') }}">Work orders</a>
+      <a href="{{ url_for('technicians') }}" class="{{ 'on' if here == 'technicians' }}">Technicians</a>
+      <a href="{{ url_for('logbook') }}" class="{{ 'on' if here == 'logbook' }}">Logbook</a>
+      <a href="{{ url_for('feedback') }}" class="{{ 'on' if here == 'feedback' }}">Reports</a>
+      <a href="{{ url_for('simulation') }}" class="{{ 'on' if here == 'simulation' }}">Simulation</a>
+    {% else %}
+      <a href="{{ url_for('jobs') }}" class="{{ 'on' if here in ('jobs', 'job') }}">My jobs{% if my_open_jobs %}<span class="badge">{{ my_open_jobs }}</span>{% endif %}</a>
+      <a href="{{ url_for('logbook') }}" class="{{ 'on' if here == 'logbook' }}">Logbook</a>
+    {% endif %}
+    <a href="{{ url_for('about') }}" class="{{ 'on' if here == 'about' }}">How it works</a>
+  </nav>
+  <div class="clock" title="The platform runs on a demo clock that moves when a manager advances it"><small>Demo clock</small><b>{{ clock|when }}</b></div>
+  <div class="who">
+    <span>{{ user.full_name }}</span>
+    <form method="post" action="{{ url_for('logout') }}" class="inline">
+      <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+      <button class="btn quiet small">Sign out</button>
+    </form>
+  </div>
+</header>
+{% endif %}
+{% block body %}
+<main class="wrap">
+  {% with msgs = get_flashed_messages(with_categories=true) %}
+    {% if msgs %}<div class="flashes" role="status">{% for cat, m in msgs %}<div class="flash {{ cat }}">{{ m }}</div>{% endfor %}</div>{% endif %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+{% endblock %}
+<script src="{{ url_for('static', filename='d3.v7.min.js') }}"></script>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

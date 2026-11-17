@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% from "_macros.html" import chip, csrf with context %}
+{% block title %}Choose technician{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Choose a technician for {{ gen.code }}</h1>
+    <p>{{ gen.name }}, {{ gen.site }}. The AI says {{ chip(alert.health) }} and suggests <b>{{ fault_name(alert.fault) }}</b>{% if need %}, which needs the <b>{{ need }}</b> skill{% endif %}. Alert opened {{ alert.opened_ts|when }}.</p>
+  </div>
+  <a class="btn quiet" href="{{ url_for('generator', gid=gen.id) }}">Open generator</a>
+</div>
+
+<section class="panel">
+  <div class="panel-head"><h2>Recommended technicians</h2><span class="small muted">Best match first</span></div>
+  <div class="table-wrap"><table>
+    <tr><th>Technician</th><th>Skills</th><th class="num">Distance</th><th class="num">Open jobs</th><th class="num">Experience</th><th>Score out of 100</th><th></th></tr>
+    {% for r in ranking %}{% set t = r.technician %}
+    <tr class="{{ 'pick' if loop.first and r.available and r.reachable }}">
+      <td><b>{{ t.full_name }}</b><br><span class="small muted">{{ t.base }}{% if not r.available %}, on leave{% elif not r.reachable %}, outside this region{% endif %}</span></td>
+      <td class="small">{% for s in r.skills %}<span class="{{ 'skill-need' if s == need }}">{{ s }}</span>{{ ', ' if not loop.last }}{% endfor %}</td>
+      <td class="num">{{ '{:,.0f}'.format(r.km) }} km</td>
+      <td class="num">{{ r.open_jobs }}</td>
+      <td class="num">{{ '%.0f'|format(t.experience_years) }} years</td>
+      <td>
+        <b>{{ '%.0f'|format(r.score) }}</b>
+        <div class="scorebar" title="Skill {{ r.points.skill }}, availability {{ r.points.availability }}, workload {{ r.points.workload }}, distance {{ r.points.distance }}, experience {{ r.points.experience }}">
+          {% for k in ['skill', 'availability', 'workload', 'distance', 'experience'] %}<i class="s-{{ k }}" style="width:{{ r.points[k] }}%"></i>{% endfor %}
+        </div>
+      </td>
+      <td>
+        {% if r.available %}
+        <form method="post">{{ csrf() }}<input type="hidden" name="technician_id" value="{{ t.id }}">
+          <button class="btn small{{ '' if loop.first else ' quiet' }}">Send {{ t.full_name.split()[0] }}</button></form>
+        {% else %}<span class="small muted">Not available</span>{% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </table></div>
+  <div class="legend" style="margin-top:12px">
+    {% for k, w in weights.items() %}<span><i class="sq s-{{ k }}"></i>{{ k|capitalize }} up to {{ w }}</span>{% endfor %}
+  </div>
+  <p class="note" style="margin-top:10px">Skill: has the skill the suggested fault needs (half marks for everyone when the fault is unclear). Availability: not on leave. Workload: fewer open jobs is better, 3 or more scores 0. Distance: closer is better, 300 km or more scores 0. Experience: full marks at 15 years. Technicians more than 1,000 km away are listed last.</p>
+</section>
+{% endblock %}

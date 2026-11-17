@@ -4,6 +4,7 @@ Run from the project folder:
     python scripts/00_check_setup.py
 """
 import importlib
+import importlib.metadata
 import sys
 from pathlib import Path
 
@@ -21,10 +22,11 @@ print("1. Python version")
 report(sys.version_info >= (3, 10), f"Python {sys.version.split()[0]} (need 3.10 or newer)")
 
 print("\n2. Packages")
-for pkg in ["numpy", "pandas", "scipy", "matplotlib", "openpyxl", "sklearn"]:
+for pkg in ["numpy", "pandas", "scipy", "matplotlib", "openpyxl", "sklearn", "joblib", "flask"]:
     try:
-        m = importlib.import_module(pkg)
-        report(True, f"{pkg} {getattr(m, '__version__', '')}")
+        importlib.import_module(pkg)
+        dist = {"sklearn": "scikit-learn"}.get(pkg, pkg)
+        report(True, f"{pkg} {importlib.metadata.version(dist)}")
     except ImportError:
         report(False, f"{pkg} not installed -> run: pip install -r requirements.txt")
 
@@ -52,7 +54,15 @@ for folder, files in raw.items():
 print("\n5. Twin code (one line per module file)")
 for f in ["twin/engine.py", "scripts/03_calibrate_fuel.py", "twin/gas.py", "twin/heat.py", "scripts/04_heat_split.py",
           "twin/temperatures.py", "scripts/05_temperatures.py", "twin/electrical.py", "scripts/06_electrical.py",
-          "twin/simulate.py", "twin/faults.py", "scripts/07_faults_check.py", "scripts/08_generate_dataset.py"]:
+          "twin/simulate.py", "twin/faults.py", "scripts/07_faults_check.py", "scripts/08_generate_dataset.py",
+          "twin/features.py", "scripts/09_train_models.py", "scripts/10_apply_to_arc.py"]:
     report((ROOT / f).exists(), f)
+
+print("\n6. Web platform")
+for f in ["webapp/app.py", "webapp/ai.py", "webapp/db.py", "webapp/sim.py", "webapp/recommend.py", "webapp/knowledge.py",
+          "webapp/setup_demo.py", "webapp/templates/dashboard.html", "webapp/static/style.css", "webapp/static/d3.v7.min.js",
+          "scripts/11_setup_platform.py", "scripts/12_run_platform.py"]:
+    report((ROOT / f).exists(), f)
+report((ROOT / "models/health_logbook.joblib").exists(), "models/health_logbook.joblib (made by 09_train_models.py)")
 
 print("\nAll set." if ok else "\nSome items are missing; see [MISS] lines above.")

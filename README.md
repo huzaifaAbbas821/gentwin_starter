@@ -9,8 +9,10 @@ Final-year project starter. The data preparation is done; the twin is built modu
 | `data/raw/` | Downloaded source files (not in Git). See `PUT_FILES_HERE.txt` in each subfolder. |
 | `data/processed/` | Cleaned and derived files, ready to use (included). |
 | `docs/` | Proposal PDF, feasibility/timeline document, running setup summary. |
-| `scripts/` | `00_check_setup.py`, `01_clean_arc_gloria.py`, `02_aalto_signatures.py`, `03_calibrate_fuel.py`, `04_heat_split.py`, `05_temperatures.py`, `06_electrical.py`, `07_faults_check.py`, `08_generate_dataset.py` |
-| `twin/` | Digital-twin code (Module 1 onwards). |
+| `scripts/` | `00_check_setup.py`, `01_clean_arc_gloria.py`, `02_aalto_signatures.py`, `03_calibrate_fuel.py`, `04_heat_split.py`, `05_temperatures.py`, `06_electrical.py`, `07_faults_check.py`, `08_generate_dataset.py`, `09_train_models.py`, `10_apply_to_arc.py`, `11_setup_platform.py`, `12_run_platform.py` |
+| `twin/` | Digital-twin code (Module 1 onwards), fault library, AI features. |
+| `models/` | Trained AI models (not in Git; re-create with `09_train_models.py`). |
+| `webapp/` | The web platform (Flask): fleet view, alerts, technician recommendation, jobs, closed loop. |
 | `notebooks/` | Jupyter notebooks for exploration and plots. |
 
 ## Setup (once)
@@ -77,6 +79,45 @@ the real Aalto fault experiments (direction agrees in 32 of 32 comparisons). Eac
 health class (Normal / Warning / High / Critical) and `steps_to_critical`. Columns starting with `true_` are the
 twin's hidden values: never use them as model inputs. The dataset is not stored in Git; re-create it with the script
 (fixed random seed, so everyone gets the same file).
+
+## AI models
+
+```
+python scripts/09_train_models.py   # health class, fault type, readings to Critical; vs ordinary gauge alarms (~2-3 min)
+python scripts/10_apply_to_arc.py   # run the trained model on the real ARC Gloria logbook
+```
+
+Features (`twin/features.py`) are physics-informed: each gauge's difference from what the healthy twin expects at the
+current load, averaged and trended over the last 6 and 24 readings. Models are scikit-learn gradient-boosted trees,
+trained on 75% of the episodes and tested on the other 25%.
+
+## Web platform
+
+```
+pip install flask                     # once (it is in requirements.txt)
+python scripts/11_setup_platform.py   # create or reset the demo database (data/platform/gentwin.db)
+python scripts/12_run_platform.py     # start it; opens http://127.0.0.1:5000 (stop with Ctrl+C)
+```
+
+Sign in as `manager` / `manager123`, or as a technician (`ali`, `usman`, `bilal`, `hamza`, `sana`, `carlos`, `andres`)
+with `tech123`. The demo has six Caterpillar 3406C sets: the two REAL ARC Gloria sets (their July-September 2025
+logbook, replayed hour by hour) and four sets simulated by the twin, three of which develop a fault. The demo clock
+moves only when the manager presses an advance button, so a demonstration is repeatable.
+
+| Part | File |
+|---|---|
+| Pages and roles (manager, technician) | `webapp/app.py`, `webapp/templates/` |
+| AI on each new reading, alerts (High or Critical 3 readings in a row) | `webapp/ai.py` |
+| Technician recommendation (skill 40, availability 20, workload 15, distance 15, experience 10) | `webapp/recommend.py` |
+| Demo data: ARC replay, twin generators, start a fault | `webapp/sim.py`, `webapp/setup_demo.py` |
+| Fault checklists, skills, sensor advice | `webapp/knowledge.py` |
+| Database tables | `webapp/db.py` (SQLite) |
+
+Closed loop: the technician's report closes the alert, is stored as a label (download it from Reports as CSV),
+and a repair resets that generator's AI baseline. On a twin generator, the repair removes the simulated fault only
+if the technician repaired the fault that was really there.
+
+Bundled for offline use: d3 v7 (ISC licence) and the TeX Gyre Heros fonts (GUST font licence).
 
 ## Data sources (all CC BY 4.0, cite them)
 

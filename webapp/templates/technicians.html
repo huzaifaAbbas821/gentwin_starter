@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% from "_macros.html" import csrf with context %}
+{% block title %}Technicians{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Technicians</h1>
+    <p>Skills, base and experience decide who is recommended for an alert. Workload counts the jobs each technician has open.</p>
+  </div>
+</div>
+<section class="panel">
+  <div class="table-wrap"><table>
+    <tr><th>Name</th><th>Sign-in</th><th>Base</th><th>Skills</th><th class="num">Experience</th><th class="num">Open jobs</th><th class="num">Closed jobs</th><th>Availability</th></tr>
+    {% for t in rows %}
+    <tr>
+      <td><b>{{ t.full_name }}</b>{% if t.phone %}<br><span class="small muted">{{ t.phone }}</span>{% endif %}</td>
+      <td class="small">{{ t.username or '—' }}</td>
+      <td>{{ t.base }}</td>
+      <td class="small">{{ t.skills }}</td>
+      <td class="num">{{ '%.0f'|format(t.experience_years) }} years</td>
+      <td class="num">{{ t.open_jobs }}</td>
+      <td class="num">{{ t.done_jobs }}</td>
+      <td>
+        <form method="post" action="{{ url_for('technician_availability', tid=t.id) }}" class="inline">{{ csrf() }}
+          <select name="availability" onchange="this.form.submit()" aria-label="Availability of {{ t.full_name }}">
+            <option value="available" {{ 'selected' if t.availability == 'available' }}>Available</option>
+            <option value="on_leave" {{ 'selected' if t.availability == 'on_leave' }}>On leave</option>
+          </select>
+          <noscript><button class="btn small quiet">Save</button></noscript>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </table></div>
+</section>
+
+<section class="panel" style="margin-top:18px">
+  <h2>Add a technician</h2>
+  <form method="post">{{ csrf() }}
+    <div class="form-grid">
+      <div class="field"><label for="n">Full name</label><input id="n" type="text" name="full_name" required></div>
+      <div class="field"><label for="ph">Phone</label><input id="ph" type="text" name="phone"></div>
+      <div class="field"><label for="b">Base (city)</label><input id="b" type="text" name="base" required></div>
+      <div class="field"><label for="la">Latitude</label><input id="la" type="text" name="lat" placeholder="33.68" required></div>
+      <div class="field"><label for="lo">Longitude</label><input id="lo" type="text" name="lon" placeholder="73.05" required></div>
+      <div class="field"><label for="y">Years of experience</label><input id="y" type="number" name="years" min="0" max="50" step="1" required></div>
+      <div class="field"><label for="un">Username</label><input id="un" type="text" name="username" required></div>
+      <div class="field"><label for="pw">Password (6 or more characters)</label><input id="pw" type="password" name="password" minlength="6" required></div>
+    </div>
+    <div class="field" style="margin-top:14px"><span class="label">Skills</span>
+      <div class="checks-row">{% for s in skills %}<label><input type="checkbox" name="skill_{{ s }}" value="1"> {{ s }}</label>{% endfor %}</div>
+    </div>
+    <div class="actions"><button class="btn">Add technician</button></div>
+  </form>
+</section>
+{% endblock %}

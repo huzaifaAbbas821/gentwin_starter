@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% from "_macros.html" import signal_text, chip, advance_buttons with context %}
+{% block title %}Fleet{% endblock %}
+{% block content %}
+<section class="annunciator" aria-labelledby="fleet-title">
+  <div class="annunciator-head">
+    <div>
+      <h1 id="fleet-title">Fleet</h1>
+      <p>{{ counts.Normal }} normal, {{ counts.Warning }} warning, {{ counts.High }} high, {{ counts.Critical }} critical. A flashing tile has an alert with no technician yet.</p>
+    </div>
+    <div class="advance"><span>Advance the demo clock</span>{{ advance_buttons(url_for('dashboard')) }}</div>
+  </div>
+  <div class="tiles">
+    {% for r in rows %}{% set st = r.st %}{% set h = st.health %}{% set stale = r.stale and not r.alert %}
+    <a class="tile is-{{ 'stale' if stale else h|lower }}{{ ' is-learning' if st.learning }}{{ ' blink' if r.alert and r.alert.status == 'open' }}"
+       href="{{ url_for('generator', gid=r.gen.id) }}">
+      <span class="lamp" aria-hidden="true"></span>
+      <span class="tile-code">{{ r.gen.code }}</span>
+      <span class="tile-name">{{ r.gen.name }}</span>
+      <span class="tile-state">{{ 'No data' if stale else h }}</span>
+      <span class="tile-line">
+        {% if stale %}No readings for {{ r.stale_days }} (not running, or not logged)
+        {% elif st.learning %}Learning its normal level: {{ st.n }} of 24 readings
+        {% elif h == 'Normal' %}Running normally{% if st.kW is not none %} at {{ '%.0f'|format(st.kW) }} kW{% endif %}
+        {% elif h == 'Warning' %}{% if st.signals %}Early signs: {{ signal_text(st.signals[0]) }}{% else %}Possible early signs; no gauge clearly changed yet{% endif %}
+        {% else %}{{ fault_name(st.fault) }}{% endif %}
+      </span>
+      <span class="tile-line">
+        {% if stale %}
+        {% elif h == 'Critical' %}Critical now
+        {% elif st.to_critical is not none and h != 'Normal' %}Critical in {{ st.to_critical|hours }}{% endif %}
+        {% if r.alert and r.alert.status == 'assigned' %}<br>Technician sent{% endif %}
+      </span>
+      <span class="tile-foot">{{ r.gen.site }}<br>Last reading {{ r.last.ts|when if r.last else 'none yet' }}</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<div class="cols" style="margin-top:18px">
+  <section class="panel">
+    <div class="panel-head"><h2>Needs a technician</h2><a href="{{ url_for('alerts') }}" class="small">All alerts</a></div>
+    {% if alerts %}
+    <div class="table-wrap"><table>
+      <tr><th>Generator</th><th>AI now</th><th>Suggested fault</th><th>Since</th><th></th></tr>
+      {% for a in alerts %}
+      <tr>
+        <td><a href="{{ url_for('generator', gid=a.generator_id) }}">{{ a.code }}</a><br><span class="muted small">{{ a.name }}</span></td>
+        <td>{{ chip(a.health) }}</td>
+        <td>{{ fault_name(a.fault) }}</td>
+        <td class="small nowrap">{{ a.opened_ts|short }}</td>
+        <td><a class="btn small" href="{{ url_for('assign', aid=a.id) }}">Choose technician</a></td>
+      </tr>
+      {% endfor %}
+    </table></div>
+    {% else %}<p class="empty">No open alerts. An alert opens when the AI says High or Critical for 3 readings in a row.</p>{% endif %}
+  </section>
+  <section class="panel">
+    <div class="panel-head"><h2>Being checked</h2><a href="{{ url_for('jobs') }}" class="small">All work orders</a></div>
+    {% if jobs %}
+    <div class="table-wrap"><table>
+      <tr><th>Generator</th><th>Technician</th><th>AI suggested</th><th>Sent</th></tr>
+      {% for j in jobs %}
+      <tr>
+        <td><a href="{{ url_for('job', wid=j.id) }}">{{ j.code }}</a></td>
+        <td>{{ j.full_name }}</td>
+        <td>{{ fault_name(j.ai_fault) }}</td>
+        <td class="small nowrap">{{ j.assigned_ts|short }}</td>
+      </tr>
+      {% endfor %}
+    </table></div>
+    {% else %}<p class="empty">No technician is out on a job.</p>{% endif %}
+  </section>
+</div>
+
+<section class="panel" style="margin-top:18px">
+  <div class="panel-head"><h2>Latest readings</h2><a class="small" href="{{ url_for('generator_new') }}">Add a generator</a></div>
+  <div class="table-wrap"><table>
+    <tr><th>Generator</th><th>Time</th><th class="num">Load kW</th><th class="num">Exhaust °C</th><th class="num">Coolant °C</th>
+        <th class="num">Oil °C</th><th class="num">Charge air °C</th><th class="num">Oil psi</th><th class="num">Fuel psi</th><th class="num">Battery V</th><th>Source</th></tr>
+    {% for r in rows %}{% set x = r.last %}
+    <tr>
+      <td><a href="{{ url_for('generator', gid=r.gen.id) }}">{{ r.gen.code }}</a></td>
+      {% if x %}
+      <td class="small nowrap">{{ x.ts|short }}</td>
+      {% for c in ['kW', 'Exhaust_Temp', 'Water_Temp', 'Oil_Temp', 'Air_Temp', 'Oil_Pressure', 'Fuel_Pressure', 'Battery_Voltage'] %}
+      <td class="num">{{ ('%.1f'|format(x[c]) if c == 'Battery_Voltage' else '%.0f'|format(x[c])) if x[c] is not none else '—' }}</td>
+      {% endfor %}
+      {% else %}<td colspan="9" class="muted">No readings yet</td>{% endif %}
+      <td class="small muted">{{ {'arc': 'Real logbook (replay)', 'twin': 'Digital twin', 'manual': 'Typed / uploaded'}[r.gen.source] }}</td>
+    </tr>
+    {% endfor %}
+  </table></div>
+</section>
+{% endblock %}

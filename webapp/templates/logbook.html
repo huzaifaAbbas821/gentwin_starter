@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% from "_macros.html" import csrf with context %}
+{% block title %}Logbook{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Logbook</h1>
+    <p>Type in an hourly reading from the gauges, or upload many at once as a CSV file. The AI checks every reading as soon as it is saved.</p>
+  </div>
+</div>
+<div class="cols">
+  <section class="panel">
+    <h2>Enter a reading</h2>
+    <form method="post">{{ csrf() }}
+      <div class="form-grid">
+        <div class="field"><label for="gen">Generator</label>
+          <select id="gen" name="generator_id">
+            {% for x in gens %}<option value="{{ x.id }}" data-extra="{{ 1 if x.sensor_set == 'logbook+3' else 0 }}" {{ 'selected' if x.id == sel }}>{{ x.code }} {{ x.name }}</option>{% endfor %}
+          </select></div>
+        <div class="field"><label for="ts">Date and time</label><input id="ts" type="datetime-local" name="ts" value="{{ clock_input }}" required></div>
+        <div class="field"><label for="kW">Load (kW)</label><input id="kW" type="number" step="any" name="kW" required></div>
+        {% for c in sensors %}
+        <div class="field"><label for="{{ c }}">{{ gauge(c)[0] }} ({{ gauge(c)[1] }})</label><input id="{{ c }}" type="number" step="any" name="{{ c }}"></div>
+        {% endfor %}
+        {% for c in extra %}
+        <div class="field" data-extra-field><label for="{{ c }}">{{ gauge(c)[0] }} ({{ gauge(c)[1] }})</label><input id="{{ c }}" type="number" step="any" name="{{ c }}"></div>
+        {% endfor %}
+      </div>
+      <p class="note" style="margin-top:12px">Leave a gauge empty if it was not read. Load is needed: the AI compares every gauge with the healthy twin at this load.</p>
+      <div class="actions"><button class="btn">Save reading</button></div>
+    </form>
+  </section>
+  <section class="panel">
+    <h2>Upload a CSV file</h2>
+    <p>One row per reading. Columns: <b>ts</b> (or <b>dt</b>) for the time, <b>kW</b>, and any of the gauge columns named as in the ARC Gloria logbook:</p>
+    <p class="small muted">{{ (sensors + extra)|join(', ') }}</p>
+    <form method="post" action="{{ url_for('logbook_upload') }}" enctype="multipart/form-data">{{ csrf() }}
+      <input type="hidden" name="generator_id" value="{{ sel }}" data-generator-field>
+      <div class="field"><label for="file">CSV file</label><input id="file" type="file" name="file" accept=".csv,text/csv" required></div>
+      <p class="note" style="margin-top:10px">For the generator chosen on the left. Rows older than its latest reading are skipped.</p>
+      <div class="actions"><button class="btn">Upload readings</button></div>
+    </form>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}<script>initLogbook(document.getElementById("gen"));</script>{% endblock %}

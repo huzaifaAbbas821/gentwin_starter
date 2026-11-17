@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<section class="panel" style="max-width:640px">
+  <h1 style="margin-bottom:10px">{{ title }}</h1>
+  <p>{{ message }}</p>
+  <div class="actions"><a class="btn quiet" href="{{ url_for('home') if user else url_for('login') }}">Go to the start page</a></div>
+</section>
+{% endblock %}

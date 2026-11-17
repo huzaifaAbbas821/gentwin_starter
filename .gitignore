@@ -11,3 +11,9 @@ data/raw/**
 
 # Large generated datasets (re-create with the scripts)
 data/synthetic/
+
+# Trained models (re-create with scripts/09_train_models.py)
+models/
+
+# Platform demo database and session key (re-create with scripts/11_setup_platform.py)
+data/platform/

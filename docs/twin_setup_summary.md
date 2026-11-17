@@ -393,6 +393,62 @@ ARC normal ranges (data dictionary): RPM 1795–1810, oil pressure 40–88 psi, 
 
 **Limitations to state in the thesis.** Fault physics is simplified: one physical change per fault and no interactions between faults. Aalto is a different engine, so its numbers calibrate directions and rough sizes, not exact values. The injector's main real signature (one cold cylinder) is not modelled. The s = 1 end of each scale is set at 1.5 × the Critical-onset change by construction.
 
-## Next: machine learning on the dataset
+## AI models (first version done)
 
-Train and compare models (random forest / gradient boosting on window features, then a small sequence model): health class, fault type, and steps_to_critical. Test sim-to-real by applying the trained model to the real ARC Gloria logs (it should call them Normal, and flag starboard 2021).
+Code: `twin/features.py` (physics-informed features), `scripts/09_train_models.py` (training and evaluation), `scripts/10_apply_to_arc.py` (real-data check). Models: `models/*.joblib` (not in Git). Results: `data/processed/ml_results.csv`, `data/processed/ml_early_warning.csv`, `data/processed/arc_predictions.csv`, `docs/figures/ml_confusion.png`, `docs/figures/ml_early_warning.png`, `docs/figures/arc_health.png`.
+
+**Features.** For each gauge: reading minus what the healthy twin expects at the current load (residual), then its mean over the last 24 and 6 readings, its spread over 24, its change since the start of the record (removes a gauge's fixed offset) and its trend (6 vs 24). Only past readings are used. Same code on synthetic and real data.
+
+**Models.** scikit-learn HistGradientBoosting (balanced class weights), trained on 345 episodes (75%) and tested on 115 episodes never seen in training (split by episode, same share of each fault). Each model trained twice: logbook gauges only, and logbook + 3 extra sensors (fuel flow, exhaust thermocouple, boost).
+
+**Results on the test episodes** (official numbers: run on the project laptop, 18 Oct 2026. A second machine with a newer scikit-learn gave results within 0.04 (4 points) of these; small differences between library versions are expected).
+
+| Task | Logbook gauges only | Logbook + 3 extra sensors |
+|---|---|---|
+| Health class (Normal / Warning / High / Critical), balanced accuracy | 0.62 | 0.80 |
+| Critical recall | 0.62 | 0.88 |
+| Fault type (from High onwards), balanced accuracy | 0.67 | 0.95 |
+| Readings left until Critical, mean error (always-median baseline 64.7) | 55.4 | 47.6 |
+
+Fault type with logbook gauges only: charge-air cooler, cooling-water pump, oil pressure, fuel filter, battery recognised 99–100%; gauge drift 78%; oil cooler 41%; air filter 16%, turbocharger 20%, injector 2% (the logbook cannot see them, as the detectability study predicted). With the 3 extra sensors these three reach 100%.
+
+**Early warning vs ordinary gauge alarms** (51 test episodes that reach Critical; alarm = 3 readings in a row; gauge alarm = reading outside the ship's normal range):
+
+| System | Warned before Critical | Warned at least a day (24 readings) ahead | Median lead (readings) | Healthy episodes with a false alarm |
+|---|---|---|---|---|
+| Gauge alarms (ARC normal ranges) | 33% | 25% | 15 | 13% (2 of 15) |
+| AI, logbook gauges | 73% | 63% | 51 | 13% (2 of 15) |
+| AI, logbook + 3 extra sensors | 98% | 88% | 52 | 13% (2 of 15) |
+
+Gauge alarms fire, by definition, only when a reading leaves its normal range, which is where Critical starts; the AI recognises the developing fault earlier, with the same false-alarm rate. Only 15 healthy episodes are in the test set, so false-alarm rates cannot be compared more finely (the second machine gave 1 of 15 for the logbook AI).
+
+**Sim-to-real check: the model on the REAL ARC Gloria logbook (never seen in training).** Laptop run: 86% of readings Normal, 12% Warning, 3% High or Critical (second machine: 88 / 10 / 1).
+
+- **Flags cluster in August.** Longest High/Critical stretches: starboard 10 Aug 2021 (charge-air cooler), port 12–13 Aug 2021 (oil cooler), port 30–31 Aug 2025 (charge-air cooler). In August the logged charge air and oil run hotter than at the start of each record (for example starboard 2021: charge air 88.5 °C vs 82.6 °C in January; 2025: 80–81 °C in July to 88–89 °C in August on BOTH generators, back to 82–83 °C in September). The same pattern in two different years and on both units points to the hot season (engine-room or cooling-water temperature), not to fouled coolers. The twin has no seawater or engine-room temperature input; that is the next improvement.
+- **Starboard 2025 oil pressure.** The laptop model flags 5–15 Aug 2025 on starboard as lube-oil pressure loss (the second machine's model flags 6 Aug, also oil pressure). In the logbook, starboard 2025 oil pressure drops from about 60 to 40–42 psi (the ARC minimum is 40) in several stretches: 1–2 Jul, 22 Jul, 2 Aug, 5 Aug 09:00–15:00, 21 Aug 09:00–14:00; 26 readings at or below 42 psi, against at most 3 in any other unit-year. The port generator read 61–62 psi at the same time. A real recurring symptom on one unit; the cause (real pressure loss, the gauge, or how it was read) cannot be known from the data. This is the case for the platform's technician check.
+- **Flags depend on the model build.** Two machines (different scikit-learn versions) agree on the overall picture (86–88% Normal, August and starboard-2025 oil pressure) but not on every flagged stretch. Flags on real data are therefore leads for a technician, not diagnoses.
+- The level shift on starboard between 2021 and 2023 (exhaust +45 °C vs the twin, oil pressure 72 → 60 psi) is not flagged: the features treat a constant level as a gauge offset.
+
+**Limitations to state in the thesis.** Trained on simulated faults only; real fault labels for this ship do not exist. Classes are fixed severity bands, so Warning is hard to separate from Normal. Readings-to-Critical error is large (about 2 days) because fault speed varies a lot between episodes. The real-data check can show the model is quiet on healthy machines and reacts to real symptoms, but cannot measure accuracy on real faults.
+
+## Web platform (first version done)
+
+Code: `webapp/` (Flask, SQLite), `scripts/11_setup_platform.py` (create or reset the demo), `scripts/12_run_platform.py` (start it at http://127.0.0.1:5000). Database: `data/platform/gentwin.db` (not in Git).
+
+**Roles.** Manager: fleet view, alerts, choosing a technician, technicians, logbook, technician reports, simulation control. Technician: own jobs, logbook, reporting findings. Passwords are hashed (Werkzeug); every form carries a CSRF token.
+
+**Demo fleet (six Caterpillar 3406C sets).** ARC-P and ARC-S: the REAL ARC Gloria logbook, July–September 2025, replayed hour by hour. GEN-03 to GEN-06: simulated by the twin at four made-up sites (hospital Islamabad, textile mill Faisalabad, data centre Lahore with the 3 extra sensors, telecom site Rawalpindi); cooling-water pump, oil cooler and air filter faults develop on the first three, the fourth stays healthy. The demo clock starts 1 July 2025, the setup loads the first week, and the manager advances it (1 hour to 7 days). Any of the 10 faults can be started on a twin generator from the Simulation page, which also shows the hidden truth (never given to the AI) so the panel can check the AI.
+
+**AI in the platform.** Every new reading goes through the models of `scripts/09_train_models.py` (logbook models, or logbook + 3 models for generators with the extra sensors), with the same physics-informed features. Shown status = the least severe of the last 3 readings (one odd reading does not change the panel). An alert opens after 3 High or Critical readings in a row, the same rule as the evaluation. The generator page explains the call: class probabilities, suggested fault, time to Critical, the gauges that moved most since the start of the record (in units of normal reading scatter), the readings against the healthy twin, a checklist for the technician, and sensor advice from the detectability study.
+
+**Technician recommendation.** Score out of 100: skill for the suggested fault 40, availability 20, workload (open jobs) 15, distance (haversine, 0 at 300 km) 15, experience 10. Technicians more than 1,000 km away are listed last. The score breakdown is shown and stored with the work order.
+
+**Closed loop.** The technician reports: the AI was right / a different fault / no fault, plus the action and notes. This closes the alert and the job, is stored as a label (Reports page; CSV download with the readings from 48 h before the alert to the report), and, if ticked, resets the generator's AI baseline. On a twin generator the repair removes the simulated fault only if the technician repaired the fault that was really there.
+
+**Demo check (18 Oct 2026).** From the first week: GEN-04 (oil cooler) alert 12 Jul 23:00, GEN-03 (cooling-water pump) 13 Jul 03:00, GEN-05 (air filter, extra sensors) 13 Jul 09:00, each about 3–4 days before the twin's Critical point, with the right suggested fault. Recommended technicians: Ali Raza (cooling, Islamabad), Bilal Ahmed (air and turbo, Lahore), Hamza Khan (lubrication, Faisalabad). After Ali's repair report, GEN-03 returned to Normal. The healthy GEN-06 shows Warning at times but no alert, matching the weak Warning class.
+
+**Limitations.** Local demo server (Flask development server), one engine model, and a demo clock instead of live sensors. Readings come from the replayed logbook, the twin, typed entries or CSV upload. Retraining with the technician labels is not automated yet.
+
+## Next
+
+Retrain with technician labels; give the twin a sea-water / engine-room temperature input; thesis write-up and defense demo script.

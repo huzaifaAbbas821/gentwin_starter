@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% from "_macros.html" import chip, csrf, signal_text with context %}
+{% block title %}Job {{ wo.id }}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Job {{ wo.id }}: {{ gen.code }} {{ gen.name }}</h1>
+    <p>{{ gen.site }}. Sent to {{ wo.full_name }} on {{ wo.assigned_ts|when }}{% if detail.rank %}, recommendation rank {{ detail.rank }} with {{ '%.0f'|format(wo.score) }} of 100 points{% endif %}.</p>
+  </div>
+  <a class="btn quiet" href="{{ url_for('generator', gid=gen.id) }}">Open generator</a>
+</div>
+
+<div class="cols">
+  <div class="stack">
+    <section class="panel">
+      <h2>What the AI reported</h2>
+      <dl class="facts">
+        <dt>Alert opened</dt><dd>{{ alert.opened_ts|when }}</dd>
+        <dt>Worst so far</dt><dd>{{ chip(alert.peak_health) }}</dd>
+        <dt>Suggested fault</dt><dd>{{ fault_name(alert.fault) }}</dd>
+        <dt>Now</dt><dd>{{ chip(st.health) }}</dd>
+      </dl>
+      {% if signals %}
+      <h3 style="margin-top:16px">Gauges that had changed</h3>
+      <ul class="signals">{% for s in signals %}<li><span>{{ signal_text(s) }}</span><span>{{ '%.1f'|format(s.z|abs) }} × normal scatter</span></li>{% endfor %}</ul>
+      {% endif %}
+    </section>
+    {% if checks %}
+    <section class="panel">
+      <h2>Checks to do</h2>
+      <ol class="checks">{% for c in checks %}<li>{{ c }}</li>{% endfor %}</ol>
+    </section>
+    {% endif %}
+  </div>
+
+  <section class="panel">
+    {% if wo.status == 'done' %}
+      <h2>Technician's report</h2>
+      <dl class="facts">
+        <dt>Finding</dt><dd>{{ {'confirmed': 'The AI was right', 'different_fault': 'A different fault', 'no_fault': 'No fault found'}[wo.result] }}</dd>
+        <dt>Fault found</dt><dd>{{ fault_name(wo.found_fault) }}</dd>
+        <dt>Action</dt><dd>{{ wo.action }}</dd>
+        <dt>AI baseline</dt><dd>{{ 'Reset after the job' if wo.reset_baseline else 'Kept' }}</dd>
+        <dt>Closed</dt><dd>{{ wo.closed_ts|when }}</dd>
+      </dl>
+      {% if wo.notes %}<p style="margin-top:14px">{{ wo.notes }}</p>{% endif %}
+    {% elif is_mine %}
+      <h2>Report what you found</h2>
+      {% if gen.source == 'twin' %}
+      <p class="note">Demo only: this generator is simulated, so the site inspection is simulated too.
+        On site you find: <b>{{ fault_name(truth.fault) if truth else 'nothing wrong' }}</b>{% if truth %} ({{ '%.0f'|format(100 * truth.severity) }}% of the way to fully failed){% endif %}.</p>
+      {% elif gen.source == 'arc' %}
+      <p class="note">This is the real ARC Gloria logbook. Nobody knows what was found on board, so report what you would conclude from the data.</p>
+      {% endif %}
+      <form method="post" id="report">{{ csrf() }}
+        <div class="field"><span class="label">What did you find?</span>
+          <label class="choice"><input type="radio" name="result" value="confirmed" required> <span><b>The AI was right</b><br><span class="small muted">{{ fault_name(alert.fault) }}</span></span></label>
+          <label class="choice"><input type="radio" name="result" value="different_fault"> <span><b>A different fault</b><br><span class="small muted">Choose it below</span></span></label>
+          <label class="choice"><input type="radio" name="result" value="no_fault"> <span><b>No fault found</b><br><span class="small muted">A false alarm, or a normal change such as hot weather</span></span></label>
+        </div>
+        <div class="field" data-found style="margin-top:12px"><label for="ff">Fault you found</label>
+          <select id="ff" name="found_fault">{% for code, f in FAULT_LIST %}<option value="{{ code }}">{{ f }}</option>{% endfor %}</select>
+        </div>
+        <div class="field" style="margin-top:12px"><label for="ac">What did you do?</label>
+          <select id="ac" name="action" required>{% for a in actions %}<option>{{ a }}</option>{% endfor %}</select>
+        </div>
+        <div class="field" style="margin-top:12px"><label for="nt">Notes</label><textarea id="nt" name="notes" placeholder="What you measured, parts used"></textarea></div>
+        <label class="choice" style="margin-top:12px"><input type="checkbox" name="reset_baseline" value="1" checked>
+          <span><b>Reset the AI baseline</b><br><span class="small muted">Readings from now on become this generator's new normal. Leave it ticked after a repair.</span></span></label>
+        <div class="actions"><button class="btn">Close the job</button></div>
+      </form>
+    {% else %}
+      <h2>Waiting for the technician</h2>
+      <p class="empty">{{ wo.full_name }} has not reported yet. The report appears here when the job is closed.</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}{% if is_mine and wo.status != 'done' %}<script>initReport(document.getElementById("report"));</script>{% endif %}{% endblock %}

@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% from "_macros.html" import signal_text, chip with context %}
+{% block title %}{{ gen.code }}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{{ gen.code }} {{ gen.name }}</h1>
+    <p>{{ gen.site }}. {{ gen.model }}, {{ '%.0f'|format(gen.rated_ekw) }} ekW. {{ gen.description }}</p>
+  </div>
+  <div class="actions" style="margin:0">
+    {% if user.role == 'manager' and alert and alert.status == 'open' %}<a class="btn" href="{{ url_for('assign', aid=alert.id) }}">Choose technician</a>{% endif %}
+    <a class="btn quiet" href="{{ url_for('logbook', generator_id=gen.id) }}">Enter a reading</a>
+  </div>
+</div>
+
+<div class="cols-1-2">
+  <div class="stack">
+    <section class="panel" aria-labelledby="ai-title">
+      <h2 id="ai-title">What the AI says</h2>
+      <div class="state-big {{ st.health }}">
+        <span class="swatch" aria-hidden="true"></span>
+        <div><b>{{ st.health }}</b>
+          <span class="muted small">{% if st.learning %}Learning its normal level ({{ st.n }} of 24 readings){% else %}Steady over the last 3 readings{% endif %}</span></div>
+      </div>
+      {% if st.p %}
+      <div class="prob" title="Probability of each health class for the latest reading">
+        {% for c in CLASSES %}<i style="width:{{ 100 * (st.p[c] or 0) }}%;background:var(--{{ c|lower }})"></i>{% endfor %}
+      </div>
+      <div class="prob-legend">{% for c in CLASSES %}<span>{{ c }} {{ st.p[c]|pct }}</span>{% endfor %}</div>
+      {% endif %}
+      <dl class="facts">
+        <dt>Suggested fault</dt><dd>{% if st.fault %}{{ fault_name(st.fault) }}<br><span class="small muted" style="font-weight:400">Model confidence {{ st.fault_prob|conf }} (learned on twin data)</span>{% else %}None{% endif %}</dd>
+        <dt>Time to Critical</dt><dd>{% if st.health == 'Critical' %}Critical now{% elif st.to_critical is not none %}{{ st.to_critical|hours }}{% else %}—{% endif %}</dd>
+        <dt>Latest reading</dt><dd>{{ st.last_ts|when }}</dd>
+        <dt>Alert</dt><dd>{% if alert %}{{ 'Waiting for a technician' if alert.status == 'open' else 'Technician sent' }} (since {{ alert.opened_ts|when }}){% else %}None{% endif %}</dd>
+      </dl>
+    </section>
+
+    <section class="panel" aria-labelledby="changed-title">
+      <h2 id="changed-title">What changed</h2>
+      <p class="note">Each gauge compared with the healthy twin at the same load, now against the start of the record. Shown when the change is bigger than one normal reading scatter.</p>
+      {% if st.signals %}
+      <ul class="signals">
+        {% for s in st.signals %}<li><span>{{ signal_text(s) }}</span><span>{{ '%.1f'|format(s.z|abs) }} × normal scatter</span></li>{% endfor %}
+      </ul>
+      {% else %}<p class="empty">No gauge has moved beyond its normal scatter.</p>{% endif %}
+    </section>
+
+    {% if checks %}
+    <section class="panel" aria-labelledby="checks-title">
+      <h2 id="checks-title">Checks for the technician</h2>
+      <ol class="checks">{% for c in checks %}<li>{{ c }}</li>{% endfor %}</ol>
+    </section>
+    {% endif %}
+  </div>
+
+  <div class="stack">
+    <section class="panel" aria-labelledby="chart-title">
+      <div class="panel-head"><h2 id="chart-title">Readings against the healthy twin</h2></div>
+      <div class="chart-tools" data-chart-tools>
+        <div class="seg" role="group" aria-label="Gauge">
+          {% for c in ['Exhaust_Temp', 'Water_Temp', 'Oil_Temp', 'Air_Temp', 'Oil_Pressure', 'Fuel_Pressure', 'Battery_Voltage', 'Amperage', 'kW'] + (['Fuel_Rate', 'Exhaust_TC', 'Boost_Pressure'] if gen.sensor_set == 'logbook+3' else []) %}
+          <button type="button" data-gauge="{{ c }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ gauge(c)[0]|replace(' temperature', '')|replace('Charge-air', 'Charge air') }}</button>
+          {% endfor %}
+        </div>
+        <div class="seg" role="group" aria-label="Period">
+          <button type="button" data-days="3" aria-pressed="false">3 days</button>
+          <button type="button" data-days="14" aria-pressed="true">14 days</button>
+          <button type="button" data-days="0" aria-pressed="false">All</button>
+        </div>
+      </div>
+      <div class="chart" id="chart"></div>
+      <div class="legend">
+        <span><i class="dot"></i>Reading</span><span><i class="line"></i>Healthy twin at this load (matched to the start of the record)</span>
+        {% for c in CLASSES %}<span class="{{ c }}"><i class="sq"></i>AI: {{ c }}</span>{% endfor %}
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="hist-title">
+      <h2 id="hist-title">Alerts and maintenance</h2>
+      {% if history %}
+      <div class="table-wrap"><table>
+        <tr><th>Opened</th><th>Worst</th><th>AI suggested</th><th>Technician</th><th>Finding</th><th>Closed</th></tr>
+        {% for a in history %}
+        <tr>
+          <td class="small">{{ a.opened_ts|when }}</td><td>{{ chip(a.peak_health) }}</td><td>{{ fault_name(a.fault) }}</td>
+          <td>{% if a.wo_id %}<a href="{{ url_for('job', wid=a.wo_id) }}">{{ a.full_name }}</a>{% else %}<span class="muted">Not sent yet</span>{% endif %}</td>
+          <td>{% if a.result %}{{ {'confirmed': 'AI was right', 'different_fault': 'Different fault: ' ~ fault_name(a.found_fault), 'no_fault': 'No fault found'}[a.result] }}{% if a.action %}, {{ a.action|lower }}{% endif %}{% else %}—{% endif %}</td>
+          <td class="small">{{ a.closed_ts|when }}</td>
+        </tr>
+        {% endfor %}
+      </table></div>
+      {% else %}<p class="empty">No alerts so far.</p>{% endif %}
+    </section>
+
+    {% if invisible %}
+    <section class="panel" aria-labelledby="sensor-title">
+      <h2 id="sensor-title">Sensor advice</h2>
+      <p>This generator has only logbook gauges. In the twin's detectability study, these faults change no logbook gauge by more than 3 times its normal reading scatter, even at the start of Critical:</p>
+      <div class="table-wrap"><table>
+        <tr><th>Fault</th><th class="num">Logbook gauges</th><th class="num">With 3 extra sensors</th></tr>
+        {% for f in invisible %}<tr><td>{{ f.name }}</td><td class="num">{{ '%.1f'|format(f.logbook) }}×</td><td class="num">{{ '%.1f'|format(f.extra) }}×{{ '' if f.fixed_by_extra else ' (needs a trend)' }}</td></tr>{% endfor %}
+      </table></div>
+      <p class="note" style="margin-top:10px">Installing a fuel flow meter, an exhaust thermocouple and a boost gauge makes air filter, injector and turbocharger faults visible. Slow faults such as oil cooler fouling still show only as a trend over many readings.</p>
+    </section>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>initGeneratorChart(document.getElementById("chart"), "{{ url_for('generator_series', gid=gen.id) }}", "Exhaust_Temp");</script>
+{% endblock %}

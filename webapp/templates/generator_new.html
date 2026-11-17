@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% from "_macros.html" import csrf with context %}
+{% block title %}Add a generator{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Add a generator</h1>
+    <p>For a Caterpillar 3406C set whose readings you will type into the logbook or upload. The AI learns its normal level from its first 24 readings, then starts warning.</p>
+  </div>
+</div>
+<section class="panel">
+  <form method="post">{{ csrf() }}
+    <div class="form-grid">
+      <div class="field"><label for="c">Code</label><input id="c" type="text" name="code" value="{{ form.code or '' }}" placeholder="GEN-07" required></div>
+      <div class="field"><label for="n">Name</label><input id="n" type="text" name="name" value="{{ form.name or '' }}" placeholder="Campus standby set" required></div>
+      <div class="field"><label for="s">Site</label><input id="s" type="text" name="site" value="{{ form.site or '' }}" placeholder="Campus, Islamabad" required></div>
+      <div class="field"><label for="la">Latitude</label><input id="la" type="text" name="lat" value="{{ form.lat or '' }}" placeholder="33.72" required></div>
+      <div class="field"><label for="lo">Longitude</label><input id="lo" type="text" name="lon" value="{{ form.lon or '' }}" placeholder="73.04" required></div>
+      <div class="field"><label for="ss">Sensors</label>
+        <select id="ss" name="sensor_set">
+          <option value="logbook">Logbook gauges only</option>
+          <option value="logbook+3" {{ 'selected' if form.sensor_set == 'logbook+3' }}>Logbook + fuel flow, exhaust thermocouple, boost</option>
+        </select></div>
+    </div>
+    <p class="note" style="margin-top:12px">Latitude and longitude are used to find the nearest technician. The model behind the AI is the Caterpillar 3406C twin, so other engine models are not supported.</p>
+    <div class="actions"><button class="btn">Add generator</button><a href="{{ url_for('dashboard') }}">Cancel</a></div>
+  </form>
+</section>
+{% endblock %}

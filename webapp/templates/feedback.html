@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% from "_macros.html" import chip with context %}
+{% block title %}Technician reports{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Technician reports</h1>
+    <p>Every closed job tells us whether the AI was right. These reports are the real labels the twin could not give: download them to retrain the model with real cases.</p>
+  </div>
+  {% if n %}<a class="btn" href="{{ url_for('feedback_labels') }}">Download labels (CSV)</a>{% endif %}
+</div>
+{% if n %}
+<div class="cols cols-3">
+  <section class="panel"><h2>{{ summary.confirmed }} of {{ n }}</h2><p class="muted">The AI's suggested fault was right</p></section>
+  <section class="panel"><h2>{{ summary.different_fault }} of {{ n }}</h2><p class="muted">A different fault was found</p></section>
+  <section class="panel"><h2>{{ summary.no_fault }} of {{ n }}</h2><p class="muted">No fault found (false alarm)</p></section>
+</div>
+{% endif %}
+<section class="panel" style="margin-top:18px">
+  {% if rows %}
+  <div class="table-wrap"><table>
+    <tr><th>Job</th><th>Generator</th><th>AI said</th><th>Technician found</th><th>Action</th><th>Technician</th><th>Closed</th></tr>
+    {% for w in rows %}
+    <tr>
+      <td><a href="{{ url_for('job', wid=w.id) }}">Job {{ w.id }}</a></td>
+      <td>{{ w.code }}</td>
+      <td>{{ chip(w.peak_health) }} {{ fault_name(w.ai_fault) }}</td>
+      <td><b>{{ {'confirmed': 'AI was right', 'different_fault': 'Different fault', 'no_fault': 'No fault'}[w.result] }}</b>{% if w.result != 'confirmed' %}: {{ fault_name(w.found_fault) }}{% endif %}</td>
+      <td>{{ w.action }}</td>
+      <td>{{ w.full_name }}</td>
+      <td class="small">{{ w.closed_ts|when }}</td>
+    </tr>
+    {% endfor %}
+  </table></div>
+  {% else %}<p class="empty">No reports yet. A report appears here when a technician closes a job.</p>{% endif %}
+</section>
+<p class="note" style="margin-top:14px">The download has the readings from 48 hours before each alert until the job closed, with the technician's finding as the label (label_fault) next to what the AI said.</p>
+{% endblock %}

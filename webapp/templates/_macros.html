@@ -1,0 +1,17 @@
+{% macro signal_text(s) -%}
+  {%- set lab = gauge(s.gauge) -%}
+  {{ lab[0] }} {{ '%+.1f'|format(s.change) if lab[1] != 'V' else '%+.2f'|format(s.change) }} {{ lab[1] }}
+{%- endmacro %}
+
+{% macro chip(h) -%}<span class="chip {{ h }}">{{ h }}</span>{%- endmacro %}
+
+{% macro csrf() -%}<input type="hidden" name="csrf" value="{{ csrf_token() }}">{%- endmacro %}
+
+{% macro advance_buttons(back) -%}
+  {% for h, label in [(1, '1 hour'), (6, '6 hours'), (24, '1 day'), (168, '7 days')] %}
+  <form method="post" action="{{ url_for('simulation_advance') }}" class="inline">
+    {{ csrf() }}<input type="hidden" name="hours" value="{{ h }}"><input type="hidden" name="back" value="{{ back }}">
+    <button class="btn small">+ {{ label }}</button>
+  </form>
+  {% endfor %}
+{%- endmacro %}

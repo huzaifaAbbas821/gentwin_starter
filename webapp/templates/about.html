@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}How it works{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>How it works</h1>
+    <p>There is no public fault data for this generator, and no generator to break. So we built a digital twin of the Caterpillar 3406C from public data, checked it against real logs, used it to create a labelled fault dataset, trained the AI on that, and tested the AI on the real ship's logbook.</p>
+  </div>
+</div>
+
+<section class="panel">
+  <h2>From public data to a technician on site</h2>
+  <div class="flow" style="margin-top:12px">
+    <div><b>Public data</b><span>Caterpillar spec sheets, ARC Gloria ship logbook, Aalto engine fault tests</span></div>
+    <div><b>Digital twin</b><span>Fuel, heat, temperatures, electrical: physics tuned on 2021 logs, checked on 2023–25</span></div>
+    <div><b>Fault dataset</b><span>10 faults with severity, anchored to published limits; 138,000 labelled readings</span></div>
+    <div><b>AI models</b><span>Health class, fault type and time to Critical, from gauge changes against the twin</span></div>
+    <div><b>Platform</b><span>Alerts, technician recommendation, work orders</span></div>
+    <div><b>Technician report</b><span>Real labels go back to the AI: the closed loop</span></div>
+  </div>
+</section>
+
+<div class="cols" style="margin-top:18px">
+  <section class="panel">
+    <h2>The twin was checked before it was used</h2>
+    <div class="table-wrap"><table>
+      <tr><th>Check</th><th>Data never used for tuning</th><th>Result</th></tr>
+      <tr><td>Fuel use</td><td>Caterpillar 50 Hz sheet LEHM5121</td><td>Within 4.6%</td></tr>
+      <tr><td>Heat split</td><td>5 Caterpillar sheets at 1500 rpm</td><td>Within 1.3% of fuel energy</td></tr>
+      <tr><td>Temperatures</td><td>ARC Gloria port 2023–25, 4,289 readings</td><td>Exhaust 16.7, coolant 2.3, oil 3.1 °C error</td></tr>
+      <tr><td>Current and frequency</td><td>Both ARC Gloria sets</td><td>Within the logged resolution</td></tr>
+      <tr><td>Fault effects</td><td>Aalto real engine fault tests</td><td>Right direction in 32 of 32</td></tr>
+    </table></div>
+  </section>
+
+  <section class="panel">
+    <h2>What the AI gets right on test episodes</h2>
+    {% if results %}
+    <div class="table-wrap"><table>
+      <tr><th>Task</th><th class="num">Logbook gauges</th><th class="num">+ 3 extra sensors</th></tr>
+      {% set h1, h2 = results.get(('health class', 'logbook')), results.get(('health class', 'logbook+3')) %}
+      {% set f1, f2 = results.get(('fault type', 'logbook')), results.get(('fault type', 'logbook+3')) %}
+      {% set r1, r2 = results.get(('readings to Critical', 'logbook')), results.get(('readings to Critical', 'logbook+3')) %}
+      {% if h1 and h2 %}<tr><td>Health class (balanced accuracy)</td><td class="num">{{ '%.2f'|format(h1.balanced_accuracy) }}</td><td class="num">{{ '%.2f'|format(h2.balanced_accuracy) }}</td></tr>
+      <tr><td>Critical caught</td><td class="num">{{ h1.recall_Critical|pct }}</td><td class="num">{{ h2.recall_Critical|pct }}</td></tr>{% endif %}
+      {% if f1 and f2 %}<tr><td>Fault type (balanced accuracy)</td><td class="num">{{ '%.2f'|format(f1.balanced_accuracy) }}</td><td class="num">{{ '%.2f'|format(f2.balanced_accuracy) }}</td></tr>{% endif %}
+      {% if r1 and r2 %}<tr><td>Time to Critical, mean error (a fixed guess: {{ '%.0f'|format(r1.MAE_if_always_median) }} h)</td><td class="num">{{ '%.0f'|format(r1.MAE_readings) }} h</td><td class="num">{{ '%.0f'|format(r2.MAE_readings) }} h</td></tr>{% endif %}
+    </table></div>
+    <p class="note" style="margin-top:10px">Test episodes are 25% of the dataset, never seen in training. Numbers are read from this computer's own training run (data/processed/ml_results.csv).</p>
+    {% else %}<p class="empty">Run python scripts/09_train_models.py to see the results here.</p>{% endif %}
+  </section>
+</div>
+
+{% if early %}
+<section class="panel" style="margin-top:18px">
+  <h2>Warning before a fault turns Critical</h2>
+  <div class="table-wrap"><table>
+    <tr><th>System</th><th class="num">Warned before Critical</th><th class="num">At least a day ahead</th><th class="num">Median warning</th><th class="num">False alarms on healthy generators</th></tr>
+    {% for e in early %}
+    <tr><td>{{ {'Gauge alarms (ARC normal ranges)': 'Gauge alarms (the ship’s normal ranges)', 'AI, logbook': 'AI, logbook gauges', 'AI, logbook+3': 'AI, logbook + 3 extra sensors'}.get(e.system, e.system) }}</td>
+      <td class="num">{{ e.before|pct }}</td><td class="num">{{ e.day|pct }}</td><td class="num">{{ '%.0f'|format(e.lead) }} h</td>
+      <td class="num">{{ e.false }} of {{ e.healthy }}</td></tr>
+    {% endfor %}
+  </table></div>
+  <p class="note" style="margin-top:10px">{{ early[0].episodes }} test episodes that reach Critical. An alarm needs 3 readings in a row. A gauge alarm can only fire once a reading leaves its normal range, which is where Critical starts; the AI sees the fault developing.</p>
+</section>
+{% endif %}
+
+<section class="panel" style="margin-top:18px">
+  <h2>Limits we state openly</h2>
+  <ul class="checks">
+    <li>The AI learned faults from the twin, not from real failures: no real fault labels exist for these generators. Technician reports in this platform are how real labels are collected.</li>
+    <li>On the real ARC Gloria logbook the AI calls most readings Normal; the few flags are leads for a technician, not diagnoses. Hot-season changes can look like a fault because the twin has no sea-water temperature input yet.</li>
+    <li>With logbook gauges only, air filter, injector and turbocharger faults cannot be seen. Three common sensors fix that.</li>
+    <li>The twin is one engine model at 1800 rpm. Other models need their own twin.</li>
+  </ul>
+</section>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Sign in{% endblock %}
+{% block body %}
+<div class="login">
+  <section class="login-art">
+    <div>
+      <h1>GenTwin</h1>
+      <p>Predictive maintenance for Caterpillar 3406C generator sets. A digital twin of the engine taught the AI what each fault looks like on the gauges; this platform watches the logbook, warns before a fault turns critical and sends the right technician.</p>
+      <div class="mini-tiles" aria-hidden="true">
+        <div>Normal</div><div class="Warning">Warning</div><div class="High">High</div><div class="Critical">Critical</div>
+      </div>
+    </div>
+    <p class="small">Final year project, BS Computer Science, Bahria University Islamabad.</p>
+  </section>
+  <section class="login-form">
+    <h2>Sign in</h2>
+    {% with msgs = get_flashed_messages(with_categories=true) %}
+      {% if msgs %}<div class="flashes" role="status" style="margin-top:14px">{% for cat, m in msgs %}<div class="flash {{ cat }}">{{ m }}</div>{% endfor %}</div>{% endif %}
+    {% endwith %}
+    <form method="post">
+      <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+      <div class="field"><label for="u">Username</label><input id="u" type="text" name="username" autocomplete="username" required autofocus></div>
+      <div class="field"><label for="p">Password</label><input id="p" type="password" name="password" autocomplete="current-password" required></div>
+      <div><button class="btn">Sign in</button></div>
+    </form>
+    <div class="demo-logins">
+      <h3>Demo accounts</h3>
+      <p>Manager: <b>manager</b>, password <b>manager123</b>. Technicians use password <b>tech123</b>:</p>
+      <table>
+        <tr><th>Username</th><th>Technician</th><th>Skills</th></tr>
+        {% for t in techs %}<tr><td>{{ t.username }}</td><td>{{ t.full_name }}</td><td>{{ t.skills }}</td></tr>{% endfor %}
+      </table>
+    </div>
+  </section>
+</div>
+{% endblock %}

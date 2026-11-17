@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% from "_macros.html" import chip with context %}
+{% block title %}{{ 'My jobs' if user.role == 'technician' else 'Work orders' }}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{{ 'My jobs' if user.role == 'technician' else 'Work orders' }}</h1>
+    <p>{% if user.role == 'technician' %}Generators you have been sent to. Open a job, check the generator, and report what you found: your report teaches the AI.{% else %}Every technician sent to an alert, and what they found.{% endif %}</p>
+  </div>
+</div>
+<section class="panel">
+  {% if rows %}
+  <div class="table-wrap"><table>
+    <tr><th>Job</th><th>Generator</th>{% if user.role == 'manager' %}<th>Technician</th>{% endif %}<th>AI suggested</th><th>Worst</th><th>Sent</th><th>Status</th></tr>
+    {% for w in rows %}
+    <tr>
+      <td><a href="{{ url_for('job', wid=w.id) }}">Job {{ w.id }}</a></td>
+      <td>{{ w.code }}<br><span class="small muted">{{ w.site }}</span></td>
+      {% if user.role == 'manager' %}<td>{{ w.full_name }}</td>{% endif %}
+      <td>{{ fault_name(w.ai_fault) }}</td>
+      <td>{{ chip(w.peak_health) if w.peak_health }}</td>
+      <td class="small">{{ w.assigned_ts|when }}</td>
+      <td>{% if w.status == 'assigned' %}<b>Open</b>{% else %}{{ {'confirmed': 'AI was right', 'different_fault': 'Different fault', 'no_fault': 'No fault found'}[w.result] }}{% endif %}</td>
+    </tr>
+    {% endfor %}
+  </table></div>
+  {% else %}<p class="empty">{% if user.role == 'technician' %}No jobs for you yet. When a manager sends you to an alert it appears here.{% else %}No technician has been sent yet. Open an alert to choose one.{% endif %}</p>{% endif %}
+</section>
+{% endblock %}
