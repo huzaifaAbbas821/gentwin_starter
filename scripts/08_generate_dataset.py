@@ -30,6 +30,11 @@ SEED = 2026
 EPISODE_LEN = 300
 N_HEALTHY = 60
 N_PER_FAULT = 40
+# v3: extra healthy episodes, so the false-alarm rate is measured on many healthy machines, not 15.
+# They come from their own random stream (SEED + 1) and are appended at the end, so the first 460 episodes
+# (dataset v2) stay exactly the same.
+N_EXTRA_HEALTHY = 140
+EXTRA_SEED = SEED + 1
 OUT_DIR = ROOT / "data/synthetic"
 
 
@@ -114,13 +119,20 @@ def main():
     parts, metas = [], []
     for i, fault in enumerate(plan):
         df, meta = make_episode(i, fault, rng, profiles, sp)
-        parts.append(df)
-        metas.append(meta)
+        parts.append(df.assign(batch="v2"))
+        metas.append({**meta, "batch": "v2"})
+    rng_extra = np.random.default_rng(EXTRA_SEED)
+    for k in range(N_EXTRA_HEALTHY):
+        df, meta = make_episode(len(plan) + k, "NONE", rng_extra, profiles, sp)
+        parts.append(df.assign(batch="extra_healthy"))
+        metas.append({**meta, "batch": "extra_healthy"})
     data = pd.concat(parts, ignore_index=True)
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     data.round(3).to_csv(OUT_DIR / "gentwin_dataset.csv", index=False)
     pd.DataFrame(metas).round(3).to_csv(OUT_DIR / "gentwin_episodes.csv", index=False)
-    print(f"Episodes: {len(plan)}  ({N_HEALTHY} healthy + {N_PER_FAULT} per fault x {len(FAULTS)} faults)")
+    n_healthy = N_HEALTHY + N_EXTRA_HEALTHY
+    print(f"Episodes: {len(plan) + N_EXTRA_HEALTHY}  ({n_healthy} healthy + {N_PER_FAULT} per fault x {len(FAULTS)} faults)"
+          f"  [the first {len(plan)} are dataset v2 unchanged; {N_EXTRA_HEALTHY} extra healthy from seed {EXTRA_SEED}]")
     print(f"Rows    : {len(data):,}  ({EPISODE_LEN} readings per episode)")
     print("\nRows per fault and health class:")
     t = pd.crosstab(data.fault, data.health_class)[["Normal", "Warning", "High", "Critical"]]

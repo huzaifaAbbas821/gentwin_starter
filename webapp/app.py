@@ -631,12 +631,21 @@ def about():
         faulty = e[(e.fault != "NONE") & e.critical_step.notna()]
         for system, grp in faulty.groupby("system", sort=False):
             healthy = e[(e.fault == "NONE") & (e.system == system)]
+            all_faulty = e[(e.fault != "NONE") & (e.system == system)]
             early.append({"system": system, "episodes": len(grp), "before": float((grp.lead > 0).mean()),
                           "day": float((grp.lead >= 24).mean()), "lead": float(grp.lead.median()),
-                          "false": int(healthy.false_alarm.sum()), "healthy": len(healthy)})
-        order = {"Gauge alarms (ARC normal ranges)": 0, "AI, logbook": 1, "AI, logbook+3": 2}
+                          "false": int(healthy.false_alarm.sum()), "healthy": len(healthy),
+                          "pre_onset": int(all_faulty.false_alarm.sum()), "faulty": len(all_faulty)})
+        order = {"Gauge alarms (ARC normal ranges)": 0, "AI, logbook, original rule": 1, "AI, logbook": 2,
+                 "AI, logbook+3, original rule": 3, "AI, logbook+3": 4}
         early.sort(key=lambda r: order.get(r["system"], 9))
-    return render_template("about.html", results=results, early=early)
+    rules = {}
+    for s in ("logbook", "logbook+3"):
+        try:
+            rules[s] = ai.alarm_rule(s)
+        except ai.ModelsMissing:
+            pass
+    return render_template("about.html", results=results, early=early, rules=rules)
 
 
 @app.errorhandler(ai.ModelsMissing)

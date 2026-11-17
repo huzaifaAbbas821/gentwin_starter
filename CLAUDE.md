@@ -16,7 +16,7 @@ supervisor Dr. Arif Ur Rahman). Read `docs/twin_setup_summary.md` for the full s
 
 No generator and no budget, and no public fault data for this engine. So we built a **grey-box digital twin** of the
 Caterpillar 3406C generator set from public data, validated it against real logs, used it to **simulate 10 faults**
-and create a labelled dataset (138,000 readings), trained **AI models** on it, tested them on the **real ship logbook**,
+and create a labelled dataset (180,000 readings, v3), trained **AI models** on it, tested them on the **real ship logbook**,
 and built a **web platform** (supervisor's idea: manager/technician roles, Normal/Warning/High/Critical, technician
 recommendation, technician feedback = closed loop). The first defense panel asked for one specific generator model,
 a real dataset answer, and model training; all three are covered.
@@ -57,8 +57,8 @@ python scripts\04_heat_split.py          # Module 2
 python scripts\05_temperatures.py        # Module 3
 python scripts\06_electrical.py          # Module 4
 python scripts\07_faults_check.py        # fault library + L3 vs Aalto (STEP 1-7)
-python scripts\08_generate_dataset.py    # 460 episodes x 300 readings, seed 2026
-python scripts\09_train_models.py        # ~2-3 min
+python scripts\08_generate_dataset.py    # 600 episodes x 300 readings (460 v2 seed 2026 + 140 healthy seed 2027)
+python scripts\09_train_models.py        # ~7 min on the office PC; chooses the alarm rule on validation
 python scripts\10_apply_to_arc.py        # AI on the real logbook
 python scripts\11_setup_platform.py      # demo DB
 python scripts\12_run_platform.py        # http://127.0.0.1:5000  manager/manager123, ali/tech123
@@ -71,14 +71,20 @@ python scripts\12_run_platform.py        # http://127.0.0.1:5000  manager/manage
 - M4 electrical: current 11.6 A (best line 11.5), frequency 0.09 Hz PASS. Governor isochronous.
 - Faults L3 vs Aalto: direction right in 32 of 32; size ratio median 0.73.
 - Logbook gauges cannot see air filter, injector, turbo faults; fuel flow meter + exhaust thermocouple + boost gauge fix it.
-- AI (HistGradientBoosting, physics residual features, episode split 75/25), logbook / +3 sensors:
-  health balanced acc 0.62 / 0.80, Critical recall 0.62 / 0.88, fault type 0.67 / 0.95,
-  time-to-Critical MAE 55.4 / 47.6 readings (median baseline 64.7).
-- Early warning (51 test episodes): AI logbook 73% before Critical, 63% a day ahead; gauge alarms 33% / 25%;
-  false alarms equal, 2 of 15 healthy episodes (do NOT claim fewer false alarms).
-- Real ARC logbook: 86% Normal, 12% Warning, 3% High/Critical. Flags cluster in August (hot season; twin has no
-  sea-water temperature input). Starboard 2025 oil pressure really drops to 40–42 psi several times (26 readings) —
-  a real lead for a technician, cause unknown. Flags are leads, not diagnoses.
+- AI v3 (HistGradientBoosting, physics residual features, episode split 75/25, scikit-learn 1.4.2 pinned),
+  logbook / +3 sensors: health balanced acc 0.62 / 0.81, Critical recall 0.63 / 0.89, fault type 0.65 / 0.95,
+  time-to-Critical MAE 55.4 / 47.6 readings (median baseline 64.7). (v2: 0.62/0.80, 0.62/0.88, 0.67/0.95.)
+- Alarm rule chosen on validation episodes (never test): logbook p(High+Critical) >= 0.8, 3 in a row;
+  +3 sensors >= 0.6, 6 in a row. Only alarms after fault onset count as warnings.
+- Early warning (test: 51 episodes reach Critical, 50 healthy, 100 faulty): tuned logbook AI 67% before Critical,
+  59% a day ahead, 0 of 50 healthy with a false alarm, 1 of 100 alarms before onset; original rule 75% / 69%,
+  5 of 50, 4 of 100; gauge alarms 33% / 25%, 4 of 50, 4 of 100. +3 tuned 98% / 86%, 0 / 0.
+  Tuned rule = fewer false alarms but later warnings (trade-off; say "fewer in this test", small counts).
+- Real ARC logbook (v3): 85% Normal, 12% Warning, 3% High/Critical; alarms 20 (original rule) → 7 (tuned).
+  Flags cluster in August (hot season; twin has no sea-water temperature input). Starboard 2025 oil pressure really
+  drops to 40–42 psi several times (26 readings) — a real lead for a technician, cause unknown. Flags are leads,
+  not diagnoses.
+- Reproduced exactly on a second PC (17 Nov 2026): Modules 1–4, faults and v2 AI identical to the laptop run.
 
 ## Status and next tasks
 
@@ -92,5 +98,6 @@ Done: twin, faults, dataset, AI, platform (tested end to end). Remaining, in thi
 ## Rules for changing code
 
 - Keep the tune/validate split: never tune on port 2023–25 or starboard; LEHM5121 stays holdout.
-- Keep seeds (dataset 2026, split 0) so results are reproducible; rerun 08 → 09 → 10 after any twin/fault change.
+- Keep seeds (dataset 2026 + extra healthy 2027, split 0/1, validation 2) so results are reproducible; rerun
+  08 → 09 → 10 → 11 after any twin/fault change. Never choose settings by looking at test-set results.
 - Every claim in the docs must come from a script output. Update `docs/twin_setup_summary.md` after each change.

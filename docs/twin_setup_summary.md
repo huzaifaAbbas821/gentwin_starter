@@ -393,7 +393,7 @@ ARC normal ranges (data dictionary): RPM 1795–1810, oil pressure 40–88 psi, 
 
 **Limitations to state in the thesis.** Fault physics is simplified: one physical change per fault and no interactions between faults. Aalto is a different engine, so its numbers calibrate directions and rough sizes, not exact values. The injector's main real signature (one cold cylinder) is not modelled. The s = 1 end of each scale is set at 1.5 × the Critical-onset change by construction.
 
-## AI models (first version done)
+## AI models (first version done; early warning and alarm rule superseded by "AI models v3" below)
 
 Code: `twin/features.py` (physics-informed features), `scripts/09_train_models.py` (training and evaluation), `scripts/10_apply_to_arc.py` (real-data check). Models: `models/*.joblib` (not in Git). Results: `data/processed/ml_results.csv`, `data/processed/ml_early_warning.csv`, `data/processed/arc_predictions.csv`, `docs/figures/ml_confusion.png`, `docs/figures/ml_early_warning.png`, `docs/figures/arc_health.png`.
 
@@ -448,6 +448,81 @@ Code: `webapp/` (Flask, SQLite), `scripts/11_setup_platform.py` (create or reset
 **Demo check (18 Oct 2026).** From the first week: GEN-04 (oil cooler) alert 12 Jul 23:00, GEN-03 (cooling-water pump) 13 Jul 03:00, GEN-05 (air filter, extra sensors) 13 Jul 09:00, each about 3–4 days before the twin's Critical point, with the right suggested fault. Recommended technicians: Ali Raza (cooling, Islamabad), Bilal Ahmed (air and turbo, Lahore), Hamza Khan (lubrication, Faisalabad). After Ali's repair report, GEN-03 returned to Normal. The healthy GEN-06 shows Warning at times but no alert, matching the weak Warning class.
 
 **Limitations.** Local demo server (Flask development server), one engine model, and a demo clock instead of live sensors. Readings come from the replayed logbook, the twin, typed entries or CSV upload. Retraining with the technician labels is not automated yet.
+
+## Reproducibility check on a second PC (17 Nov 2026)
+
+Python 3.12.10, numpy 2.5.5, pandas 3.1.1, scikit-learn 1.4.2 (the version the saved models were made with; 1.9.1
+cannot load them, so `requirements.txt` now pins 1.4.2). Scripts 00–10 were re-run from the raw data: every CSV
+and parameter file of Modules 1–4, the fault library and the v2 AI results came out identical to the laptop run
+(only line endings and PNG bytes differ). The platform was tested end to end (30 automated checks: login, every page,
+clock advance, alerts, technician assignment, technician report, repair, logbook validation).
+
+Found and fixed: (1) the early-warning count in `09_train_models.py` counted an alarm that came BEFORE the fault
+started as an early warning (3 of 51 logbook-AI episodes in v2), see v3 below; (2) platform pages crashed (error 500)
+on a malformed number in a form, query or uploaded CSV; (3) a comment in `twin/faults.py` gave the boost share as
+"about a quarter" while the fitted value is 0.14. Also: the v2 demo opened an early alert on GEN-04 on 7 Jul 11:00
+suggesting "Air filter" (true fault: oil cooler, still at Warning-level severity); the "12 Jul 23:00" in the Web
+platform section was out of date.
+
+## AI models v3: honest early warning, more healthy episodes, alarm rule chosen on validation (done)
+
+Code: `scripts/08_generate_dataset.py`, `scripts/09_train_models.py`, `webapp/ai.py`. Results:
+`data/processed/ml_results.csv`, `ml_early_warning.csv`, `ml_alarm_rule.csv` (the whole validation grid).
+
+**Changes.**
+1. **Early warning counted honestly.** Only an alarm after the fault started counts as a warning. An alarm before
+   it is a false alarm (reported separately), like an alarm on a healthy episode.
+2. **More healthy episodes.** 140 extra healthy episodes (own random stream, seed 2027) appended to the 460 of
+   dataset v2, which stay byte-for-byte the same: 600 episodes, 180,000 readings, 200 healthy. The v2 episodes keep
+   their v2 train/test split; the extra ones get their own 25% test split. The test set now has 50 healthy
+   episodes instead of 15, so a false-alarm rate is measured on 50 machines.
+3. **Alarm rule chosen on a validation set**, never on the test set. Validation = 25% of the training episodes
+   (118 episodes). Grid: chance of High + Critical >= 0.6 / 0.7 / 0.8 / 0.9 or the original "top class High or
+   Critical", for 3 / 4 / 6 / 8 / 12 readings in a row. Rule fixed before looking at the test set: fewest episodes
+   with a false alarm, while warning a day ahead at most 5 points less often than the original rule.
+   Chosen: logbook gauges **chance >= 0.8, 3 readings in a row**; with the 3 extra sensors **chance >= 0.6, 6 readings
+   in a row**. The rule is stored with the health model and the platform uses it.
+
+**Test results** (150 test episodes: 50 healthy, 100 faulty, 51 of them reach Critical).
+
+| Task | Logbook gauges only | Logbook + 3 extra sensors |
+|---|---|---|
+| Health class, balanced accuracy | 0.62 | 0.81 |
+| Critical recall | 0.63 | 0.89 |
+| Normal recall | 0.85 (v2: 0.75) | 0.93 (v2: 0.85) |
+| Warning recall | 0.41 (v2: 0.52) | 0.54 (v2: 0.61) |
+| Fault type (from High onwards), balanced accuracy | 0.65 (v2: 0.67) | 0.95 |
+| Readings left until Critical, mean error (median baseline 64.7) | 55.4 | 47.6 |
+
+The extra healthy data makes the model call Normal more often: fewer false Warnings, but also fewer early Warnings,
+and the faults the logbook cannot see (air filter 2%, injector 0%, turbocharger 6%) are now mostly called "no fault"
+instead of a wrong fault. The time-to-Critical model is trained on faulty rows only, so it did not change.
+
+| System (test episodes) | Warned before Critical (of 51) | At least a day ahead | Median lead (readings) | Healthy episodes with a false alarm (of 50) | Alarm before the fault started (of 100) |
+|---|---|---|---|---|---|
+| Gauge alarms (ARC normal ranges) | 33% (17) | 25% (13) | 15 | 4 | 4 |
+| AI, logbook, original rule | 75% (38) | 69% (35) | 51 | 5 | 4 |
+| **AI, logbook, tuned rule** | **67% (34)** | **59% (30)** | 42 | **0** | **1** |
+| AI, logbook + 3, original rule | 100% (51) | 94% (48) | 51 | 1 | 0 |
+| **AI, logbook + 3, tuned rule** | **98% (50)** | **86% (44)** | 41 | **0** | **0** |
+
+**What this means.** The tuned rule removes almost all false alarms (logbook AI: 9 false alarms in 150 test
+episodes down to 1) but warns later and a little less often (a day ahead 69% down to 59%). On validation the drop was
+3 points; on the test set it is 10 points, so the validation set (8 episodes per fault) is too small to predict
+the trade-off exactly. This is a trade-off to state, not a free gain. Against gauge alarms, the tuned logbook AI
+warns a day ahead more than twice as often (59% vs 25%) with fewer false alarms in this test (1 vs 8 episodes);
+these are small counts, so say "fewer in this test", not a general rate.
+
+**Real ARC Gloria logbook (v3 models).** 85% Normal, 12% Warning, 3% High or Critical. Alarms over all 8,845 real
+readings: 20 with the original rule, 7 with the tuned rule, still in August (hot season) and on starboard 2025
+(oil-pressure suggestions 12 Aug and 21 Aug). Of the 26 starboard 2025 readings at or below 42 psi oil pressure, the
+model calls 4 High and 22 Normal, and suggests oil-pressure loss for 16 of them: still a lead for a technician,
+not a diagnosis.
+
+**Platform demo check (v3, tuned rule).** From the first week: GEN-03 (cooling-water pump) alert 13 Jul 05:00,
+GEN-04 (oil cooler) 13 Jul 07:00, GEN-05 (air filter, extra sensors) 13 Jul 12:00, each with the right suggested
+fault and 3–4 days before the twin's Critical point; no early alert on GEN-04 any more. Ali Raza is recommended for
+GEN-03; after his repair report GEN-03 returns to Normal.
 
 ## Next
 

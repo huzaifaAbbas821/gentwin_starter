@@ -5,7 +5,9 @@ For every new reading the platform stores
   fault       the most likely fault (meaningful from High onwards, as trained)
   to_critical readings (about hours) left until Critical (meaningful in Warning and High)
   signals     the gauges that moved most since the start of the record, in units of normal reading scatter
-An alert opens when the AI says High or Critical 3 readings in a row (the same rule as in the evaluation).
+An alert opens with the alarm rule chosen in scripts/09_train_models.py on validation episodes (stored with the
+health model), for example "chance of High or Critical >= 0.8 for 4 readings in a row". Older model files without a
+stored rule use the original rule: the AI says High or Critical 3 readings in a row.
 """
 import json
 from functools import lru_cache
@@ -92,22 +94,35 @@ def update_predictions(con, gen):
     return len(rows)
 
 
+def alarm_rule(sensor_set):
+    """The alarm rule stored with the health model: {"threshold": float or None, "run": int}."""
+    return models(sensor_set)["health"].get("alarm") or {"threshold": None, "run": ALARM_RUN}
+
+
+def is_alarm_reading(p, rule):
+    """One reading counts towards an alarm: chance of High + Critical above the threshold (or top class High/Critical)."""
+    if rule["threshold"] is None:
+        return SEVERITY[p["health"]] >= SEVERITY["High"]
+    return (p["p_high"] or 0.0) + (p["p_critical"] or 0.0) >= rule["threshold"]
+
+
 def update_alerts(con, gen, first_new_ts):
-    """Open an alert after 3 High/Critical readings in a row; keep the open alert's status current."""
+    """Open an alert when the alarm rule fires; keep the open alert's status current."""
+    rule = alarm_rule(gen["sensor_set"])
     last_closed = con.execute("SELECT MAX(closed_ts) AS t FROM alerts WHERE generator_id = ? AND status = 'closed'",
                               (gen["id"],)).fetchone()["t"]
     since = max(gen["baseline_from"] or "0000", last_closed or "0000")
-    preds = con.execute("SELECT reading_id, ts, health, fault, signals FROM predictions WHERE generator_id = ? AND ts > ? "
-                        "ORDER BY ts", (gen["id"], since)).fetchall()
+    preds = con.execute("SELECT reading_id, ts, health, p_high, p_critical, fault, signals FROM predictions "
+                        "WHERE generator_id = ? AND ts > ? ORDER BY ts", (gen["id"], since)).fetchall()
     active = con.execute("SELECT * FROM alerts WHERE generator_id = ? AND status != 'closed' ORDER BY id DESC LIMIT 1",
                          (gen["id"],)).fetchone()
     run = []
     for p in preds:
-        bad = SEVERITY[p["health"]] >= SEVERITY["High"]
+        bad = is_alarm_reading(p, rule)
         run = run + [p] if bad else []
         if p["ts"] < first_new_ts:
             continue
-        if active is None and len(run) >= ALARM_RUN:
+        if active is None and len(run) >= rule["run"]:
             faults = [suggested_fault(r) for r in run]
             fault = max(set(faults), key=faults.count)
             cur = con.execute("INSERT INTO alerts (generator_id, opened_ts, reading_id, health, peak_health, fault) "
