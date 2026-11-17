@@ -153,7 +153,7 @@ def simulate_true(kw, severity=None, sens_target="Exhaust_Temp", gauge_b=None, r
         "Amperage": e["current_a"], "Frequency": e["frequency_hz"] + 0 * kw, "RPM": e["rpm"] + 0 * kw,
         "Fuel_Rate": f["fuel_l_per_h"], "Exhaust_TC": t_gas,
         # charge-air pressure (absolute): rises with the air pushed in; with a fouled cooler it rises a little
-        # (on the Aalto engine by about a quarter of what would keep the air density unchanged)
+        # (fitted on the Aalto engine: cac_boost_share, about 14% of what would keep the air density unchanged)
         "Boost_Pressure": P_AMBIENT_KPA * air / (temp_p.air_idle_kg_s * rpm / 1800.0) * (1 + fp["cac_boost_share"] * charge_rise / t_charge),
         "true_fuel_l_per_h": f["fuel_l_per_h"], "true_exhaust_gas_c": t_gas, "true_air_kg_s": air,
         "true_efficiency": f["eta_electrical"],

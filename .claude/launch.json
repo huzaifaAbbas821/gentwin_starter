@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "gentwin-platform",
+      "runtimeExecutable": "C:\\Users\\Huzaifa Office\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "runtimeArgs": ["scripts\\12_run_platform.py", "--no-browser"],
+      "port": 5000
+    }
+  ]
+}

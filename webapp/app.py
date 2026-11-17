@@ -235,7 +235,7 @@ def generator_series(gid):
     """Readings, healthy-twin expectation and AI health for the chart."""
     c = con()
     gen = get_generator(gid)
-    days = float(request.args.get("days", 14))
+    days = request.args.get("days", 14.0, type=float)   # a bad value falls back to 14 days instead of crashing
     df = pd.read_sql_query("SELECT r.*, p.health FROM readings r LEFT JOIN predictions p ON p.reading_id = r.id "
                            "WHERE r.generator_id = ? ORDER BY r.ts", c, params=(gid,))
     if df.empty:
@@ -310,7 +310,7 @@ def assign(aid):
         if alert["status"] != "open":
             flash("This alert already has a technician.", "error")
             return redirect(url_for("alerts"))
-        tid = int(request.form["technician_id"])
+        tid = request.form.get("technician_id", 0, type=int)
         pick = next((r for r in ranking if r["technician"]["id"] == tid), None)
         if pick is None:
             abort(400)
@@ -441,7 +441,7 @@ def logbook():
     c = con()
     gens = c.execute("SELECT * FROM generators ORDER BY id").fetchall()
     if request.method == "POST":
-        gen = get_generator(int(request.form["generator_id"]))
+        gen = get_generator(request.form.get("generator_id", 0, type=int))
         gauges = SENSORS + (EXTRA_SENSORS if gen["sensor_set"] == "logbook+3" else [])
         try:
             ts = datetime.strptime(request.form["ts"].replace("T", " ")[:16], "%Y-%m-%d %H:%M").strftime(sim.FMT)
@@ -489,7 +489,7 @@ def logbook():
 @login_required()
 def logbook_upload():
     c = con()
-    gen = get_generator(int(request.form["generator_id"]))
+    gen = get_generator(request.form.get("generator_id", 0, type=int))
     file = request.files.get("file")
     if not file or not file.filename:
         flash("Choose a CSV file to upload.", "error")
@@ -510,6 +510,9 @@ def logbook_upload():
     if latest:
         df = df[df.ts > latest]
     cols = ["kW"] + [x for x in gauges if x in df.columns]
+    for x in cols:   # a typing error such as "26..1" becomes an empty cell instead of crashing the upload
+        df[x] = pd.to_numeric(df[x], errors="coerce")
+    df = df.dropna(subset=["kW"])
     rows = [(gen["id"], r["ts"], *(None if pd.isna(r[x]) else float(r[x]) for x in cols), g.user["id"]) for _, r in df.iterrows()]
     c.executemany(f"INSERT OR IGNORE INTO readings (generator_id, ts, {', '.join(cols)}, origin, entered_by) "
                   f"VALUES (?, ?, {', '.join('?' * len(cols))}, 'upload', ?)", rows)
@@ -535,7 +538,7 @@ def simulation():
 @app.route("/simulation/advance", methods=["POST"])
 @login_required("manager")
 def simulation_advance():
-    hours = int(request.form.get("hours", 1))
+    hours = request.form.get("hours", 0, type=int)
     if not 1 <= hours <= 24 * 14:
         abort(400)
     c = con()
@@ -551,11 +554,11 @@ def simulation_advance():
 @login_required("manager")
 def simulation_fault():
     c = con()
-    gen = get_generator(int(request.form["generator_id"]))
+    gen = get_generator(request.form.get("generator_id", 0, type=int))
     fault = request.form.get("fault")
     if gen["source"] != "twin" or fault not in FAULTS:
         abort(400)
-    days = max(1.0, min(30.0, float(request.form.get("days", 5))))
+    days = max(1.0, min(30.0, request.form.get("days", 5.0, type=float)))
     shape = 2.0 if request.form.get("shape") == "speeding" else 1.0
     target = request.form.get("sens_target") if fault == "SENS" else None
     sim.start_fault(c, gen["id"], fault, days, shape, target)

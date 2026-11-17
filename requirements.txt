@@ -3,7 +3,7 @@ pandas>=2.1
 scipy>=1.11
 matplotlib>=3.8
 openpyxl>=3.1
-scikit-learn>=1.4
+scikit-learn==1.4.2   # the saved models in models/ were made with 1.4.2; newer versions cannot load them (retrain with 09 if you upgrade)
 flask>=3.0
 jupyter
 ipykernel
