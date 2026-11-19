@@ -1,0 +1,14 @@
+GenTwin model comparison
+Python 3.12.10 on Windows 10
+Library versions: numpy 2.5.5, pandas 3.1.1, scikit-learn 1.4.2, lightgbm 4.7.0, xgboost 3.4.1, torch 2.15.0+cpu
+Settings per model 6, folds 5, fit on every 3rd reading inside CV, n_jobs 2, seed 0, tie margin 0.01
+Episodes 1900: train 1420, test 480 (same split as 09_train_models.py); readings train 426,000, test 144,000
+
+=== Sensor set: logbook (10 gauges) ===
+ 1) Tuning on the TRAINING episodes (GroupKFold by episode)
+    Logistic Regression   setting 1/6: balanced acc 0.509 ± 0.014  (0.5 min)  {"C": 10.0}
+    Logistic Regression   setting 2/6: balanced acc 0.509 ± 0.014  (0.5 min)  {"C": 0.1}
+    Logistic Regression   setting 3/6: balanced acc 0.509 ± 0.013  (0.6 min)  {"C": 0.03}
+    Logistic Regression   setting 4/6: balanced acc 0.509 ± 0.014  (0.6 min)  {"C": 0.3}
+    Logistic Regression   setting 5/6: balanced acc 0.509 ± 0.013  (0.5 min)  {"C": 0.01}
+    Logistic Regression   setting 6/6: balanced acc 0.509 ± 0.014  (0.6 min)  {"C": 3.0}
