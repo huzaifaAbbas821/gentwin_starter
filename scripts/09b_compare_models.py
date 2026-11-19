@@ -282,11 +282,11 @@ def candidates(libs):
         "Random Forest": (lambda p: make_pipeline(clone(imp), RandomForestClassifier(
             class_weight="balanced", n_jobs=N_JOBS, random_state=SEED, **p)),
             {"n_estimators": [100, 200], "max_depth": [10, 16, 24], "min_samples_leaf": [5, 20, 50],
-             "max_features": ["sqrt", 0.3]}   # depth/leaf limits keep a forest on 426,000 readings under ~1 GB),
+             "max_features": ["sqrt", 0.3]}),   # depth/leaf limits keep a forest on 426,000 readings under ~1 GB
         "Extra Trees": (lambda p: make_pipeline(clone(imp), ExtraTreesClassifier(
             class_weight="balanced", n_jobs=N_JOBS, random_state=SEED, **p)),
             {"n_estimators": [100, 200], "max_depth": [10, 16, 24], "min_samples_leaf": [5, 20, 50],
-             "max_features": ["sqrt", 0.3]}   # depth/leaf limits keep a forest on 426,000 readings under ~1 GB),
+             "max_features": ["sqrt", 0.3]}),   # depth/leaf limits keep a forest on 426,000 readings under ~1 GB
         "HistGradientBoosting": (lambda p: HistGradientBoostingClassifier(
             class_weight="balanced", random_state=SEED, **p),
             {"max_iter": [150, 300, 500], "learning_rate": [0.03, 0.08, 0.15], "max_leaf_nodes": [15, 31, 63],
