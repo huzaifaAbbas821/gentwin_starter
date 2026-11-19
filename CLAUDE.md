@@ -16,7 +16,7 @@ supervisor Dr. Arif Ur Rahman). Read `docs/twin_setup_summary.md` for the full s
 
 No generator and no budget, and no public fault data for this engine. So we built a **grey-box digital twin** of the
 Caterpillar 3406C generator set from public data, validated it against real logs, used it to **simulate 10 faults**
-and create a labelled dataset (180,000 readings, v3), trained **AI models** on it, tested them on the **real ship logbook**,
+and create a labelled dataset (570,000 readings, v4), trained **AI models** on it, tested them on the **real ship logbook**,
 and built a **web platform** (supervisor's idea: manager/technician roles, Normal/Warning/High/Critical, technician
 recommendation, technician feedback = closed loop). The first defense panel asked for one specific generator model,
 a real dataset answer, and model training; all three are covered.
@@ -71,19 +71,21 @@ python scripts\12_run_platform.py        # http://127.0.0.1:5000  manager/manage
 - M4 electrical: current 11.6 A (best line 11.5), frequency 0.09 Hz PASS. Governor isochronous.
 - Faults L3 vs Aalto: direction right in 32 of 32; size ratio median 0.73.
 - Logbook gauges cannot see air filter, injector, turbo faults; fuel flow meter + exhaust thermocouple + boost gauge fix it.
-- AI v3 (HistGradientBoosting, physics residual features, episode split 75/25, scikit-learn 1.4.2 pinned),
-  logbook / +3 sensors: health balanced acc 0.62 / 0.81, Critical recall 0.63 / 0.89, fault type 0.65 / 0.95,
-  time-to-Critical MAE 55.4 / 47.6 readings (median baseline 64.7). (v2: 0.62/0.80, 0.62/0.88, 0.67/0.95.)
-- Alarm rule chosen on validation episodes (never test): logbook p(High+Critical) >= 0.8, 3 in a row;
-  +3 sensors >= 0.6, 6 in a row. Only alarms after fault onset count as warnings.
-- Early warning (test: 51 episodes reach Critical, 50 healthy, 100 faulty): tuned logbook AI 67% before Critical,
-  59% a day ahead, 0 of 50 healthy with a false alarm, 1 of 100 alarms before onset; original rule 75% / 69%,
-  5 of 50, 4 of 100; gauge alarms 33% / 25%, 4 of 50, 4 of 100. +3 tuned 98% / 86%, 0 / 0.
-  Tuned rule = fewer false alarms but later warnings (trade-off; say "fewer in this test", small counts).
-- Real ARC logbook (v3): 85% Normal, 12% Warning, 3% High/Critical; alarms 20 (original rule) → 7 (tuned).
+- AI v4 (HistGradientBoosting, physics residual features, episode split 75/25, scikit-learn 1.4.2 pinned;
+  dataset 1,900 episodes: 150 per fault + 400 healthy), logbook / +3 sensors: health balanced acc 0.64 / 0.82,
+  Critical recall 0.66 / 0.92, fault type 0.71 / 0.97, time-to-Critical MAE 52.1 / 41.8 readings (median
+  baseline 64.5). (v3: 0.62/0.81, 0.63/0.89, 0.65/0.95, 55.4/47.6.)
+- Alarm rule chosen on validation episodes (never test): logbook p(High+Critical) >= 0.7, 3 in a row;
+  +3 sensors original rule (top class High/Critical, 3 in a row). Only alarms after fault onset count as warnings.
+- Early warning v4 (test: 181 episodes reach Critical, 100 healthy, 380 faulty): tuned logbook AI 70% before
+  Critical, 65% a day ahead, 2 of 100 healthy with a false alarm, 8 of 380 alarms before onset; original rule
+  76% / 71%, 10 of 100, 38 of 380; gauge alarms 30% / 22%, 7 of 100, 22 of 380. +3: 99% / 94%, 0 of 100, 1 of 380.
+  Tuned rule = fewer false alarms but slightly later warnings (trade-off).
+- Real ARC logbook (v4): 81% Normal, 14% Warning, 5% High/Critical; alarms 43 (original rule) → 17 (tuned)
+  (v3: 20 → 7: the v4 model is more sensitive on real data; open point, cannot be scored without real labels).
   Flags cluster in August (hot season; twin has no sea-water temperature input). Starboard 2025 oil pressure really
-  drops to 40–42 psi several times (26 readings) — a real lead for a technician, cause unknown. Flags are leads,
-  not diagnoses.
+  drops to 40–42 psi several times (26 readings), flagged 5–16 Aug as oil-pressure loss — a real lead for a
+  technician, cause unknown. Flags are leads, not diagnoses.
 - Reproduced exactly on a second PC (17 Nov 2026): Modules 1–4, faults and v2 AI identical to the laptop run.
 
 ## Status and next tasks
@@ -98,6 +100,6 @@ Done: twin, faults, dataset, AI, platform (tested end to end). Remaining, in thi
 ## Rules for changing code
 
 - Keep the tune/validate split: never tune on port 2023–25 or starboard; LEHM5121 stays holdout.
-- Keep seeds (dataset 2026 + extra healthy 2027, split 0/1, validation 2) so results are reproducible; rerun
+- Keep seeds (dataset 2026 / 2027 / 2028, test split 0/1/3, validation 2) so results are reproducible; rerun
   08 → 09 → 10 → 11 after any twin/fault change. Never choose settings by looking at test-set results.
 - Every claim in the docs must come from a script output. Update `docs/twin_setup_summary.md` after each change.

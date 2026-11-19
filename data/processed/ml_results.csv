@@ -1,7 +1,7 @@
 model,sensors,balanced_accuracy,macro_F1,recall_Normal,recall_Warning,recall_High,recall_Critical,recall_NONE,recall_AF,recall_INJ,recall_TC,recall_CAC,recall_COOL,recall_OILC,recall_OILP,recall_FUELF,recall_BATT,recall_SENS,MAE_readings,MAE_if_always_median
-health class,logbook,0.615,0.649,0.849,0.413,0.57,0.629,,,,,,,,,,,,,
-fault type,logbook,0.655,0.642,,,,,0.984,0.023,0.002,0.064,1.0,0.977,0.379,0.982,1.0,0.987,0.801,,
-readings to Critical,logbook,,,,,,,,,,,,,,,,,,55.379,64.739
-health class,logbook+3,0.806,0.818,0.927,0.536,0.869,0.894,,,,,,,,,,,,,
-fault type,logbook+3,0.951,0.936,,,,,0.989,1.0,1.0,1.0,1.0,0.977,0.599,0.978,1.0,0.986,0.931,,
-readings to Critical,logbook+3,,,,,,,,,,,,,,,,,,47.599,64.739
+health class,logbook,0.638,0.66,0.802,0.491,0.599,0.661,,,,,,,,,,,,,
+fault type,logbook,0.711,0.713,,,,,0.938,0.031,0.08,0.149,1.0,0.994,0.823,0.994,1.0,0.999,0.808,,
+readings to Critical,logbook,,,,,,,,,,,,,,,,,,52.132,64.527
+health class,logbook+3,0.824,0.827,0.892,0.598,0.888,0.917,,,,,,,,,,,,,
+fault type,logbook+3,0.973,0.975,,,,,0.997,1.0,0.998,1.0,1.0,0.995,0.868,0.995,1.0,0.999,0.853,,
+readings to Critical,logbook+3,,,,,,,,,,,,,,,,,,41.773,64.527

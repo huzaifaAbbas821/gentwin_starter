@@ -35,6 +35,11 @@ N_PER_FAULT = 40
 # (dataset v2) stay exactly the same.
 N_EXTRA_HEALTHY = 140
 EXTRA_SEED = SEED + 1
+# v4: more episodes of everything (150 per fault, 400 healthy in total), from a third random stream (SEED + 2),
+# appended after the 600 episodes of v3, which stay exactly the same.
+V4_EXTRA_PER_FAULT = 110
+V4_EXTRA_HEALTHY = 200
+V4_SEED = SEED + 2
 OUT_DIR = ROOT / "data/synthetic"
 
 
@@ -126,13 +131,23 @@ def main():
         df, meta = make_episode(len(plan) + k, "NONE", rng_extra, profiles, sp)
         parts.append(df.assign(batch="extra_healthy"))
         metas.append({**meta, "batch": "extra_healthy"})
+    rng_v4 = np.random.default_rng(V4_SEED)
+    plan_v4 = ["NONE"] * V4_EXTRA_HEALTHY + [f for f in FAULTS for _ in range(V4_EXTRA_PER_FAULT)]
+    first = len(plan) + N_EXTRA_HEALTHY
+    for k, fault in enumerate(plan_v4):
+        df, meta = make_episode(first + k, fault, rng_v4, profiles, sp)
+        parts.append(df.assign(batch="v4_extra"))
+        metas.append({**meta, "batch": "v4_extra"})
     data = pd.concat(parts, ignore_index=True)
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     data.round(3).to_csv(OUT_DIR / "gentwin_dataset.csv", index=False)
     pd.DataFrame(metas).round(3).to_csv(OUT_DIR / "gentwin_episodes.csv", index=False)
-    n_healthy = N_HEALTHY + N_EXTRA_HEALTHY
-    print(f"Episodes: {len(plan) + N_EXTRA_HEALTHY}  ({n_healthy} healthy + {N_PER_FAULT} per fault x {len(FAULTS)} faults)"
-          f"  [the first {len(plan)} are dataset v2 unchanged; {N_EXTRA_HEALTHY} extra healthy from seed {EXTRA_SEED}]")
+    n_healthy = N_HEALTHY + N_EXTRA_HEALTHY + V4_EXTRA_HEALTHY
+    n_per_fault = N_PER_FAULT + V4_EXTRA_PER_FAULT
+    print(f"Episodes: {first + len(plan_v4)}  ({n_healthy} healthy + {n_per_fault} per fault x {len(FAULTS)} faults)")
+    print(f"  v2 : episodes 0-{len(plan) - 1} (seed {SEED}), unchanged")
+    print(f"  v3 : episodes {len(plan)}-{first - 1}, {N_EXTRA_HEALTHY} extra healthy (seed {EXTRA_SEED}), unchanged")
+    print(f"  v4 : episodes {first}-{first + len(plan_v4) - 1}, {V4_EXTRA_HEALTHY} healthy + {V4_EXTRA_PER_FAULT} per fault (seed {V4_SEED})")
     print(f"Rows    : {len(data):,}  ({EPISODE_LEN} readings per episode)")
     print("\nRows per fault and health class:")
     t = pd.crosstab(data.fault, data.health_class)[["Normal", "Warning", "High", "Critical"]]

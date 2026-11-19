@@ -68,7 +68,7 @@ print(r["Exhaust_Temp"], r["Water_Temp"], r["Oil_Temp"], r["Amperage"], r["Frequ
 
 ```
 python scripts/07_faults_check.py       # sensor layer, severity scales, Aalto check, detectability (needs data/raw/aalto)
-python scripts/08_generate_dataset.py   # -> data/synthetic/gentwin_dataset.csv (180,000 rows: 460 v2 episodes + 140 extra healthy)
+python scripts/08_generate_dataset.py   # -> data/synthetic/gentwin_dataset.csv (570,000 rows: 1,900 episodes, 150 per fault + 400 healthy)
 ```
 
 10 faults (`twin/faults.py`): air filter, injector, turbocharger / exhaust restriction, charge-air cooler, cooling-water

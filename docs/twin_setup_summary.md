@@ -524,6 +524,61 @@ GEN-04 (oil cooler) 13 Jul 07:00, GEN-05 (air filter, extra sensors) 13 Jul 12:0
 fault and 3–4 days before the twin's Critical point; no early alert on GEN-04 any more. Ali Raza is recommended for
 GEN-03; after his repair report GEN-03 returns to Normal.
 
+## Dataset v4: three times more episodes (done, 19 Nov 2026)
+
+Code: `scripts/08_generate_dataset.py` (v4 batch), `scripts/09_train_models.py` (split of the v4 batch).
+
+**Change.** 1,300 more episodes from a third random stream (seed 2028): 110 more per fault and 200 more healthy,
+appended after the 600 episodes of v3, which stay exactly the same. Total **1,900 episodes, 570,000 readings**:
+150 per fault, 400 healthy. The v4 episodes get their own 25% test split (seed 3); the v2 and v3 episodes keep
+their split. The validation split (seed 2, 25% of the training episodes) is drawn again over the larger training
+set. Train 1,420 episodes (426,000 readings, of which 355 validation episodes), test 480 episodes (144,000
+readings: 100 healthy, 380 faulty, 181 reach Critical). `09_train_models.py` took 12 minutes on the office PC.
+
+**Why.** More training data, and above all a test set more than three times larger (181 instead of 51 episodes that
+reach Critical, 100 instead of 50 healthy), so every rate below is measured more reliably.
+
+**Alarm rule chosen on validation (v4).** Logbook gauges: chance of High or Critical >= **0.7**, 3 readings in a row.
+With the 3 extra sensors the original rule already had no false alarms on validation, so it stays:
+top class High or Critical, 3 readings in a row.
+
+**Test results v4** (v3 in brackets).
+
+| Task | Logbook gauges only | Logbook + 3 extra sensors |
+|---|---|---|
+| Health class, balanced accuracy | 0.64 (0.62) | 0.82 (0.81) |
+| Critical recall | 0.66 (0.63) | 0.92 (0.89) |
+| Normal / Warning recall | 0.80 / 0.49 (0.85 / 0.41) | 0.89 / 0.60 (0.93 / 0.54) |
+| Fault type (from High onwards), balanced accuracy | 0.71 (0.65) | 0.97 (0.95) |
+| Readings left until Critical, mean error (median baseline 64.5) | 52.1 (55.4) | 41.8 (47.6) |
+
+Fault type with logbook gauges: oil cooler now 82% (v3 38%); air filter 3%, injector 8%, turbocharger 15% stay low
+(the logbook cannot see them). With the 3 extra sensors all faults 85–100%.
+
+| System (test episodes) | Warned before Critical (of 181) | At least a day ahead | Median lead (readings) | Healthy with a false alarm (of 100) | Alarm before the fault started (of 380) |
+|---|---|---|---|---|---|
+| Gauge alarms (ARC normal ranges) | 30% (55) | 22% (40) | 2 | 7 | 22 |
+| AI, logbook, original rule | 76% (138) | 71% (129) | 52 | 10 | 38 |
+| **AI, logbook, tuned rule** | **70% (127)** | **65% (117)** | 49 | **2** | **8** |
+| **AI, logbook + 3** (rule unchanged) | **99% (179)** | **94% (170)** | 50 | **0** | **1** |
+
+The tuned rule again trades a few points of early warning (71% → 65% a day ahead) for far fewer false alarms
+(48 → 10 episodes with a false alarm, of 480). On validation the trade was 69% → 64%, close to the test, so with
+the larger dataset the validation set now predicts the test well (in v3 it did not).
+
+**Real ARC Gloria logbook (v4 models).** 81% Normal, 14% Warning, 5% High or Critical (v3: 85 / 12 / 3). Alarms over
+the 8,845 real readings: 43 with the original rule, **17 with the tuned rule** (v3: 20 and 7). The model trained on
+more data is MORE sensitive on the real logbook. Longest stretches: starboard 2025, 5–16 Aug, suggested lube-oil
+pressure loss (the real 40–42 psi drops; of those 26 readings, 9 High, 2 Warning, 15 Normal); port 2025 30 Aug
+(charge-air cooler, hot season); port 2021 10–11 Jun (no fault suggested). Better test numbers on twin data do not
+by themselves mean better behaviour on real data; the real logbook has no fault labels, so this cannot be scored.
+State it as an open point.
+
+**Platform demo check (v4).** GEN-04 (oil cooler) alert 12 Jul 22:00, GEN-03 (cooling-water pump) 13 Jul 03:00,
+GEN-05 (air filter, extra sensors) 13 Jul 04:00, each with the right suggested fault, about 3–4 days before the twin's
+Critical point. GEN-04 has a few single High readings on 3 and 6–7 Jul (suggesting turbocharger), but the tuned rule
+does not open an alert for them. 30 automated platform checks pass.
+
 ## Next
 
 Retrain with technician labels; give the twin a sea-water / engine-room temperature input; thesis write-up and defense demo script.

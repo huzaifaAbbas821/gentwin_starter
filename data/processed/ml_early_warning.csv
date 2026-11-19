@@ -5,12 +5,12 @@ episode,fault,system,critical_step,onset_step,first_alarm_step,alarm_step,lead,f
 2,NONE,"AI, logbook+3, original rule",,,,,,False
 2,NONE,"AI, logbook+3",,,,,,False
 5,NONE,Gauge alarms (ARC normal ranges),,,,,,False
-5,NONE,"AI, logbook, original rule",,,,,,False
+5,NONE,"AI, logbook, original rule",,,227.0,,,True
 5,NONE,"AI, logbook",,,,,,False
 5,NONE,"AI, logbook+3, original rule",,,,,,False
 5,NONE,"AI, logbook+3",,,,,,False
 10,NONE,Gauge alarms (ARC normal ranges),,,,,,False
-10,NONE,"AI, logbook, original rule",,,114.0,,,True
+10,NONE,"AI, logbook, original rule",,,,,,False
 10,NONE,"AI, logbook",,,,,,False
 10,NONE,"AI, logbook+3, original rule",,,,,,False
 10,NONE,"AI, logbook+3",,,,,,False
@@ -20,8 +20,8 @@ episode,fault,system,critical_step,onset_step,first_alarm_step,alarm_step,lead,f
 11,NONE,"AI, logbook+3, original rule",,,,,,False
 11,NONE,"AI, logbook+3",,,,,,False
 21,NONE,Gauge alarms (ARC normal ranges),,,,,,False
-21,NONE,"AI, logbook, original rule",,,199.0,,,True
-21,NONE,"AI, logbook",,,,,,False
+21,NONE,"AI, logbook, original rule",,,39.0,,,True
+21,NONE,"AI, logbook",,,225.0,,,True
 21,NONE,"AI, logbook+3, original rule",,,,,,False
 21,NONE,"AI, logbook+3",,,,,,False
 29,NONE,Gauge alarms (ARC normal ranges),,,,,,False
@@ -47,7 +47,7 @@ episode,fault,system,critical_step,onset_step,first_alarm_step,alarm_step,lead,f
 37,NONE,Gauge alarms (ARC normal ranges),,,229.0,,,True
 37,NONE,"AI, logbook, original rule",,,,,,False
 37,NONE,"AI, logbook",,,,,,False
-37,NONE,"AI, logbook+3, original rule",,,296.0,,,True
+37,NONE,"AI, logbook+3, original rule",,,,,,False
 37,NONE,"AI, logbook+3",,,,,,False
 38,NONE,Gauge alarms (ARC normal ranges),,,,,,False
 38,NONE,"AI, logbook, original rule",,,,,,False
@@ -75,25 +75,25 @@ episode,fault,system,critical_step,onset_step,first_alarm_step,alarm_step,lead,f
 59,NONE,"AI, logbook+3, original rule",,,,,,False
 59,NONE,"AI, logbook+3",,,,,,False
 60,AF,Gauge alarms (ARC normal ranges),,130.0,,,,False
-60,AF,"AI, logbook, original rule",,130.0,,,,False
+60,AF,"AI, logbook, original rule",,130.0,85.0,,,True
 60,AF,"AI, logbook",,130.0,,,,False
-60,AF,"AI, logbook+3, original rule",,130.0,247.0,247.0,,False
-60,AF,"AI, logbook+3",,130.0,250.0,250.0,,False
+60,AF,"AI, logbook+3, original rule",,130.0,246.0,246.0,,False
+60,AF,"AI, logbook+3",,130.0,246.0,246.0,,False
 61,AF,Gauge alarms (ARC normal ranges),263.0,89.0,,,,False
 61,AF,"AI, logbook, original rule",263.0,89.0,,,,False
 61,AF,"AI, logbook",263.0,89.0,,,,False
-61,AF,"AI, logbook+3, original rule",263.0,89.0,212.0,212.0,51.0,False
-61,AF,"AI, logbook+3",263.0,89.0,215.0,215.0,48.0,False
+61,AF,"AI, logbook+3, original rule",263.0,89.0,211.0,211.0,52.0,False
+61,AF,"AI, logbook+3",263.0,89.0,211.0,211.0,52.0,False
 62,AF,Gauge alarms (ARC normal ranges),,75.0,,,,False
 62,AF,"AI, logbook, original rule",,75.0,,,,False
 62,AF,"AI, logbook",,75.0,,,,False
-62,AF,"AI, logbook+3, original rule",,75.0,262.0,262.0,,False
-62,AF,"AI, logbook+3",,75.0,272.0,272.0,,False
+62,AF,"AI, logbook+3, original rule",,75.0,263.0,263.0,,False
+62,AF,"AI, logbook+3",,75.0,263.0,263.0,,False
 66,AF,Gauge alarms (ARC normal ranges),281.0,127.0,,,,False
-66,AF,"AI, logbook, original rule",281.0,127.0,193.0,193.0,88.0,False
+66,AF,"AI, logbook, original rule",281.0,127.0,114.0,247.0,34.0,True
 66,AF,"AI, logbook",281.0,127.0,,,,False
-66,AF,"AI, logbook+3, original rule",281.0,127.0,241.0,241.0,40.0,False
-66,AF,"AI, logbook+3",281.0,127.0,244.0,244.0,37.0,False
+66,AF,"AI, logbook+3, original rule",281.0,127.0,238.0,238.0,43.0,False
+66,AF,"AI, logbook+3",281.0,127.0,238.0,238.0,43.0,False
 69,AF,Gauge alarms (ARC normal ranges),,158.0,,,,False
 69,AF,"AI, logbook, original rule",,158.0,,,,False
 69,AF,"AI, logbook",,158.0,,,,False
@@ -102,81 +102,81 @@ episode,fault,system,critical_step,onset_step,first_alarm_step,alarm_step,lead,f
 70,AF,Gauge alarms (ARC normal ranges),,113.0,138.0,138.0,,False
 70,AF,"AI, logbook, original rule",,113.0,,,,False
 70,AF,"AI, logbook",,113.0,,,,False
-70,AF,"AI, logbook+3, original rule",,113.0,214.0,214.0,,False
-70,AF,"AI, logbook+3",,113.0,217.0,217.0,,False
+70,AF,"AI, logbook+3, original rule",,113.0,211.0,211.0,,False
+70,AF,"AI, logbook+3",,113.0,211.0,211.0,,False
 76,AF,Gauge alarms (ARC normal ranges),147.0,54.0,,,,False
-76,AF,"AI, logbook, original rule",147.0,54.0,,,,False
+76,AF,"AI, logbook, original rule",147.0,54.0,188.0,188.0,-41.0,False
 76,AF,"AI, logbook",147.0,54.0,,,,False
-76,AF,"AI, logbook+3, original rule",147.0,54.0,103.0,103.0,44.0,False
-76,AF,"AI, logbook+3",147.0,54.0,107.0,107.0,40.0,False
+76,AF,"AI, logbook+3, original rule",147.0,54.0,106.0,106.0,41.0,False
+76,AF,"AI, logbook+3",147.0,54.0,106.0,106.0,41.0,False
 80,AF,Gauge alarms (ARC normal ranges),252.0,143.0,8.0,215.0,37.0,True
 80,AF,"AI, logbook, original rule",252.0,143.0,,,,False
 80,AF,"AI, logbook",252.0,143.0,,,,False
-80,AF,"AI, logbook+3, original rule",252.0,143.0,225.0,225.0,27.0,False
-80,AF,"AI, logbook+3",252.0,143.0,229.0,229.0,23.0,False
+80,AF,"AI, logbook+3, original rule",252.0,143.0,224.0,224.0,28.0,False
+80,AF,"AI, logbook+3",252.0,143.0,224.0,224.0,28.0,False
 86,AF,Gauge alarms (ARC normal ranges),,92.0,,,,False
-86,AF,"AI, logbook, original rule",,92.0,155.0,155.0,,False
+86,AF,"AI, logbook, original rule",,92.0,,,,False
 86,AF,"AI, logbook",,92.0,,,,False
 86,AF,"AI, logbook+3, original rule",,92.0,223.0,223.0,,False
-86,AF,"AI, logbook+3",,92.0,227.0,227.0,,False
+86,AF,"AI, logbook+3",,92.0,223.0,223.0,,False
 92,AF,Gauge alarms (ARC normal ranges),,153.0,,,,False
-92,AF,"AI, logbook, original rule",,153.0,,,,False
+92,AF,"AI, logbook, original rule",,153.0,176.0,176.0,,False
 92,AF,"AI, logbook",,153.0,,,,False
-92,AF,"AI, logbook+3, original rule",,153.0,266.0,266.0,,False
-92,AF,"AI, logbook+3",,153.0,270.0,270.0,,False
+92,AF,"AI, logbook+3, original rule",,153.0,263.0,263.0,,False
+92,AF,"AI, logbook+3",,153.0,263.0,263.0,,False
 101,INJ,Gauge alarms (ARC normal ranges),,144.0,,,,False
 101,INJ,"AI, logbook, original rule",,144.0,,,,False
 101,INJ,"AI, logbook",,144.0,,,,False
-101,INJ,"AI, logbook+3, original rule",,144.0,289.0,289.0,,False
-101,INJ,"AI, logbook+3",,144.0,292.0,292.0,,False
+101,INJ,"AI, logbook+3, original rule",,144.0,281.0,281.0,,False
+101,INJ,"AI, logbook+3",,144.0,281.0,281.0,,False
 102,INJ,Gauge alarms (ARC normal ranges),273.0,89.0,,,,False
 102,INJ,"AI, logbook, original rule",273.0,89.0,,,,False
 102,INJ,"AI, logbook",273.0,89.0,,,,False
-102,INJ,"AI, logbook+3, original rule",273.0,89.0,190.0,190.0,83.0,False
-102,INJ,"AI, logbook+3",273.0,89.0,193.0,193.0,80.0,False
+102,INJ,"AI, logbook+3, original rule",273.0,89.0,181.0,181.0,92.0,False
+102,INJ,"AI, logbook+3",273.0,89.0,181.0,181.0,92.0,False
 109,INJ,Gauge alarms (ARC normal ranges),,101.0,,,,False
 109,INJ,"AI, logbook, original rule",,101.0,,,,False
 109,INJ,"AI, logbook",,101.0,,,,False
-109,INJ,"AI, logbook+3, original rule",,101.0,228.0,228.0,,False
-109,INJ,"AI, logbook+3",,101.0,251.0,251.0,,False
+109,INJ,"AI, logbook+3, original rule",,101.0,225.0,225.0,,False
+109,INJ,"AI, logbook+3",,101.0,225.0,225.0,,False
 112,INJ,Gauge alarms (ARC normal ranges),253.0,124.0,,,,False
 112,INJ,"AI, logbook, original rule",253.0,124.0,,,,False
 112,INJ,"AI, logbook",253.0,124.0,,,,False
-112,INJ,"AI, logbook+3, original rule",253.0,124.0,190.0,190.0,63.0,False
-112,INJ,"AI, logbook+3",253.0,124.0,194.0,194.0,59.0,False
+112,INJ,"AI, logbook+3, original rule",253.0,124.0,180.0,180.0,73.0,False
+112,INJ,"AI, logbook+3",253.0,124.0,180.0,180.0,73.0,False
 114,INJ,Gauge alarms (ARC normal ranges),,48.0,,,,False
 114,INJ,"AI, logbook, original rule",,48.0,,,,False
 114,INJ,"AI, logbook",,48.0,,,,False
-114,INJ,"AI, logbook+3, original rule",,48.0,171.0,171.0,,False
-114,INJ,"AI, logbook+3",,48.0,177.0,177.0,,False
+114,INJ,"AI, logbook+3, original rule",,48.0,174.0,174.0,,False
+114,INJ,"AI, logbook+3",,48.0,174.0,174.0,,False
 119,INJ,Gauge alarms (ARC normal ranges),144.0,57.0,,,,False
-119,INJ,"AI, logbook, original rule",144.0,57.0,87.0,87.0,57.0,False
-119,INJ,"AI, logbook",144.0,57.0,272.0,272.0,-128.0,False
-119,INJ,"AI, logbook+3, original rule",144.0,57.0,107.0,107.0,37.0,False
-119,INJ,"AI, logbook+3",144.0,57.0,110.0,110.0,34.0,False
+119,INJ,"AI, logbook, original rule",144.0,57.0,91.0,91.0,53.0,False
+119,INJ,"AI, logbook",144.0,57.0,265.0,265.0,-121.0,False
+119,INJ,"AI, logbook+3, original rule",144.0,57.0,105.0,105.0,39.0,False
+119,INJ,"AI, logbook+3",144.0,57.0,105.0,105.0,39.0,False
 129,INJ,Gauge alarms (ARC normal ranges),,109.0,,,,False
 129,INJ,"AI, logbook, original rule",,109.0,,,,False
 129,INJ,"AI, logbook",,109.0,,,,False
-129,INJ,"AI, logbook+3, original rule",,109.0,280.0,280.0,,False
-129,INJ,"AI, logbook+3",,109.0,283.0,283.0,,False
+129,INJ,"AI, logbook+3, original rule",,109.0,276.0,276.0,,False
+129,INJ,"AI, logbook+3",,109.0,276.0,276.0,,False
 131,INJ,Gauge alarms (ARC normal ranges),220.0,67.0,,,,False
 131,INJ,"AI, logbook, original rule",220.0,67.0,,,,False
 131,INJ,"AI, logbook",220.0,67.0,,,,False
-131,INJ,"AI, logbook+3, original rule",220.0,67.0,180.0,180.0,40.0,False
-131,INJ,"AI, logbook+3",220.0,67.0,183.0,183.0,37.0,False
+131,INJ,"AI, logbook+3, original rule",220.0,67.0,176.0,176.0,44.0,False
+131,INJ,"AI, logbook+3",220.0,67.0,176.0,176.0,44.0,False
 136,INJ,Gauge alarms (ARC normal ranges),206.0,69.0,,,,False
 136,INJ,"AI, logbook, original rule",206.0,69.0,,,,False
 136,INJ,"AI, logbook",206.0,69.0,,,,False
-136,INJ,"AI, logbook+3, original rule",206.0,69.0,171.0,171.0,35.0,False
-136,INJ,"AI, logbook+3",206.0,69.0,174.0,174.0,32.0,False
+136,INJ,"AI, logbook+3, original rule",206.0,69.0,170.0,170.0,36.0,False
+136,INJ,"AI, logbook+3",206.0,69.0,170.0,170.0,36.0,False
 137,INJ,Gauge alarms (ARC normal ranges),192.0,54.0,,,,False
 137,INJ,"AI, logbook, original rule",192.0,54.0,252.0,252.0,-60.0,False
-137,INJ,"AI, logbook",192.0,54.0,258.0,258.0,-66.0,False
-137,INJ,"AI, logbook+3, original rule",192.0,54.0,152.0,152.0,40.0,False
-137,INJ,"AI, logbook+3",192.0,54.0,156.0,156.0,36.0,False
+137,INJ,"AI, logbook",192.0,54.0,,,,False
+137,INJ,"AI, logbook+3, original rule",192.0,54.0,147.0,147.0,45.0,False
+137,INJ,"AI, logbook+3",192.0,54.0,147.0,147.0,45.0,False
 145,TC,Gauge alarms (ARC normal ranges),,145.0,,,,False
-145,TC,"AI, logbook, original rule",,145.0,155.0,155.0,,False
-145,TC,"AI, logbook",,145.0,254.0,254.0,,False
+145,TC,"AI, logbook, original rule",,145.0,56.0,174.0,,True
+145,TC,"AI, logbook",,145.0,,,,False
 145,TC,"AI, logbook+3, original rule",,145.0,,,,False
 145,TC,"AI, logbook+3",,145.0,,,,False
 147,TC,Gauge alarms (ARC normal ranges),,80.0,,,,False
@@ -185,402 +185,402 @@ episode,fault,system,critical_step,onset_step,first_alarm_step,alarm_step,lead,f
 147,TC,"AI, logbook+3, original rule",,80.0,,,,False
 147,TC,"AI, logbook+3",,80.0,,,,False
 150,TC,Gauge alarms (ARC normal ranges),170.0,49.0,93.0,93.0,77.0,False
-150,TC,"AI, logbook, original rule",170.0,49.0,105.0,105.0,65.0,False
+150,TC,"AI, logbook, original rule",170.0,49.0,179.0,179.0,-9.0,False
 150,TC,"AI, logbook",170.0,49.0,194.0,194.0,-24.0,False
-150,TC,"AI, logbook+3, original rule",170.0,49.0,105.0,105.0,65.0,False
-150,TC,"AI, logbook+3",170.0,49.0,121.0,121.0,49.0,False
+150,TC,"AI, logbook+3, original rule",170.0,49.0,118.0,118.0,52.0,False
+150,TC,"AI, logbook+3",170.0,49.0,118.0,118.0,52.0,False
 155,TC,Gauge alarms (ARC normal ranges),,129.0,,,,False
-155,TC,"AI, logbook, original rule",,129.0,280.0,280.0,,False
-155,TC,"AI, logbook",,129.0,,,,False
-155,TC,"AI, logbook+3, original rule",,129.0,267.0,267.0,,False
-155,TC,"AI, logbook+3",,129.0,271.0,271.0,,False
+155,TC,"AI, logbook, original rule",,129.0,5.0,131.0,,True
+155,TC,"AI, logbook",,129.0,48.0,151.0,,True
+155,TC,"AI, logbook+3, original rule",,129.0,263.0,263.0,,False
+155,TC,"AI, logbook+3",,129.0,263.0,263.0,,False
 168,TC,Gauge alarms (ARC normal ranges),,150.0,,,,False
 168,TC,"AI, logbook, original rule",,150.0,,,,False
 168,TC,"AI, logbook",,150.0,,,,False
-168,TC,"AI, logbook+3, original rule",,150.0,242.0,242.0,,False
-168,TC,"AI, logbook+3",,150.0,245.0,245.0,,False
+168,TC,"AI, logbook+3, original rule",,150.0,246.0,246.0,,False
+168,TC,"AI, logbook+3",,150.0,246.0,246.0,,False
 171,TC,Gauge alarms (ARC normal ranges),,94.0,,,,False
 171,TC,"AI, logbook, original rule",,94.0,,,,False
 171,TC,"AI, logbook",,94.0,,,,False
 171,TC,"AI, logbook+3, original rule",,94.0,,,,False
 171,TC,"AI, logbook+3",,94.0,,,,False
 173,TC,Gauge alarms (ARC normal ranges),271.0,107.0,6.0,110.0,161.0,True
-173,TC,"AI, logbook, original rule",271.0,107.0,293.0,293.0,-22.0,False
+173,TC,"AI, logbook, original rule",271.0,107.0,297.0,297.0,-26.0,False
 173,TC,"AI, logbook",271.0,107.0,,,,False
-173,TC,"AI, logbook+3, original rule",271.0,107.0,187.0,187.0,84.0,False
-173,TC,"AI, logbook+3",271.0,107.0,191.0,191.0,80.0,False
+173,TC,"AI, logbook+3, original rule",271.0,107.0,185.0,185.0,86.0,False
+173,TC,"AI, logbook+3",271.0,107.0,185.0,185.0,86.0,False
 175,TC,Gauge alarms (ARC normal ranges),214.0,105.0,,,,False
-175,TC,"AI, logbook, original rule",214.0,105.0,,,,False
-175,TC,"AI, logbook",214.0,105.0,,,,False
-175,TC,"AI, logbook+3, original rule",214.0,105.0,163.0,163.0,51.0,False
-175,TC,"AI, logbook+3",214.0,105.0,166.0,166.0,48.0,False
+175,TC,"AI, logbook, original rule",214.0,105.0,213.0,213.0,1.0,False
+175,TC,"AI, logbook",214.0,105.0,290.0,290.0,-76.0,False
+175,TC,"AI, logbook+3, original rule",214.0,105.0,160.0,160.0,54.0,False
+175,TC,"AI, logbook+3",214.0,105.0,160.0,160.0,54.0,False
 177,TC,Gauge alarms (ARC normal ranges),299.0,121.0,,,,False
 177,TC,"AI, logbook, original rule",299.0,121.0,,,,False
 177,TC,"AI, logbook",299.0,121.0,,,,False
-177,TC,"AI, logbook+3, original rule",299.0,121.0,210.0,210.0,89.0,False
-177,TC,"AI, logbook+3",299.0,121.0,213.0,213.0,86.0,False
+177,TC,"AI, logbook+3, original rule",299.0,121.0,212.0,212.0,87.0,False
+177,TC,"AI, logbook+3",299.0,121.0,212.0,212.0,87.0,False
 179,TC,Gauge alarms (ARC normal ranges),291.0,97.0,,,,False
 179,TC,"AI, logbook, original rule",291.0,97.0,,,,False
 179,TC,"AI, logbook",291.0,97.0,,,,False
-179,TC,"AI, logbook+3, original rule",291.0,97.0,243.0,243.0,48.0,False
-179,TC,"AI, logbook+3",291.0,97.0,246.0,246.0,45.0,False
+179,TC,"AI, logbook+3, original rule",291.0,97.0,240.0,240.0,51.0,False
+179,TC,"AI, logbook+3",291.0,97.0,240.0,240.0,51.0,False
 180,CAC,Gauge alarms (ARC normal ranges),,141.0,,,,False
-180,CAC,"AI, logbook, original rule",,141.0,251.0,251.0,,False
-180,CAC,"AI, logbook",,141.0,251.0,251.0,,False
-180,CAC,"AI, logbook+3, original rule",,141.0,266.0,266.0,,False
-180,CAC,"AI, logbook+3",,141.0,269.0,269.0,,False
+180,CAC,"AI, logbook, original rule",,141.0,254.0,254.0,,False
+180,CAC,"AI, logbook",,141.0,254.0,254.0,,False
+180,CAC,"AI, logbook+3, original rule",,141.0,261.0,261.0,,False
+180,CAC,"AI, logbook+3",,141.0,261.0,261.0,,False
 184,CAC,Gauge alarms (ARC normal ranges),277.0,114.0,,,,False
-184,CAC,"AI, logbook, original rule",277.0,114.0,226.0,226.0,51.0,False
-184,CAC,"AI, logbook",277.0,114.0,226.0,226.0,51.0,False
+184,CAC,"AI, logbook, original rule",277.0,114.0,227.0,227.0,50.0,False
+184,CAC,"AI, logbook",277.0,114.0,227.0,227.0,50.0,False
 184,CAC,"AI, logbook+3, original rule",277.0,114.0,233.0,233.0,44.0,False
-184,CAC,"AI, logbook+3",277.0,114.0,236.0,236.0,41.0,False
+184,CAC,"AI, logbook+3",277.0,114.0,233.0,233.0,44.0,False
 193,CAC,Gauge alarms (ARC normal ranges),221.0,62.0,,,,False
-193,CAC,"AI, logbook, original rule",221.0,62.0,153.0,153.0,68.0,False
-193,CAC,"AI, logbook",221.0,62.0,153.0,153.0,68.0,False
+193,CAC,"AI, logbook, original rule",221.0,62.0,154.0,154.0,67.0,False
+193,CAC,"AI, logbook",221.0,62.0,154.0,154.0,67.0,False
 193,CAC,"AI, logbook+3, original rule",221.0,62.0,149.0,149.0,72.0,False
-193,CAC,"AI, logbook+3",221.0,62.0,152.0,152.0,69.0,False
+193,CAC,"AI, logbook+3",221.0,62.0,149.0,149.0,72.0,False
 194,CAC,Gauge alarms (ARC normal ranges),169.0,74.0,,,,False
-194,CAC,"AI, logbook, original rule",169.0,74.0,146.0,146.0,23.0,False
-194,CAC,"AI, logbook",169.0,74.0,155.0,155.0,14.0,False
-194,CAC,"AI, logbook+3, original rule",169.0,74.0,147.0,147.0,22.0,False
-194,CAC,"AI, logbook+3",169.0,74.0,150.0,150.0,19.0,False
+194,CAC,"AI, logbook, original rule",169.0,74.0,147.0,147.0,22.0,False
+194,CAC,"AI, logbook",169.0,74.0,147.0,147.0,22.0,False
+194,CAC,"AI, logbook+3, original rule",169.0,74.0,146.0,146.0,23.0,False
+194,CAC,"AI, logbook+3",169.0,74.0,146.0,146.0,23.0,False
 200,CAC,Gauge alarms (ARC normal ranges),,100.0,10.0,110.0,,True
-200,CAC,"AI, logbook, original rule",,100.0,31.0,108.0,,True
-200,CAC,"AI, logbook",,100.0,251.0,251.0,,False
-200,CAC,"AI, logbook+3, original rule",,100.0,279.0,279.0,,False
-200,CAC,"AI, logbook+3",,100.0,282.0,282.0,,False
+200,CAC,"AI, logbook, original rule",,100.0,51.0,108.0,,True
+200,CAC,"AI, logbook",,100.0,253.0,253.0,,False
+200,CAC,"AI, logbook+3, original rule",,100.0,277.0,277.0,,False
+200,CAC,"AI, logbook+3",,100.0,277.0,277.0,,False
 205,CAC,Gauge alarms (ARC normal ranges),,76.0,290.0,290.0,,False
-205,CAC,"AI, logbook, original rule",,76.0,186.0,186.0,,False
-205,CAC,"AI, logbook",,76.0,212.0,212.0,,False
-205,CAC,"AI, logbook+3, original rule",,76.0,193.0,193.0,,False
-205,CAC,"AI, logbook+3",,76.0,202.0,202.0,,False
+205,CAC,"AI, logbook, original rule",,76.0,190.0,190.0,,False
+205,CAC,"AI, logbook",,76.0,190.0,190.0,,False
+205,CAC,"AI, logbook+3, original rule",,76.0,190.0,190.0,,False
+205,CAC,"AI, logbook+3",,76.0,190.0,190.0,,False
 212,CAC,Gauge alarms (ARC normal ranges),,133.0,,,,False
 212,CAC,"AI, logbook, original rule",,133.0,,,,False
 212,CAC,"AI, logbook",,133.0,,,,False
 212,CAC,"AI, logbook+3, original rule",,133.0,,,,False
 212,CAC,"AI, logbook+3",,133.0,,,,False
 214,CAC,Gauge alarms (ARC normal ranges),287.0,71.0,,,,False
-214,CAC,"AI, logbook, original rule",287.0,71.0,173.0,173.0,114.0,False
-214,CAC,"AI, logbook",287.0,71.0,179.0,179.0,108.0,False
-214,CAC,"AI, logbook+3, original rule",287.0,71.0,185.0,185.0,102.0,False
-214,CAC,"AI, logbook+3",287.0,71.0,189.0,189.0,98.0,False
+214,CAC,"AI, logbook, original rule",287.0,71.0,172.0,172.0,115.0,False
+214,CAC,"AI, logbook",287.0,71.0,172.0,172.0,115.0,False
+214,CAC,"AI, logbook+3, original rule",287.0,71.0,184.0,184.0,103.0,False
+214,CAC,"AI, logbook+3",287.0,71.0,184.0,184.0,103.0,False
 216,CAC,Gauge alarms (ARC normal ranges),260.0,116.0,,,,False
-216,CAC,"AI, logbook, original rule",260.0,116.0,221.0,221.0,39.0,False
-216,CAC,"AI, logbook",260.0,116.0,221.0,221.0,39.0,False
+216,CAC,"AI, logbook, original rule",260.0,116.0,224.0,224.0,36.0,False
+216,CAC,"AI, logbook",260.0,116.0,224.0,224.0,36.0,False
 216,CAC,"AI, logbook+3, original rule",260.0,116.0,220.0,220.0,40.0,False
-216,CAC,"AI, logbook+3",260.0,116.0,224.0,224.0,36.0,False
+216,CAC,"AI, logbook+3",260.0,116.0,220.0,220.0,40.0,False
 219,CAC,Gauge alarms (ARC normal ranges),270.0,145.0,,,,False
-219,CAC,"AI, logbook, original rule",270.0,145.0,247.0,247.0,23.0,False
-219,CAC,"AI, logbook",270.0,145.0,247.0,247.0,23.0,False
+219,CAC,"AI, logbook, original rule",270.0,145.0,237.0,237.0,33.0,False
+219,CAC,"AI, logbook",270.0,145.0,237.0,237.0,33.0,False
 219,CAC,"AI, logbook+3, original rule",270.0,145.0,237.0,237.0,33.0,False
-219,CAC,"AI, logbook+3",270.0,145.0,240.0,240.0,30.0,False
+219,CAC,"AI, logbook+3",270.0,145.0,237.0,237.0,33.0,False
 225,COOL,Gauge alarms (ARC normal ranges),,150.0,146.0,185.0,,True
-225,COOL,"AI, logbook, original rule",,150.0,285.0,285.0,,False
-225,COOL,"AI, logbook",,150.0,291.0,291.0,,False
-225,COOL,"AI, logbook+3, original rule",,150.0,218.0,218.0,,False
-225,COOL,"AI, logbook+3",,150.0,231.0,231.0,,False
+225,COOL,"AI, logbook, original rule",,150.0,218.0,218.0,,False
+225,COOL,"AI, logbook",,150.0,230.0,230.0,,False
+225,COOL,"AI, logbook+3, original rule",,150.0,282.0,282.0,,False
+225,COOL,"AI, logbook+3",,150.0,282.0,282.0,,False
 234,COOL,Gauge alarms (ARC normal ranges),,97.0,272.0,272.0,,False
-234,COOL,"AI, logbook, original rule",,97.0,217.0,217.0,,False
-234,COOL,"AI, logbook",,97.0,222.0,222.0,,False
-234,COOL,"AI, logbook+3, original rule",,97.0,215.0,215.0,,False
-234,COOL,"AI, logbook+3",,97.0,218.0,218.0,,False
+234,COOL,"AI, logbook, original rule",,97.0,219.0,219.0,,False
+234,COOL,"AI, logbook",,97.0,231.0,231.0,,False
+234,COOL,"AI, logbook+3, original rule",,97.0,216.0,216.0,,False
+234,COOL,"AI, logbook+3",,97.0,216.0,216.0,,False
 241,COOL,Gauge alarms (ARC normal ranges),141.0,61.0,98.0,98.0,43.0,False
-241,COOL,"AI, logbook, original rule",141.0,61.0,109.0,109.0,32.0,False
-241,COOL,"AI, logbook",141.0,61.0,113.0,113.0,28.0,False
+241,COOL,"AI, logbook, original rule",141.0,61.0,108.0,108.0,33.0,False
+241,COOL,"AI, logbook",141.0,61.0,109.0,109.0,32.0,False
 241,COOL,"AI, logbook+3, original rule",141.0,61.0,108.0,108.0,33.0,False
-241,COOL,"AI, logbook+3",141.0,61.0,111.0,111.0,30.0,False
+241,COOL,"AI, logbook+3",141.0,61.0,108.0,108.0,33.0,False
 243,COOL,Gauge alarms (ARC normal ranges),254.0,135.0,197.0,197.0,57.0,False
 243,COOL,"AI, logbook, original rule",254.0,135.0,183.0,183.0,71.0,False
-243,COOL,"AI, logbook",254.0,135.0,224.0,224.0,30.0,False
-243,COOL,"AI, logbook+3, original rule",254.0,135.0,183.0,183.0,71.0,False
-243,COOL,"AI, logbook+3",254.0,135.0,227.0,227.0,27.0,False
+243,COOL,"AI, logbook",254.0,135.0,184.0,184.0,70.0,False
+243,COOL,"AI, logbook+3, original rule",254.0,135.0,182.0,182.0,72.0,False
+243,COOL,"AI, logbook+3",254.0,135.0,182.0,182.0,72.0,False
 244,COOL,Gauge alarms (ARC normal ranges),,133.0,239.0,239.0,,False
 244,COOL,"AI, logbook, original rule",,133.0,171.0,171.0,,False
-244,COOL,"AI, logbook",,133.0,186.0,186.0,,False
-244,COOL,"AI, logbook+3, original rule",,133.0,180.0,180.0,,False
-244,COOL,"AI, logbook+3",,133.0,257.0,257.0,,False
+244,COOL,"AI, logbook",,133.0,248.0,248.0,,False
+244,COOL,"AI, logbook+3, original rule",,133.0,181.0,181.0,,False
+244,COOL,"AI, logbook+3",,133.0,181.0,181.0,,False
 245,COOL,Gauge alarms (ARC normal ranges),184.0,66.0,93.0,93.0,91.0,False
-245,COOL,"AI, logbook, original rule",184.0,66.0,70.0,70.0,114.0,False
-245,COOL,"AI, logbook",184.0,66.0,135.0,135.0,49.0,False
-245,COOL,"AI, logbook+3, original rule",184.0,66.0,120.0,120.0,64.0,False
-245,COOL,"AI, logbook+3",184.0,66.0,138.0,138.0,46.0,False
+245,COOL,"AI, logbook, original rule",184.0,66.0,75.0,75.0,109.0,False
+245,COOL,"AI, logbook",184.0,66.0,132.0,132.0,52.0,False
+245,COOL,"AI, logbook+3, original rule",184.0,66.0,127.0,127.0,57.0,False
+245,COOL,"AI, logbook+3",184.0,66.0,127.0,127.0,57.0,False
 248,COOL,Gauge alarms (ARC normal ranges),257.0,102.0,174.0,174.0,83.0,False
 248,COOL,"AI, logbook, original rule",257.0,102.0,212.0,212.0,45.0,False
-248,COOL,"AI, logbook",257.0,102.0,215.0,215.0,42.0,False
-248,COOL,"AI, logbook+3, original rule",257.0,102.0,190.0,190.0,67.0,False
-248,COOL,"AI, logbook+3",257.0,102.0,218.0,218.0,39.0,False
+248,COOL,"AI, logbook",257.0,102.0,213.0,213.0,44.0,False
+248,COOL,"AI, logbook+3, original rule",257.0,102.0,212.0,212.0,45.0,False
+248,COOL,"AI, logbook+3",257.0,102.0,212.0,212.0,45.0,False
 250,COOL,Gauge alarms (ARC normal ranges),,110.0,,,,False
 250,COOL,"AI, logbook, original rule",,110.0,,,,False
 250,COOL,"AI, logbook",,110.0,,,,False
 250,COOL,"AI, logbook+3, original rule",,110.0,,,,False
 250,COOL,"AI, logbook+3",,110.0,,,,False
 252,COOL,Gauge alarms (ARC normal ranges),266.0,105.0,164.0,164.0,102.0,False
-252,COOL,"AI, logbook, original rule",266.0,105.0,206.0,206.0,60.0,False
-252,COOL,"AI, logbook",266.0,105.0,209.0,209.0,57.0,False
-252,COOL,"AI, logbook+3, original rule",266.0,105.0,173.0,173.0,93.0,False
-252,COOL,"AI, logbook+3",266.0,105.0,176.0,176.0,90.0,False
+252,COOL,"AI, logbook, original rule",266.0,105.0,199.0,199.0,67.0,False
+252,COOL,"AI, logbook",266.0,105.0,199.0,199.0,67.0,False
+252,COOL,"AI, logbook+3, original rule",266.0,105.0,199.0,199.0,67.0,False
+252,COOL,"AI, logbook+3",266.0,105.0,199.0,199.0,67.0,False
 253,COOL,Gauge alarms (ARC normal ranges),180.0,97.0,142.0,142.0,38.0,False
-253,COOL,"AI, logbook, original rule",180.0,97.0,148.0,148.0,32.0,False
-253,COOL,"AI, logbook",180.0,97.0,150.0,150.0,30.0,False
-253,COOL,"AI, logbook+3, original rule",180.0,97.0,147.0,147.0,33.0,False
-253,COOL,"AI, logbook+3",180.0,97.0,150.0,150.0,30.0,False
+253,COOL,"AI, logbook, original rule",180.0,97.0,147.0,147.0,33.0,False
+253,COOL,"AI, logbook",180.0,97.0,148.0,148.0,32.0,False
+253,COOL,"AI, logbook+3, original rule",180.0,97.0,148.0,148.0,32.0,False
+253,COOL,"AI, logbook+3",180.0,97.0,148.0,148.0,32.0,False
 261,OILC,Gauge alarms (ARC normal ranges),219.0,81.0,177.0,177.0,42.0,False
-261,OILC,"AI, logbook, original rule",219.0,81.0,179.0,179.0,40.0,False
-261,OILC,"AI, logbook",219.0,81.0,219.0,219.0,0.0,False
+261,OILC,"AI, logbook, original rule",219.0,81.0,212.0,212.0,7.0,False
+261,OILC,"AI, logbook",219.0,81.0,212.0,212.0,7.0,False
 261,OILC,"AI, logbook+3, original rule",219.0,81.0,212.0,212.0,7.0,False
-261,OILC,"AI, logbook+3",219.0,81.0,215.0,215.0,4.0,False
+261,OILC,"AI, logbook+3",219.0,81.0,212.0,212.0,7.0,False
 267,OILC,Gauge alarms (ARC normal ranges),192.0,84.0,183.0,183.0,9.0,False
-267,OILC,"AI, logbook, original rule",192.0,84.0,212.0,212.0,-20.0,False
-267,OILC,"AI, logbook",192.0,84.0,213.0,213.0,-21.0,False
-267,OILC,"AI, logbook+3, original rule",192.0,84.0,186.0,186.0,6.0,False
-267,OILC,"AI, logbook+3",192.0,84.0,208.0,208.0,-16.0,False
+267,OILC,"AI, logbook, original rule",192.0,84.0,168.0,168.0,24.0,False
+267,OILC,"AI, logbook",192.0,84.0,211.0,211.0,-19.0,False
+267,OILC,"AI, logbook+3, original rule",192.0,84.0,168.0,168.0,24.0,False
+267,OILC,"AI, logbook+3",192.0,84.0,168.0,168.0,24.0,False
 273,OILC,Gauge alarms (ARC normal ranges),230.0,133.0,179.0,179.0,51.0,False
-273,OILC,"AI, logbook, original rule",230.0,133.0,179.0,179.0,51.0,False
-273,OILC,"AI, logbook",230.0,133.0,179.0,179.0,51.0,False
-273,OILC,"AI, logbook+3, original rule",230.0,133.0,179.0,179.0,51.0,False
-273,OILC,"AI, logbook+3",230.0,133.0,182.0,182.0,48.0,False
+273,OILC,"AI, logbook, original rule",230.0,133.0,167.0,167.0,63.0,False
+273,OILC,"AI, logbook",230.0,133.0,174.0,174.0,56.0,False
+273,OILC,"AI, logbook+3, original rule",230.0,133.0,172.0,172.0,58.0,False
+273,OILC,"AI, logbook+3",230.0,133.0,172.0,172.0,58.0,False
 274,OILC,Gauge alarms (ARC normal ranges),,70.0,,,,False
-274,OILC,"AI, logbook, original rule",,70.0,173.0,173.0,,False
-274,OILC,"AI, logbook",,70.0,206.0,206.0,,False
+274,OILC,"AI, logbook, original rule",,70.0,175.0,175.0,,False
+274,OILC,"AI, logbook",,70.0,212.0,212.0,,False
 274,OILC,"AI, logbook+3, original rule",,70.0,175.0,175.0,,False
-274,OILC,"AI, logbook+3",,70.0,209.0,209.0,,False
+274,OILC,"AI, logbook+3",,70.0,175.0,175.0,,False
 276,OILC,Gauge alarms (ARC normal ranges),298.0,110.0,,,,False
-276,OILC,"AI, logbook, original rule",298.0,110.0,257.0,257.0,41.0,False
-276,OILC,"AI, logbook",298.0,110.0,260.0,260.0,38.0,False
-276,OILC,"AI, logbook+3, original rule",298.0,110.0,254.0,254.0,44.0,False
-276,OILC,"AI, logbook+3",298.0,110.0,262.0,262.0,36.0,False
+276,OILC,"AI, logbook, original rule",298.0,110.0,221.0,221.0,77.0,False
+276,OILC,"AI, logbook",298.0,110.0,,,,False
+276,OILC,"AI, logbook+3, original rule",298.0,110.0,260.0,260.0,38.0,False
+276,OILC,"AI, logbook+3",298.0,110.0,260.0,260.0,38.0,False
 278,OILC,Gauge alarms (ARC normal ranges),292.0,90.0,220.0,220.0,72.0,False
-278,OILC,"AI, logbook, original rule",292.0,90.0,225.0,225.0,67.0,False
-278,OILC,"AI, logbook",292.0,90.0,230.0,230.0,62.0,False
-278,OILC,"AI, logbook+3, original rule",292.0,90.0,230.0,230.0,62.0,False
-278,OILC,"AI, logbook+3",292.0,90.0,241.0,241.0,51.0,False
+278,OILC,"AI, logbook, original rule",292.0,90.0,164.0,164.0,128.0,False
+278,OILC,"AI, logbook",292.0,90.0,227.0,227.0,65.0,False
+278,OILC,"AI, logbook+3, original rule",292.0,90.0,227.0,227.0,65.0,False
+278,OILC,"AI, logbook+3",292.0,90.0,227.0,227.0,65.0,False
 288,OILC,Gauge alarms (ARC normal ranges),176.0,58.0,154.0,154.0,22.0,False
-288,OILC,"AI, logbook, original rule",176.0,58.0,122.0,122.0,54.0,False
-288,OILC,"AI, logbook",176.0,58.0,129.0,129.0,47.0,False
-288,OILC,"AI, logbook+3, original rule",176.0,58.0,124.0,124.0,52.0,False
-288,OILC,"AI, logbook+3",176.0,58.0,131.0,131.0,45.0,False
+288,OILC,"AI, logbook, original rule",176.0,58.0,128.0,128.0,48.0,False
+288,OILC,"AI, logbook",176.0,58.0,128.0,128.0,48.0,False
+288,OILC,"AI, logbook+3, original rule",176.0,58.0,128.0,128.0,48.0,False
+288,OILC,"AI, logbook+3",176.0,58.0,128.0,128.0,48.0,False
 293,OILC,Gauge alarms (ARC normal ranges),,107.0,163.0,163.0,,False
-293,OILC,"AI, logbook, original rule",,107.0,168.0,168.0,,False
-293,OILC,"AI, logbook",,107.0,170.0,170.0,,False
-293,OILC,"AI, logbook+3, original rule",,107.0,170.0,170.0,,False
-293,OILC,"AI, logbook+3",,107.0,173.0,173.0,,False
+293,OILC,"AI, logbook, original rule",,107.0,170.0,170.0,,False
+293,OILC,"AI, logbook",,107.0,171.0,171.0,,False
+293,OILC,"AI, logbook+3, original rule",,107.0,166.0,166.0,,False
+293,OILC,"AI, logbook+3",,107.0,166.0,166.0,,False
 297,OILC,Gauge alarms (ARC normal ranges),248.0,80.0,261.0,261.0,-13.0,False
-297,OILC,"AI, logbook, original rule",248.0,80.0,226.0,226.0,22.0,False
-297,OILC,"AI, logbook",248.0,80.0,241.0,241.0,7.0,False
-297,OILC,"AI, logbook+3, original rule",248.0,80.0,224.0,224.0,24.0,False
-297,OILC,"AI, logbook+3",248.0,80.0,229.0,229.0,19.0,False
+297,OILC,"AI, logbook, original rule",248.0,80.0,212.0,212.0,36.0,False
+297,OILC,"AI, logbook",248.0,80.0,221.0,221.0,27.0,False
+297,OILC,"AI, logbook+3, original rule",248.0,80.0,214.0,214.0,34.0,False
+297,OILC,"AI, logbook+3",248.0,80.0,214.0,214.0,34.0,False
 298,OILC,Gauge alarms (ARC normal ranges),279.0,148.0,247.0,247.0,32.0,False
-298,OILC,"AI, logbook, original rule",279.0,148.0,169.0,169.0,110.0,False
-298,OILC,"AI, logbook",279.0,148.0,224.0,224.0,55.0,False
-298,OILC,"AI, logbook+3, original rule",279.0,148.0,212.0,212.0,67.0,False
-298,OILC,"AI, logbook+3",279.0,148.0,224.0,224.0,55.0,False
+298,OILC,"AI, logbook, original rule",279.0,148.0,194.0,194.0,85.0,False
+298,OILC,"AI, logbook",279.0,148.0,219.0,219.0,60.0,False
+298,OILC,"AI, logbook+3, original rule",279.0,148.0,213.0,213.0,66.0,False
+298,OILC,"AI, logbook+3",279.0,148.0,213.0,213.0,66.0,False
 302,OILP,Gauge alarms (ARC normal ranges),,144.0,,,,False
 302,OILP,"AI, logbook, original rule",,144.0,,,,False
 302,OILP,"AI, logbook",,144.0,,,,False
 302,OILP,"AI, logbook+3, original rule",,144.0,,,,False
 302,OILP,"AI, logbook+3",,144.0,,,,False
 308,OILP,Gauge alarms (ARC normal ranges),209.0,99.0,223.0,223.0,-14.0,False
-308,OILP,"AI, logbook, original rule",209.0,99.0,185.0,185.0,24.0,False
-308,OILP,"AI, logbook",209.0,99.0,190.0,190.0,19.0,False
-308,OILP,"AI, logbook+3, original rule",209.0,99.0,182.0,182.0,27.0,False
-308,OILP,"AI, logbook+3",209.0,99.0,185.0,185.0,24.0,False
+308,OILP,"AI, logbook, original rule",209.0,99.0,180.0,180.0,29.0,False
+308,OILP,"AI, logbook",209.0,99.0,188.0,188.0,21.0,False
+308,OILP,"AI, logbook+3, original rule",209.0,99.0,187.0,187.0,22.0,False
+308,OILP,"AI, logbook+3",209.0,99.0,187.0,187.0,22.0,False
 310,OILP,Gauge alarms (ARC normal ranges),254.0,134.0,264.0,264.0,-10.0,False
-310,OILP,"AI, logbook, original rule",254.0,134.0,229.0,229.0,25.0,False
-310,OILP,"AI, logbook",254.0,134.0,229.0,229.0,25.0,False
-310,OILP,"AI, logbook+3, original rule",254.0,134.0,229.0,229.0,25.0,False
-310,OILP,"AI, logbook+3",254.0,134.0,232.0,232.0,22.0,False
+310,OILP,"AI, logbook, original rule",254.0,134.0,227.0,227.0,27.0,False
+310,OILP,"AI, logbook",254.0,134.0,227.0,227.0,27.0,False
+310,OILP,"AI, logbook+3, original rule",254.0,134.0,227.0,227.0,27.0,False
+310,OILP,"AI, logbook+3",254.0,134.0,227.0,227.0,27.0,False
 312,OILP,Gauge alarms (ARC normal ranges),256.0,143.0,259.0,259.0,-3.0,False
-312,OILP,"AI, logbook, original rule",256.0,143.0,204.0,204.0,52.0,False
-312,OILP,"AI, logbook",256.0,143.0,207.0,207.0,49.0,False
-312,OILP,"AI, logbook+3, original rule",256.0,143.0,198.0,198.0,58.0,False
-312,OILP,"AI, logbook+3",256.0,143.0,207.0,207.0,49.0,False
+312,OILP,"AI, logbook, original rule",256.0,143.0,44.0,202.0,54.0,True
+312,OILP,"AI, logbook",256.0,143.0,202.0,202.0,54.0,False
+312,OILP,"AI, logbook+3, original rule",256.0,143.0,196.0,196.0,60.0,False
+312,OILP,"AI, logbook+3",256.0,143.0,196.0,196.0,60.0,False
 313,OILP,Gauge alarms (ARC normal ranges),178.0,58.0,189.0,189.0,-11.0,False
-313,OILP,"AI, logbook, original rule",178.0,58.0,151.0,151.0,27.0,False
-313,OILP,"AI, logbook",178.0,58.0,152.0,152.0,26.0,False
-313,OILP,"AI, logbook+3, original rule",178.0,58.0,150.0,150.0,28.0,False
-313,OILP,"AI, logbook+3",178.0,58.0,153.0,153.0,25.0,False
+313,OILP,"AI, logbook, original rule",178.0,58.0,147.0,147.0,31.0,False
+313,OILP,"AI, logbook",178.0,58.0,147.0,147.0,31.0,False
+313,OILP,"AI, logbook+3, original rule",178.0,58.0,147.0,147.0,31.0,False
+313,OILP,"AI, logbook+3",178.0,58.0,147.0,147.0,31.0,False
 315,OILP,Gauge alarms (ARC normal ranges),297.0,124.0,297.0,297.0,0.0,False
-315,OILP,"AI, logbook, original rule",297.0,124.0,248.0,248.0,49.0,False
-315,OILP,"AI, logbook",297.0,124.0,248.0,248.0,49.0,False
-315,OILP,"AI, logbook+3, original rule",297.0,124.0,233.0,233.0,64.0,False
-315,OILP,"AI, logbook+3",297.0,124.0,236.0,236.0,61.0,False
+315,OILP,"AI, logbook, original rule",297.0,124.0,240.0,240.0,57.0,False
+315,OILP,"AI, logbook",297.0,124.0,252.0,252.0,45.0,False
+315,OILP,"AI, logbook+3, original rule",297.0,124.0,246.0,246.0,51.0,False
+315,OILP,"AI, logbook+3",297.0,124.0,246.0,246.0,51.0,False
 317,OILP,Gauge alarms (ARC normal ranges),296.0,71.0,297.0,297.0,-1.0,False
-317,OILP,"AI, logbook, original rule",296.0,71.0,57.0,75.0,221.0,True
-317,OILP,"AI, logbook",296.0,71.0,205.0,205.0,91.0,False
-317,OILP,"AI, logbook+3, original rule",296.0,71.0,202.0,202.0,94.0,False
-317,OILP,"AI, logbook+3",296.0,71.0,208.0,208.0,88.0,False
+317,OILP,"AI, logbook, original rule",296.0,71.0,58.0,194.0,102.0,True
+317,OILP,"AI, logbook",296.0,71.0,194.0,194.0,102.0,False
+317,OILP,"AI, logbook+3, original rule",296.0,71.0,194.0,194.0,102.0,False
+317,OILP,"AI, logbook+3",296.0,71.0,194.0,194.0,102.0,False
 328,OILP,Gauge alarms (ARC normal ranges),221.0,108.0,239.0,239.0,-18.0,False
-328,OILP,"AI, logbook, original rule",221.0,108.0,159.0,159.0,62.0,False
-328,OILP,"AI, logbook",221.0,108.0,170.0,170.0,51.0,False
-328,OILP,"AI, logbook+3, original rule",221.0,108.0,170.0,170.0,51.0,False
-328,OILP,"AI, logbook+3",221.0,108.0,173.0,173.0,48.0,False
+328,OILP,"AI, logbook, original rule",221.0,108.0,91.0,165.0,56.0,True
+328,OILP,"AI, logbook",221.0,108.0,165.0,165.0,56.0,False
+328,OILP,"AI, logbook+3, original rule",221.0,108.0,165.0,165.0,56.0,False
+328,OILP,"AI, logbook+3",221.0,108.0,165.0,165.0,56.0,False
 329,OILP,Gauge alarms (ARC normal ranges),,95.0,,,,False
-329,OILP,"AI, logbook, original rule",,95.0,172.0,172.0,,False
-329,OILP,"AI, logbook",,95.0,184.0,184.0,,False
-329,OILP,"AI, logbook+3, original rule",,95.0,174.0,174.0,,False
-329,OILP,"AI, logbook+3",,95.0,182.0,182.0,,False
+329,OILP,"AI, logbook, original rule",,95.0,73.0,97.0,,True
+329,OILP,"AI, logbook",,95.0,193.0,193.0,,False
+329,OILP,"AI, logbook+3, original rule",,95.0,216.0,216.0,,False
+329,OILP,"AI, logbook+3",,95.0,216.0,216.0,,False
 337,OILP,Gauge alarms (ARC normal ranges),265.0,98.0,266.0,266.0,-1.0,False
-337,OILP,"AI, logbook, original rule",265.0,98.0,216.0,216.0,49.0,False
-337,OILP,"AI, logbook",265.0,98.0,225.0,225.0,40.0,False
-337,OILP,"AI, logbook+3, original rule",265.0,98.0,225.0,225.0,40.0,False
-337,OILP,"AI, logbook+3",265.0,98.0,228.0,228.0,37.0,False
+337,OILP,"AI, logbook, original rule",265.0,98.0,202.0,202.0,63.0,False
+337,OILP,"AI, logbook",265.0,98.0,202.0,202.0,63.0,False
+337,OILP,"AI, logbook+3, original rule",265.0,98.0,202.0,202.0,63.0,False
+337,OILP,"AI, logbook+3",265.0,98.0,202.0,202.0,63.0,False
 342,FUELF,Gauge alarms (ARC normal ranges),,135.0,,,,False
-342,FUELF,"AI, logbook, original rule",,135.0,291.0,291.0,,False
-342,FUELF,"AI, logbook",,135.0,294.0,294.0,,False
-342,FUELF,"AI, logbook+3, original rule",,135.0,288.0,288.0,,False
-342,FUELF,"AI, logbook+3",,135.0,291.0,291.0,,False
+342,FUELF,"AI, logbook, original rule",,135.0,286.0,286.0,,False
+342,FUELF,"AI, logbook",,135.0,286.0,286.0,,False
+342,FUELF,"AI, logbook+3, original rule",,135.0,286.0,286.0,,False
+342,FUELF,"AI, logbook+3",,135.0,286.0,286.0,,False
 349,FUELF,Gauge alarms (ARC normal ranges),,95.0,,,,False
 349,FUELF,"AI, logbook, original rule",,95.0,,,,False
 349,FUELF,"AI, logbook",,95.0,,,,False
 349,FUELF,"AI, logbook+3, original rule",,95.0,,,,False
 349,FUELF,"AI, logbook+3",,95.0,,,,False
 352,FUELF,Gauge alarms (ARC normal ranges),,150.0,282.0,282.0,,False
-352,FUELF,"AI, logbook, original rule",,150.0,246.0,246.0,,False
-352,FUELF,"AI, logbook",,150.0,254.0,254.0,,False
-352,FUELF,"AI, logbook+3, original rule",,150.0,246.0,246.0,,False
-352,FUELF,"AI, logbook+3",,150.0,257.0,257.0,,False
+352,FUELF,"AI, logbook, original rule",,150.0,254.0,254.0,,False
+352,FUELF,"AI, logbook",,150.0,261.0,261.0,,False
+352,FUELF,"AI, logbook+3, original rule",,150.0,254.0,254.0,,False
+352,FUELF,"AI, logbook+3",,150.0,254.0,254.0,,False
 357,FUELF,Gauge alarms (ARC normal ranges),,146.0,,,,False
 357,FUELF,"AI, logbook, original rule",,146.0,,,,False
 357,FUELF,"AI, logbook",,146.0,,,,False
 357,FUELF,"AI, logbook+3, original rule",,146.0,299.0,299.0,,False
-357,FUELF,"AI, logbook+3",,146.0,,,,False
+357,FUELF,"AI, logbook+3",,146.0,299.0,299.0,,False
 360,FUELF,Gauge alarms (ARC normal ranges),,137.0,,,,False
 360,FUELF,"AI, logbook, original rule",,137.0,,,,False
 360,FUELF,"AI, logbook",,137.0,,,,False
 360,FUELF,"AI, logbook+3, original rule",,137.0,,,,False
 360,FUELF,"AI, logbook+3",,137.0,,,,False
 363,FUELF,Gauge alarms (ARC normal ranges),,94.0,,,,False
-363,FUELF,"AI, logbook, original rule",,94.0,212.0,212.0,,False
-363,FUELF,"AI, logbook",,94.0,213.0,213.0,,False
-363,FUELF,"AI, logbook+3, original rule",,94.0,206.0,206.0,,False
-363,FUELF,"AI, logbook+3",,94.0,222.0,222.0,,False
+363,FUELF,"AI, logbook, original rule",,94.0,105.0,105.0,,False
+363,FUELF,"AI, logbook",,94.0,220.0,220.0,,False
+363,FUELF,"AI, logbook+3, original rule",,94.0,154.0,154.0,,False
+363,FUELF,"AI, logbook+3",,94.0,154.0,154.0,,False
 368,FUELF,Gauge alarms (ARC normal ranges),,71.0,,,,False
-368,FUELF,"AI, logbook, original rule",,71.0,277.0,277.0,,False
-368,FUELF,"AI, logbook",,71.0,277.0,277.0,,False
-368,FUELF,"AI, logbook+3, original rule",,71.0,277.0,277.0,,False
-368,FUELF,"AI, logbook+3",,71.0,286.0,286.0,,False
+368,FUELF,"AI, logbook, original rule",,71.0,279.0,279.0,,False
+368,FUELF,"AI, logbook",,71.0,279.0,279.0,,False
+368,FUELF,"AI, logbook+3, original rule",,71.0,279.0,279.0,,False
+368,FUELF,"AI, logbook+3",,71.0,279.0,279.0,,False
 369,FUELF,Gauge alarms (ARC normal ranges),299.0,57.0,,,,False
-369,FUELF,"AI, logbook, original rule",299.0,57.0,220.0,220.0,79.0,False
-369,FUELF,"AI, logbook",299.0,57.0,237.0,237.0,62.0,False
-369,FUELF,"AI, logbook+3, original rule",299.0,57.0,217.0,217.0,82.0,False
-369,FUELF,"AI, logbook+3",299.0,57.0,220.0,220.0,79.0,False
+369,FUELF,"AI, logbook, original rule",299.0,57.0,221.0,221.0,78.0,False
+369,FUELF,"AI, logbook",299.0,57.0,225.0,225.0,74.0,False
+369,FUELF,"AI, logbook+3, original rule",299.0,57.0,221.0,221.0,78.0,False
+369,FUELF,"AI, logbook+3",299.0,57.0,221.0,221.0,78.0,False
 377,FUELF,Gauge alarms (ARC normal ranges),,133.0,,,,False
-377,FUELF,"AI, logbook, original rule",,133.0,275.0,275.0,,False
-377,FUELF,"AI, logbook",,133.0,275.0,275.0,,False
-377,FUELF,"AI, logbook+3, original rule",,133.0,270.0,270.0,,False
-377,FUELF,"AI, logbook+3",,133.0,273.0,273.0,,False
+377,FUELF,"AI, logbook, original rule",,133.0,265.0,265.0,,False
+377,FUELF,"AI, logbook",,133.0,278.0,278.0,,False
+377,FUELF,"AI, logbook+3, original rule",,133.0,263.0,263.0,,False
+377,FUELF,"AI, logbook+3",,133.0,263.0,263.0,,False
 379,FUELF,Gauge alarms (ARC normal ranges),,143.0,,,,False
-379,FUELF,"AI, logbook, original rule",,143.0,274.0,274.0,,False
-379,FUELF,"AI, logbook",,143.0,277.0,277.0,,False
-379,FUELF,"AI, logbook+3, original rule",,143.0,271.0,271.0,,False
-379,FUELF,"AI, logbook+3",,143.0,280.0,280.0,,False
+379,FUELF,"AI, logbook, original rule",,143.0,104.0,267.0,,True
+379,FUELF,"AI, logbook",,143.0,123.0,267.0,,True
+379,FUELF,"AI, logbook+3, original rule",,143.0,267.0,267.0,,False
+379,FUELF,"AI, logbook+3",,143.0,267.0,267.0,,False
 380,BATT,Gauge alarms (ARC normal ranges),,115.0,,,,False
-380,BATT,"AI, logbook, original rule",,115.0,293.0,293.0,,False
-380,BATT,"AI, logbook",,115.0,,,,False
-380,BATT,"AI, logbook+3, original rule",,115.0,,,,False
-380,BATT,"AI, logbook+3",,115.0,,,,False
+380,BATT,"AI, logbook, original rule",,115.0,296.0,296.0,,False
+380,BATT,"AI, logbook",,115.0,296.0,296.0,,False
+380,BATT,"AI, logbook+3, original rule",,115.0,296.0,296.0,,False
+380,BATT,"AI, logbook+3",,115.0,296.0,296.0,,False
 381,BATT,Gauge alarms (ARC normal ranges),283.0,68.0,,,,False
-381,BATT,"AI, logbook, original rule",283.0,68.0,41.0,179.0,104.0,True
-381,BATT,"AI, logbook",283.0,68.0,180.0,180.0,103.0,False
-381,BATT,"AI, logbook+3, original rule",283.0,68.0,180.0,180.0,103.0,False
-381,BATT,"AI, logbook+3",283.0,68.0,183.0,183.0,100.0,False
+381,BATT,"AI, logbook, original rule",283.0,68.0,38.0,171.0,112.0,True
+381,BATT,"AI, logbook",283.0,68.0,171.0,171.0,112.0,False
+381,BATT,"AI, logbook+3, original rule",283.0,68.0,171.0,171.0,112.0,False
+381,BATT,"AI, logbook+3",283.0,68.0,171.0,171.0,112.0,False
 388,BATT,Gauge alarms (ARC normal ranges),251.0,110.0,267.0,267.0,-16.0,False
-388,BATT,"AI, logbook, original rule",251.0,110.0,190.0,190.0,61.0,False
-388,BATT,"AI, logbook",251.0,110.0,190.0,190.0,61.0,False
-388,BATT,"AI, logbook+3, original rule",251.0,110.0,188.0,188.0,63.0,False
-388,BATT,"AI, logbook+3",251.0,110.0,193.0,193.0,58.0,False
+388,BATT,"AI, logbook, original rule",251.0,110.0,186.0,186.0,65.0,False
+388,BATT,"AI, logbook",251.0,110.0,186.0,186.0,65.0,False
+388,BATT,"AI, logbook+3, original rule",251.0,110.0,186.0,186.0,65.0,False
+388,BATT,"AI, logbook+3",251.0,110.0,186.0,186.0,65.0,False
 394,BATT,Gauge alarms (ARC normal ranges),,138.0,,,,False
-394,BATT,"AI, logbook, original rule",,138.0,265.0,265.0,,False
-394,BATT,"AI, logbook",,138.0,267.0,267.0,,False
-394,BATT,"AI, logbook+3, original rule",,138.0,267.0,267.0,,False
-394,BATT,"AI, logbook+3",,138.0,270.0,270.0,,False
+394,BATT,"AI, logbook, original rule",,138.0,252.0,252.0,,False
+394,BATT,"AI, logbook",,138.0,252.0,252.0,,False
+394,BATT,"AI, logbook+3, original rule",,138.0,252.0,252.0,,False
+394,BATT,"AI, logbook+3",,138.0,252.0,252.0,,False
 401,BATT,Gauge alarms (ARC normal ranges),288.0,113.0,290.0,290.0,-2.0,False
-401,BATT,"AI, logbook, original rule",288.0,113.0,243.0,243.0,45.0,False
-401,BATT,"AI, logbook",288.0,113.0,244.0,244.0,44.0,False
-401,BATT,"AI, logbook+3, original rule",288.0,113.0,244.0,244.0,44.0,False
-401,BATT,"AI, logbook+3",288.0,113.0,247.0,247.0,41.0,False
+401,BATT,"AI, logbook, original rule",288.0,113.0,237.0,237.0,51.0,False
+401,BATT,"AI, logbook",288.0,113.0,237.0,237.0,51.0,False
+401,BATT,"AI, logbook+3, original rule",288.0,113.0,237.0,237.0,51.0,False
+401,BATT,"AI, logbook+3",288.0,113.0,237.0,237.0,51.0,False
 402,BATT,Gauge alarms (ARC normal ranges),,101.0,126.0,126.0,,False
 402,BATT,"AI, logbook, original rule",,101.0,,,,False
 402,BATT,"AI, logbook",,101.0,,,,False
 402,BATT,"AI, logbook+3, original rule",,101.0,,,,False
 402,BATT,"AI, logbook+3",,101.0,,,,False
 406,BATT,Gauge alarms (ARC normal ranges),205.0,54.0,255.0,255.0,-50.0,False
-406,BATT,"AI, logbook, original rule",205.0,54.0,136.0,136.0,69.0,False
-406,BATT,"AI, logbook",205.0,54.0,136.0,136.0,69.0,False
-406,BATT,"AI, logbook+3, original rule",205.0,54.0,136.0,136.0,69.0,False
-406,BATT,"AI, logbook+3",205.0,54.0,139.0,139.0,66.0,False
+406,BATT,"AI, logbook, original rule",205.0,54.0,131.0,131.0,74.0,False
+406,BATT,"AI, logbook",205.0,54.0,148.0,148.0,57.0,False
+406,BATT,"AI, logbook+3, original rule",205.0,54.0,131.0,131.0,74.0,False
+406,BATT,"AI, logbook+3",205.0,54.0,131.0,131.0,74.0,False
 408,BATT,Gauge alarms (ARC normal ranges),,147.0,,,,False
-408,BATT,"AI, logbook, original rule",,147.0,286.0,286.0,,False
-408,BATT,"AI, logbook",,147.0,286.0,286.0,,False
-408,BATT,"AI, logbook+3, original rule",,147.0,286.0,286.0,,False
-408,BATT,"AI, logbook+3",,147.0,289.0,289.0,,False
+408,BATT,"AI, logbook, original rule",,147.0,278.0,278.0,,False
+408,BATT,"AI, logbook",,147.0,278.0,278.0,,False
+408,BATT,"AI, logbook+3, original rule",,147.0,278.0,278.0,,False
+408,BATT,"AI, logbook+3",,147.0,278.0,278.0,,False
 410,BATT,Gauge alarms (ARC normal ranges),,109.0,,,,False
-410,BATT,"AI, logbook, original rule",,109.0,225.0,225.0,,False
-410,BATT,"AI, logbook",,109.0,258.0,258.0,,False
-410,BATT,"AI, logbook+3, original rule",,109.0,230.0,230.0,,False
-410,BATT,"AI, logbook+3",,109.0,261.0,261.0,,False
+410,BATT,"AI, logbook, original rule",,109.0,246.0,246.0,,False
+410,BATT,"AI, logbook",,109.0,250.0,250.0,,False
+410,BATT,"AI, logbook+3, original rule",,109.0,246.0,246.0,,False
+410,BATT,"AI, logbook+3",,109.0,246.0,246.0,,False
 411,BATT,Gauge alarms (ARC normal ranges),156.0,49.0,141.0,141.0,15.0,False
-411,BATT,"AI, logbook, original rule",156.0,49.0,132.0,132.0,24.0,False
-411,BATT,"AI, logbook",156.0,49.0,132.0,132.0,24.0,False
-411,BATT,"AI, logbook+3, original rule",156.0,49.0,132.0,132.0,24.0,False
-411,BATT,"AI, logbook+3",156.0,49.0,135.0,135.0,21.0,False
+411,BATT,"AI, logbook, original rule",156.0,49.0,128.0,128.0,28.0,False
+411,BATT,"AI, logbook",156.0,49.0,129.0,129.0,27.0,False
+411,BATT,"AI, logbook+3, original rule",156.0,49.0,129.0,129.0,27.0,False
+411,BATT,"AI, logbook+3",156.0,49.0,129.0,129.0,27.0,False
 420,SENS,Gauge alarms (ARC normal ranges),,118.0,,,,False
 420,SENS,"AI, logbook, original rule",,118.0,,,,False
 420,SENS,"AI, logbook",,118.0,,,,False
 420,SENS,"AI, logbook+3, original rule",,118.0,,,,False
 420,SENS,"AI, logbook+3",,118.0,,,,False
 423,SENS,Gauge alarms (ARC normal ranges),,148.0,,,,False
-423,SENS,"AI, logbook, original rule",,148.0,,,,False
-423,SENS,"AI, logbook",,148.0,,,,False
+423,SENS,"AI, logbook, original rule",,148.0,271.0,271.0,,False
+423,SENS,"AI, logbook",,148.0,280.0,280.0,,False
 423,SENS,"AI, logbook+3, original rule",,148.0,,,,False
 423,SENS,"AI, logbook+3",,148.0,,,,False
 424,SENS,Gauge alarms (ARC normal ranges),,71.0,,,,False
-424,SENS,"AI, logbook, original rule",,71.0,280.0,280.0,,False
-424,SENS,"AI, logbook",,71.0,,,,False
+424,SENS,"AI, logbook, original rule",,71.0,271.0,271.0,,False
+424,SENS,"AI, logbook",,71.0,287.0,287.0,,False
 424,SENS,"AI, logbook+3, original rule",,71.0,,,,False
 424,SENS,"AI, logbook+3",,71.0,,,,False
 441,SENS,Gauge alarms (ARC normal ranges),,83.0,,,,False
-441,SENS,"AI, logbook, original rule",,83.0,216.0,216.0,,False
-441,SENS,"AI, logbook",,83.0,247.0,247.0,,False
-441,SENS,"AI, logbook+3, original rule",,83.0,247.0,247.0,,False
-441,SENS,"AI, logbook+3",,83.0,294.0,294.0,,False
+441,SENS,"AI, logbook, original rule",,83.0,248.0,248.0,,False
+441,SENS,"AI, logbook",,83.0,293.0,293.0,,False
+441,SENS,"AI, logbook+3, original rule",,83.0,246.0,246.0,,False
+441,SENS,"AI, logbook+3",,83.0,246.0,246.0,,False
 448,SENS,Gauge alarms (ARC normal ranges),,143.0,,,,False
-448,SENS,"AI, logbook, original rule",,143.0,232.0,232.0,,False
-448,SENS,"AI, logbook",,143.0,244.0,244.0,,False
-448,SENS,"AI, logbook+3, original rule",,143.0,259.0,259.0,,False
-448,SENS,"AI, logbook+3",,143.0,272.0,272.0,,False
+448,SENS,"AI, logbook, original rule",,143.0,208.0,208.0,,False
+448,SENS,"AI, logbook",,143.0,237.0,237.0,,False
+448,SENS,"AI, logbook+3, original rule",,143.0,237.0,237.0,,False
+448,SENS,"AI, logbook+3",,143.0,237.0,237.0,,False
 449,SENS,Gauge alarms (ARC normal ranges),,141.0,,,,False
 449,SENS,"AI, logbook, original rule",,141.0,,,,False
 449,SENS,"AI, logbook",,141.0,,,,False
 449,SENS,"AI, logbook+3, original rule",,141.0,,,,False
 449,SENS,"AI, logbook+3",,141.0,,,,False
 451,SENS,Gauge alarms (ARC normal ranges),215.0,107.0,214.0,214.0,1.0,False
-451,SENS,"AI, logbook, original rule",215.0,107.0,149.0,149.0,66.0,False
-451,SENS,"AI, logbook",215.0,107.0,173.0,173.0,42.0,False
-451,SENS,"AI, logbook+3, original rule",215.0,107.0,172.0,172.0,43.0,False
-451,SENS,"AI, logbook+3",215.0,107.0,175.0,175.0,40.0,False
+451,SENS,"AI, logbook, original rule",215.0,107.0,156.0,156.0,59.0,False
+451,SENS,"AI, logbook",215.0,107.0,163.0,163.0,52.0,False
+451,SENS,"AI, logbook+3, original rule",215.0,107.0,160.0,160.0,55.0,False
+451,SENS,"AI, logbook+3",215.0,107.0,160.0,160.0,55.0,False
 453,SENS,Gauge alarms (ARC normal ranges),273.0,98.0,,,,False
-453,SENS,"AI, logbook, original rule",273.0,98.0,184.0,184.0,89.0,False
-453,SENS,"AI, logbook",273.0,98.0,184.0,184.0,89.0,False
-453,SENS,"AI, logbook+3, original rule",273.0,98.0,184.0,184.0,89.0,False
-453,SENS,"AI, logbook+3",273.0,98.0,187.0,187.0,86.0,False
+453,SENS,"AI, logbook, original rule",273.0,98.0,109.0,109.0,164.0,False
+453,SENS,"AI, logbook",273.0,98.0,186.0,186.0,87.0,False
+453,SENS,"AI, logbook+3, original rule",273.0,98.0,186.0,186.0,87.0,False
+453,SENS,"AI, logbook+3",273.0,98.0,186.0,186.0,87.0,False
 456,SENS,Gauge alarms (ARC normal ranges),,120.0,,,,False
-456,SENS,"AI, logbook, original rule",,120.0,95.0,258.0,,True
-456,SENS,"AI, logbook",,120.0,105.0,,,True
+456,SENS,"AI, logbook, original rule",,120.0,85.0,152.0,,True
+456,SENS,"AI, logbook",,120.0,94.0,250.0,,True
 456,SENS,"AI, logbook+3, original rule",,120.0,,,,False
 456,SENS,"AI, logbook+3",,120.0,,,,False
 458,SENS,Gauge alarms (ARC normal ranges),,108.0,,,,False
-458,SENS,"AI, logbook, original rule",,108.0,169.0,169.0,,False
-458,SENS,"AI, logbook",,108.0,191.0,191.0,,False
-458,SENS,"AI, logbook+3, original rule",,108.0,247.0,247.0,,False
-458,SENS,"AI, logbook+3",,108.0,252.0,252.0,,False
+458,SENS,"AI, logbook, original rule",,108.0,191.0,191.0,,False
+458,SENS,"AI, logbook",,108.0,200.0,200.0,,False
+458,SENS,"AI, logbook+3, original rule",,108.0,237.0,237.0,,False
+458,SENS,"AI, logbook+3",,108.0,237.0,237.0,,False
 463,NONE,Gauge alarms (ARC normal ranges),,,,,,False
 463,NONE,"AI, logbook, original rule",,,,,,False
 463,NONE,"AI, logbook",,,,,,False
 463,NONE,"AI, logbook+3, original rule",,,,,,False
 463,NONE,"AI, logbook+3",,,,,,False
 470,NONE,Gauge alarms (ARC normal ranges),,,,,,False
-470,NONE,"AI, logbook, original rule",,,,,,False
+470,NONE,"AI, logbook, original rule",,,154.0,,,True
 470,NONE,"AI, logbook",,,,,,False
 470,NONE,"AI, logbook+3, original rule",,,,,,False
 470,NONE,"AI, logbook+3",,,,,,False
@@ -600,8 +600,8 @@ episode,fault,system,critical_step,onset_step,first_alarm_step,alarm_step,lead,f
 488,NONE,"AI, logbook+3, original rule",,,,,,False
 488,NONE,"AI, logbook+3",,,,,,False
 490,NONE,Gauge alarms (ARC normal ranges),,,143.0,,,True
-490,NONE,"AI, logbook, original rule",,,140.0,,,True
-490,NONE,"AI, logbook",,,,,,False
+490,NONE,"AI, logbook, original rule",,,131.0,,,True
+490,NONE,"AI, logbook",,,158.0,,,True
 490,NONE,"AI, logbook+3, original rule",,,,,,False
 490,NONE,"AI, logbook+3",,,,,,False
 492,NONE,Gauge alarms (ARC normal ranges),,,,,,False
@@ -610,7 +610,7 @@ episode,fault,system,critical_step,onset_step,first_alarm_step,alarm_step,lead,f
 492,NONE,"AI, logbook+3, original rule",,,,,,False
 492,NONE,"AI, logbook+3",,,,,,False
 495,NONE,Gauge alarms (ARC normal ranges),,,,,,False
-495,NONE,"AI, logbook, original rule",,,150.0,,,True
+495,NONE,"AI, logbook, original rule",,,,,,False
 495,NONE,"AI, logbook",,,,,,False
 495,NONE,"AI, logbook+3, original rule",,,,,,False
 495,NONE,"AI, logbook+3",,,,,,False
@@ -685,7 +685,7 @@ episode,fault,system,critical_step,onset_step,first_alarm_step,alarm_step,lead,f
 555,NONE,"AI, logbook+3, original rule",,,,,,False
 555,NONE,"AI, logbook+3",,,,,,False
 558,NONE,Gauge alarms (ARC normal ranges),,,,,,False
-558,NONE,"AI, logbook, original rule",,,94.0,,,True
+558,NONE,"AI, logbook, original rule",,,70.0,,,True
 558,NONE,"AI, logbook",,,,,,False
 558,NONE,"AI, logbook+3, original rule",,,,,,False
 558,NONE,"AI, logbook+3",,,,,,False
@@ -740,7 +740,7 @@ episode,fault,system,critical_step,onset_step,first_alarm_step,alarm_step,lead,f
 593,NONE,"AI, logbook+3, original rule",,,,,,False
 593,NONE,"AI, logbook+3",,,,,,False
 594,NONE,Gauge alarms (ARC normal ranges),,,,,,False
-594,NONE,"AI, logbook, original rule",,,,,,False
+594,NONE,"AI, logbook, original rule",,,149.0,,,True
 594,NONE,"AI, logbook",,,,,,False
 594,NONE,"AI, logbook+3, original rule",,,,,,False
 594,NONE,"AI, logbook+3",,,,,,False
@@ -749,3 +749,1653 @@ episode,fault,system,critical_step,onset_step,first_alarm_step,alarm_step,lead,f
 595,NONE,"AI, logbook",,,,,,False
 595,NONE,"AI, logbook+3, original rule",,,,,,False
 595,NONE,"AI, logbook+3",,,,,,False
+600,NONE,Gauge alarms (ARC normal ranges),,,,,,False
+600,NONE,"AI, logbook, original rule",,,,,,False
+600,NONE,"AI, logbook",,,,,,False
+600,NONE,"AI, logbook+3, original rule",,,,,,False
+600,NONE,"AI, logbook+3",,,,,,False
+601,NONE,Gauge alarms (ARC normal ranges),,,,,,False
+601,NONE,"AI, logbook, original rule",,,,,,False
+601,NONE,"AI, logbook",,,,,,False
+601,NONE,"AI, logbook+3, original rule",,,,,,False
+601,NONE,"AI, logbook+3",,,,,,False
+605,NONE,Gauge alarms (ARC normal ranges),,,,,,False
+605,NONE,"AI, logbook, original rule",,,,,,False
+605,NONE,"AI, logbook",,,,,,False
+605,NONE,"AI, logbook+3, original rule",,,,,,False
+605,NONE,"AI, logbook+3",,,,,,False
+610,NONE,Gauge alarms (ARC normal ranges),,,,,,False
+610,NONE,"AI, logbook, original rule",,,,,,False
+610,NONE,"AI, logbook",,,,,,False
+610,NONE,"AI, logbook+3, original rule",,,,,,False
+610,NONE,"AI, logbook+3",,,,,,False
+618,NONE,Gauge alarms (ARC normal ranges),,,,,,False
+618,NONE,"AI, logbook, original rule",,,,,,False
+618,NONE,"AI, logbook",,,,,,False
+618,NONE,"AI, logbook+3, original rule",,,,,,False
+618,NONE,"AI, logbook+3",,,,,,False
+620,NONE,Gauge alarms (ARC normal ranges),,,,,,False
+620,NONE,"AI, logbook, original rule",,,,,,False
+620,NONE,"AI, logbook",,,,,,False
+620,NONE,"AI, logbook+3, original rule",,,,,,False
+620,NONE,"AI, logbook+3",,,,,,False
+622,NONE,Gauge alarms (ARC normal ranges),,,,,,False
+622,NONE,"AI, logbook, original rule",,,,,,False
+622,NONE,"AI, logbook",,,,,,False
+622,NONE,"AI, logbook+3, original rule",,,,,,False
+622,NONE,"AI, logbook+3",,,,,,False
+628,NONE,Gauge alarms (ARC normal ranges),,,,,,False
+628,NONE,"AI, logbook, original rule",,,,,,False
+628,NONE,"AI, logbook",,,,,,False
+628,NONE,"AI, logbook+3, original rule",,,,,,False
+628,NONE,"AI, logbook+3",,,,,,False
+629,NONE,Gauge alarms (ARC normal ranges),,,,,,False
+629,NONE,"AI, logbook, original rule",,,,,,False
+629,NONE,"AI, logbook",,,,,,False
+629,NONE,"AI, logbook+3, original rule",,,,,,False
+629,NONE,"AI, logbook+3",,,,,,False
+636,NONE,Gauge alarms (ARC normal ranges),,,,,,False
+636,NONE,"AI, logbook, original rule",,,68.0,,,True
+636,NONE,"AI, logbook",,,,,,False
+636,NONE,"AI, logbook+3, original rule",,,,,,False
+636,NONE,"AI, logbook+3",,,,,,False
+638,NONE,Gauge alarms (ARC normal ranges),,,,,,False
+638,NONE,"AI, logbook, original rule",,,,,,False
+638,NONE,"AI, logbook",,,,,,False
+638,NONE,"AI, logbook+3, original rule",,,,,,False
+638,NONE,"AI, logbook+3",,,,,,False
+644,NONE,Gauge alarms (ARC normal ranges),,,4.0,,,True
+644,NONE,"AI, logbook, original rule",,,,,,False
+644,NONE,"AI, logbook",,,,,,False
+644,NONE,"AI, logbook+3, original rule",,,,,,False
+644,NONE,"AI, logbook+3",,,,,,False
+645,NONE,Gauge alarms (ARC normal ranges),,,,,,False
+645,NONE,"AI, logbook, original rule",,,,,,False
+645,NONE,"AI, logbook",,,,,,False
+645,NONE,"AI, logbook+3, original rule",,,,,,False
+645,NONE,"AI, logbook+3",,,,,,False
+646,NONE,Gauge alarms (ARC normal ranges),,,,,,False
+646,NONE,"AI, logbook, original rule",,,,,,False
+646,NONE,"AI, logbook",,,,,,False
+646,NONE,"AI, logbook+3, original rule",,,,,,False
+646,NONE,"AI, logbook+3",,,,,,False
+651,NONE,Gauge alarms (ARC normal ranges),,,,,,False
+651,NONE,"AI, logbook, original rule",,,,,,False
+651,NONE,"AI, logbook",,,,,,False
+651,NONE,"AI, logbook+3, original rule",,,,,,False
+651,NONE,"AI, logbook+3",,,,,,False
+653,NONE,Gauge alarms (ARC normal ranges),,,,,,False
+653,NONE,"AI, logbook, original rule",,,,,,False
+653,NONE,"AI, logbook",,,,,,False
+653,NONE,"AI, logbook+3, original rule",,,,,,False
+653,NONE,"AI, logbook+3",,,,,,False
+656,NONE,Gauge alarms (ARC normal ranges),,,,,,False
+656,NONE,"AI, logbook, original rule",,,180.0,,,True
+656,NONE,"AI, logbook",,,,,,False
+656,NONE,"AI, logbook+3, original rule",,,,,,False
+656,NONE,"AI, logbook+3",,,,,,False
+664,NONE,Gauge alarms (ARC normal ranges),,,,,,False
+664,NONE,"AI, logbook, original rule",,,,,,False
+664,NONE,"AI, logbook",,,,,,False
+664,NONE,"AI, logbook+3, original rule",,,,,,False
+664,NONE,"AI, logbook+3",,,,,,False
+665,NONE,Gauge alarms (ARC normal ranges),,,,,,False
+665,NONE,"AI, logbook, original rule",,,,,,False
+665,NONE,"AI, logbook",,,,,,False
+665,NONE,"AI, logbook+3, original rule",,,,,,False
+665,NONE,"AI, logbook+3",,,,,,False
+666,NONE,Gauge alarms (ARC normal ranges),,,,,,False
+666,NONE,"AI, logbook, original rule",,,,,,False
+666,NONE,"AI, logbook",,,,,,False
+666,NONE,"AI, logbook+3, original rule",,,,,,False
+666,NONE,"AI, logbook+3",,,,,,False
+667,NONE,Gauge alarms (ARC normal ranges),,,,,,False
+667,NONE,"AI, logbook, original rule",,,,,,False
+667,NONE,"AI, logbook",,,,,,False
+667,NONE,"AI, logbook+3, original rule",,,,,,False
+667,NONE,"AI, logbook+3",,,,,,False
+673,NONE,Gauge alarms (ARC normal ranges),,,,,,False
+673,NONE,"AI, logbook, original rule",,,94.0,,,True
+673,NONE,"AI, logbook",,,,,,False
+673,NONE,"AI, logbook+3, original rule",,,,,,False
+673,NONE,"AI, logbook+3",,,,,,False
+678,NONE,Gauge alarms (ARC normal ranges),,,,,,False
+678,NONE,"AI, logbook, original rule",,,,,,False
+678,NONE,"AI, logbook",,,,,,False
+678,NONE,"AI, logbook+3, original rule",,,,,,False
+678,NONE,"AI, logbook+3",,,,,,False
+681,NONE,Gauge alarms (ARC normal ranges),,,,,,False
+681,NONE,"AI, logbook, original rule",,,,,,False
+681,NONE,"AI, logbook",,,,,,False
+681,NONE,"AI, logbook+3, original rule",,,,,,False
+681,NONE,"AI, logbook+3",,,,,,False
+682,NONE,Gauge alarms (ARC normal ranges),,,,,,False
+682,NONE,"AI, logbook, original rule",,,165.0,,,True
+682,NONE,"AI, logbook",,,,,,False
+682,NONE,"AI, logbook+3, original rule",,,,,,False
+682,NONE,"AI, logbook+3",,,,,,False
+688,NONE,Gauge alarms (ARC normal ranges),,,,,,False
+688,NONE,"AI, logbook, original rule",,,,,,False
+688,NONE,"AI, logbook",,,,,,False
+688,NONE,"AI, logbook+3, original rule",,,,,,False
+688,NONE,"AI, logbook+3",,,,,,False
+691,NONE,Gauge alarms (ARC normal ranges),,,55.0,,,True
+691,NONE,"AI, logbook, original rule",,,,,,False
+691,NONE,"AI, logbook",,,,,,False
+691,NONE,"AI, logbook+3, original rule",,,,,,False
+691,NONE,"AI, logbook+3",,,,,,False
+693,NONE,Gauge alarms (ARC normal ranges),,,,,,False
+693,NONE,"AI, logbook, original rule",,,,,,False
+693,NONE,"AI, logbook",,,,,,False
+693,NONE,"AI, logbook+3, original rule",,,,,,False
+693,NONE,"AI, logbook+3",,,,,,False
+696,NONE,Gauge alarms (ARC normal ranges),,,,,,False
+696,NONE,"AI, logbook, original rule",,,,,,False
+696,NONE,"AI, logbook",,,,,,False
+696,NONE,"AI, logbook+3, original rule",,,,,,False
+696,NONE,"AI, logbook+3",,,,,,False
+700,NONE,Gauge alarms (ARC normal ranges),,,,,,False
+700,NONE,"AI, logbook, original rule",,,,,,False
+700,NONE,"AI, logbook",,,,,,False
+700,NONE,"AI, logbook+3, original rule",,,,,,False
+700,NONE,"AI, logbook+3",,,,,,False
+703,NONE,Gauge alarms (ARC normal ranges),,,,,,False
+703,NONE,"AI, logbook, original rule",,,,,,False
+703,NONE,"AI, logbook",,,,,,False
+703,NONE,"AI, logbook+3, original rule",,,,,,False
+703,NONE,"AI, logbook+3",,,,,,False
+707,NONE,Gauge alarms (ARC normal ranges),,,,,,False
+707,NONE,"AI, logbook, original rule",,,,,,False
+707,NONE,"AI, logbook",,,,,,False
+707,NONE,"AI, logbook+3, original rule",,,,,,False
+707,NONE,"AI, logbook+3",,,,,,False
+709,NONE,Gauge alarms (ARC normal ranges),,,,,,False
+709,NONE,"AI, logbook, original rule",,,,,,False
+709,NONE,"AI, logbook",,,,,,False
+709,NONE,"AI, logbook+3, original rule",,,,,,False
+709,NONE,"AI, logbook+3",,,,,,False
+719,NONE,Gauge alarms (ARC normal ranges),,,,,,False
+719,NONE,"AI, logbook, original rule",,,,,,False
+719,NONE,"AI, logbook",,,,,,False
+719,NONE,"AI, logbook+3, original rule",,,,,,False
+719,NONE,"AI, logbook+3",,,,,,False
+721,NONE,Gauge alarms (ARC normal ranges),,,,,,False
+721,NONE,"AI, logbook, original rule",,,,,,False
+721,NONE,"AI, logbook",,,,,,False
+721,NONE,"AI, logbook+3, original rule",,,,,,False
+721,NONE,"AI, logbook+3",,,,,,False
+734,NONE,Gauge alarms (ARC normal ranges),,,,,,False
+734,NONE,"AI, logbook, original rule",,,,,,False
+734,NONE,"AI, logbook",,,,,,False
+734,NONE,"AI, logbook+3, original rule",,,,,,False
+734,NONE,"AI, logbook+3",,,,,,False
+735,NONE,Gauge alarms (ARC normal ranges),,,298.0,,,True
+735,NONE,"AI, logbook, original rule",,,,,,False
+735,NONE,"AI, logbook",,,,,,False
+735,NONE,"AI, logbook+3, original rule",,,,,,False
+735,NONE,"AI, logbook+3",,,,,,False
+737,NONE,Gauge alarms (ARC normal ranges),,,,,,False
+737,NONE,"AI, logbook, original rule",,,,,,False
+737,NONE,"AI, logbook",,,,,,False
+737,NONE,"AI, logbook+3, original rule",,,,,,False
+737,NONE,"AI, logbook+3",,,,,,False
+741,NONE,Gauge alarms (ARC normal ranges),,,,,,False
+741,NONE,"AI, logbook, original rule",,,,,,False
+741,NONE,"AI, logbook",,,,,,False
+741,NONE,"AI, logbook+3, original rule",,,,,,False
+741,NONE,"AI, logbook+3",,,,,,False
+745,NONE,Gauge alarms (ARC normal ranges),,,,,,False
+745,NONE,"AI, logbook, original rule",,,,,,False
+745,NONE,"AI, logbook",,,,,,False
+745,NONE,"AI, logbook+3, original rule",,,,,,False
+745,NONE,"AI, logbook+3",,,,,,False
+748,NONE,Gauge alarms (ARC normal ranges),,,,,,False
+748,NONE,"AI, logbook, original rule",,,,,,False
+748,NONE,"AI, logbook",,,,,,False
+748,NONE,"AI, logbook+3, original rule",,,,,,False
+748,NONE,"AI, logbook+3",,,,,,False
+752,NONE,Gauge alarms (ARC normal ranges),,,,,,False
+752,NONE,"AI, logbook, original rule",,,,,,False
+752,NONE,"AI, logbook",,,,,,False
+752,NONE,"AI, logbook+3, original rule",,,,,,False
+752,NONE,"AI, logbook+3",,,,,,False
+764,NONE,Gauge alarms (ARC normal ranges),,,,,,False
+764,NONE,"AI, logbook, original rule",,,,,,False
+764,NONE,"AI, logbook",,,,,,False
+764,NONE,"AI, logbook+3, original rule",,,,,,False
+764,NONE,"AI, logbook+3",,,,,,False
+766,NONE,Gauge alarms (ARC normal ranges),,,,,,False
+766,NONE,"AI, logbook, original rule",,,,,,False
+766,NONE,"AI, logbook",,,,,,False
+766,NONE,"AI, logbook+3, original rule",,,,,,False
+766,NONE,"AI, logbook+3",,,,,,False
+784,NONE,Gauge alarms (ARC normal ranges),,,,,,False
+784,NONE,"AI, logbook, original rule",,,,,,False
+784,NONE,"AI, logbook",,,,,,False
+784,NONE,"AI, logbook+3, original rule",,,,,,False
+784,NONE,"AI, logbook+3",,,,,,False
+785,NONE,Gauge alarms (ARC normal ranges),,,,,,False
+785,NONE,"AI, logbook, original rule",,,,,,False
+785,NONE,"AI, logbook",,,,,,False
+785,NONE,"AI, logbook+3, original rule",,,,,,False
+785,NONE,"AI, logbook+3",,,,,,False
+786,NONE,Gauge alarms (ARC normal ranges),,,,,,False
+786,NONE,"AI, logbook, original rule",,,,,,False
+786,NONE,"AI, logbook",,,,,,False
+786,NONE,"AI, logbook+3, original rule",,,,,,False
+786,NONE,"AI, logbook+3",,,,,,False
+788,NONE,Gauge alarms (ARC normal ranges),,,,,,False
+788,NONE,"AI, logbook, original rule",,,,,,False
+788,NONE,"AI, logbook",,,,,,False
+788,NONE,"AI, logbook+3, original rule",,,,,,False
+788,NONE,"AI, logbook+3",,,,,,False
+794,NONE,Gauge alarms (ARC normal ranges),,,,,,False
+794,NONE,"AI, logbook, original rule",,,,,,False
+794,NONE,"AI, logbook",,,,,,False
+794,NONE,"AI, logbook+3, original rule",,,,,,False
+794,NONE,"AI, logbook+3",,,,,,False
+795,NONE,Gauge alarms (ARC normal ranges),,,,,,False
+795,NONE,"AI, logbook, original rule",,,,,,False
+795,NONE,"AI, logbook",,,,,,False
+795,NONE,"AI, logbook+3, original rule",,,,,,False
+795,NONE,"AI, logbook+3",,,,,,False
+803,AF,Gauge alarms (ARC normal ranges),193.0,94.0,,,,False
+803,AF,"AI, logbook, original rule",193.0,94.0,,,,False
+803,AF,"AI, logbook",193.0,94.0,,,,False
+803,AF,"AI, logbook+3, original rule",193.0,94.0,151.0,151.0,42.0,False
+803,AF,"AI, logbook+3",193.0,94.0,151.0,151.0,42.0,False
+807,AF,Gauge alarms (ARC normal ranges),176.0,85.0,,,,False
+807,AF,"AI, logbook, original rule",176.0,85.0,250.0,250.0,-74.0,False
+807,AF,"AI, logbook",176.0,85.0,,,,False
+807,AF,"AI, logbook+3, original rule",176.0,85.0,137.0,137.0,39.0,False
+807,AF,"AI, logbook+3",176.0,85.0,137.0,137.0,39.0,False
+808,AF,Gauge alarms (ARC normal ranges),,73.0,44.0,240.0,,True
+808,AF,"AI, logbook, original rule",,73.0,41.0,246.0,,True
+808,AF,"AI, logbook",,73.0,254.0,254.0,,False
+808,AF,"AI, logbook+3, original rule",,73.0,195.0,195.0,,False
+808,AF,"AI, logbook+3",,73.0,195.0,195.0,,False
+811,AF,Gauge alarms (ARC normal ranges),,151.0,,,,False
+811,AF,"AI, logbook, original rule",,151.0,,,,False
+811,AF,"AI, logbook",,151.0,,,,False
+811,AF,"AI, logbook+3, original rule",,151.0,,,,False
+811,AF,"AI, logbook+3",,151.0,,,,False
+815,AF,Gauge alarms (ARC normal ranges),,75.0,,,,False
+815,AF,"AI, logbook, original rule",,75.0,,,,False
+815,AF,"AI, logbook",,75.0,,,,False
+815,AF,"AI, logbook+3, original rule",,75.0,,,,False
+815,AF,"AI, logbook+3",,75.0,,,,False
+820,AF,Gauge alarms (ARC normal ranges),286.0,106.0,,,,False
+820,AF,"AI, logbook, original rule",286.0,106.0,,,,False
+820,AF,"AI, logbook",286.0,106.0,,,,False
+820,AF,"AI, logbook+3, original rule",286.0,106.0,201.0,201.0,85.0,False
+820,AF,"AI, logbook+3",286.0,106.0,201.0,201.0,85.0,False
+825,AF,Gauge alarms (ARC normal ranges),282.0,86.0,,,,False
+825,AF,"AI, logbook, original rule",282.0,86.0,255.0,255.0,27.0,False
+825,AF,"AI, logbook",282.0,86.0,,,,False
+825,AF,"AI, logbook+3, original rule",282.0,86.0,233.0,233.0,49.0,False
+825,AF,"AI, logbook+3",282.0,86.0,233.0,233.0,49.0,False
+830,AF,Gauge alarms (ARC normal ranges),156.0,56.0,,,,False
+830,AF,"AI, logbook, original rule",156.0,56.0,,,,False
+830,AF,"AI, logbook",156.0,56.0,,,,False
+830,AF,"AI, logbook+3, original rule",156.0,56.0,115.0,115.0,41.0,False
+830,AF,"AI, logbook+3",156.0,56.0,115.0,115.0,41.0,False
+840,AF,Gauge alarms (ARC normal ranges),,68.0,,,,False
+840,AF,"AI, logbook, original rule",,68.0,,,,False
+840,AF,"AI, logbook",,68.0,,,,False
+840,AF,"AI, logbook+3, original rule",,68.0,238.0,238.0,,False
+840,AF,"AI, logbook+3",,68.0,238.0,238.0,,False
+844,AF,Gauge alarms (ARC normal ranges),,62.0,,,,False
+844,AF,"AI, logbook, original rule",,62.0,191.0,191.0,,False
+844,AF,"AI, logbook",,62.0,,,,False
+844,AF,"AI, logbook+3, original rule",,62.0,197.0,197.0,,False
+844,AF,"AI, logbook+3",,62.0,197.0,197.0,,False
+845,AF,Gauge alarms (ARC normal ranges),,92.0,,,,False
+845,AF,"AI, logbook, original rule",,92.0,68.0,94.0,,True
+845,AF,"AI, logbook",,92.0,174.0,174.0,,False
+845,AF,"AI, logbook+3, original rule",,92.0,233.0,233.0,,False
+845,AF,"AI, logbook+3",,92.0,233.0,233.0,,False
+846,AF,Gauge alarms (ARC normal ranges),,136.0,,,,False
+846,AF,"AI, logbook, original rule",,136.0,130.0,,,True
+846,AF,"AI, logbook",,136.0,,,,False
+846,AF,"AI, logbook+3, original rule",,136.0,258.0,258.0,,False
+846,AF,"AI, logbook+3",,136.0,258.0,258.0,,False
+852,AF,Gauge alarms (ARC normal ranges),,70.0,,,,False
+852,AF,"AI, logbook, original rule",,70.0,,,,False
+852,AF,"AI, logbook",,70.0,,,,False
+852,AF,"AI, logbook+3, original rule",,70.0,296.0,296.0,,False
+852,AF,"AI, logbook+3",,70.0,296.0,296.0,,False
+854,AF,Gauge alarms (ARC normal ranges),270.0,95.0,,,,False
+854,AF,"AI, logbook, original rule",270.0,95.0,,,,False
+854,AF,"AI, logbook",270.0,95.0,,,,False
+854,AF,"AI, logbook+3, original rule",270.0,95.0,212.0,212.0,58.0,False
+854,AF,"AI, logbook+3",270.0,95.0,212.0,212.0,58.0,False
+859,AF,Gauge alarms (ARC normal ranges),,65.0,,,,False
+859,AF,"AI, logbook, original rule",,65.0,,,,False
+859,AF,"AI, logbook",,65.0,,,,False
+859,AF,"AI, logbook+3, original rule",,65.0,232.0,232.0,,False
+859,AF,"AI, logbook+3",,65.0,232.0,232.0,,False
+864,AF,Gauge alarms (ARC normal ranges),219.0,122.0,,,,False
+864,AF,"AI, logbook, original rule",219.0,122.0,,,,False
+864,AF,"AI, logbook",219.0,122.0,,,,False
+864,AF,"AI, logbook+3, original rule",219.0,122.0,174.0,174.0,45.0,False
+864,AF,"AI, logbook+3",219.0,122.0,174.0,174.0,45.0,False
+867,AF,Gauge alarms (ARC normal ranges),,84.0,,,,False
+867,AF,"AI, logbook, original rule",,84.0,,,,False
+867,AF,"AI, logbook",,84.0,,,,False
+867,AF,"AI, logbook+3, original rule",,84.0,250.0,250.0,,False
+867,AF,"AI, logbook+3",,84.0,250.0,250.0,,False
+868,AF,Gauge alarms (ARC normal ranges),,137.0,,,,False
+868,AF,"AI, logbook, original rule",,137.0,,,,False
+868,AF,"AI, logbook",,137.0,,,,False
+868,AF,"AI, logbook+3, original rule",,137.0,267.0,267.0,,False
+868,AF,"AI, logbook+3",,137.0,267.0,267.0,,False
+870,AF,Gauge alarms (ARC normal ranges),215.0,91.0,,,,False
+870,AF,"AI, logbook, original rule",215.0,91.0,,,,False
+870,AF,"AI, logbook",215.0,91.0,,,,False
+870,AF,"AI, logbook+3, original rule",215.0,91.0,185.0,185.0,30.0,False
+870,AF,"AI, logbook+3",215.0,91.0,185.0,185.0,30.0,False
+872,AF,Gauge alarms (ARC normal ranges),238.0,93.0,12.0,244.0,-6.0,True
+872,AF,"AI, logbook, original rule",238.0,93.0,,,,False
+872,AF,"AI, logbook",238.0,93.0,,,,False
+872,AF,"AI, logbook+3, original rule",238.0,93.0,201.0,201.0,37.0,False
+872,AF,"AI, logbook+3",238.0,93.0,201.0,201.0,37.0,False
+873,AF,Gauge alarms (ARC normal ranges),274.0,65.0,,,,False
+873,AF,"AI, logbook, original rule",274.0,65.0,,,,False
+873,AF,"AI, logbook",274.0,65.0,,,,False
+873,AF,"AI, logbook+3, original rule",274.0,65.0,171.0,171.0,103.0,False
+873,AF,"AI, logbook+3",274.0,65.0,171.0,171.0,103.0,False
+877,AF,Gauge alarms (ARC normal ranges),287.0,105.0,,,,False
+877,AF,"AI, logbook, original rule",287.0,105.0,,,,False
+877,AF,"AI, logbook",287.0,105.0,,,,False
+877,AF,"AI, logbook+3, original rule",287.0,105.0,202.0,202.0,85.0,False
+877,AF,"AI, logbook+3",287.0,105.0,202.0,202.0,85.0,False
+886,AF,Gauge alarms (ARC normal ranges),,66.0,,,,False
+886,AF,"AI, logbook, original rule",,66.0,,,,False
+886,AF,"AI, logbook",,66.0,,,,False
+886,AF,"AI, logbook+3, original rule",,66.0,255.0,255.0,,False
+886,AF,"AI, logbook+3",,66.0,255.0,255.0,,False
+893,AF,Gauge alarms (ARC normal ranges),,125.0,,,,False
+893,AF,"AI, logbook, original rule",,125.0,,,,False
+893,AF,"AI, logbook",,125.0,,,,False
+893,AF,"AI, logbook+3, original rule",,125.0,,,,False
+893,AF,"AI, logbook+3",,125.0,,,,False
+897,AF,Gauge alarms (ARC normal ranges),,60.0,,,,False
+897,AF,"AI, logbook, original rule",,60.0,,,,False
+897,AF,"AI, logbook",,60.0,,,,False
+897,AF,"AI, logbook+3, original rule",,60.0,180.0,180.0,,False
+897,AF,"AI, logbook+3",,60.0,180.0,180.0,,False
+900,AF,Gauge alarms (ARC normal ranges),,152.0,,,,False
+900,AF,"AI, logbook, original rule",,152.0,,,,False
+900,AF,"AI, logbook",,152.0,,,,False
+900,AF,"AI, logbook+3, original rule",,152.0,298.0,298.0,,False
+900,AF,"AI, logbook+3",,152.0,298.0,298.0,,False
+903,AF,Gauge alarms (ARC normal ranges),270.0,109.0,,,,False
+903,AF,"AI, logbook, original rule",270.0,109.0,,,,False
+903,AF,"AI, logbook",270.0,109.0,,,,False
+903,AF,"AI, logbook+3, original rule",270.0,109.0,185.0,185.0,85.0,False
+903,AF,"AI, logbook+3",270.0,109.0,185.0,185.0,85.0,False
+907,AF,Gauge alarms (ARC normal ranges),,89.0,8.0,97.0,,True
+907,AF,"AI, logbook, original rule",,89.0,,,,False
+907,AF,"AI, logbook",,89.0,,,,False
+907,AF,"AI, logbook+3, original rule",,89.0,264.0,264.0,,False
+907,AF,"AI, logbook+3",,89.0,264.0,264.0,,False
+917,INJ,Gauge alarms (ARC normal ranges),239.0,82.0,,,,False
+917,INJ,"AI, logbook, original rule",239.0,82.0,148.0,148.0,91.0,False
+917,INJ,"AI, logbook",239.0,82.0,,,,False
+917,INJ,"AI, logbook+3, original rule",239.0,82.0,165.0,165.0,74.0,False
+917,INJ,"AI, logbook+3",239.0,82.0,165.0,165.0,74.0,False
+919,INJ,Gauge alarms (ARC normal ranges),,86.0,,,,False
+919,INJ,"AI, logbook, original rule",,86.0,,,,False
+919,INJ,"AI, logbook",,86.0,,,,False
+919,INJ,"AI, logbook+3, original rule",,86.0,247.0,247.0,,False
+919,INJ,"AI, logbook+3",,86.0,247.0,247.0,,False
+924,INJ,Gauge alarms (ARC normal ranges),241.0,123.0,,,,False
+924,INJ,"AI, logbook, original rule",241.0,123.0,60.0,149.0,92.0,True
+924,INJ,"AI, logbook",241.0,123.0,,,,False
+924,INJ,"AI, logbook+3, original rule",241.0,123.0,210.0,210.0,31.0,False
+924,INJ,"AI, logbook+3",241.0,123.0,210.0,210.0,31.0,False
+925,INJ,Gauge alarms (ARC normal ranges),,129.0,,,,False
+925,INJ,"AI, logbook, original rule",,129.0,,,,False
+925,INJ,"AI, logbook",,129.0,,,,False
+925,INJ,"AI, logbook+3, original rule",,129.0,233.0,233.0,,False
+925,INJ,"AI, logbook+3",,129.0,233.0,233.0,,False
+928,INJ,Gauge alarms (ARC normal ranges),,83.0,,,,False
+928,INJ,"AI, logbook, original rule",,83.0,126.0,126.0,,False
+928,INJ,"AI, logbook",,83.0,,,,False
+928,INJ,"AI, logbook+3, original rule",,83.0,,,,False
+928,INJ,"AI, logbook+3",,83.0,,,,False
+934,INJ,Gauge alarms (ARC normal ranges),161.0,59.0,,,,False
+934,INJ,"AI, logbook, original rule",161.0,59.0,247.0,247.0,-86.0,False
+934,INJ,"AI, logbook",161.0,59.0,,,,False
+934,INJ,"AI, logbook+3, original rule",161.0,59.0,113.0,113.0,48.0,False
+934,INJ,"AI, logbook+3",161.0,59.0,113.0,113.0,48.0,False
+938,INJ,Gauge alarms (ARC normal ranges),212.0,113.0,,,,False
+938,INJ,"AI, logbook, original rule",212.0,113.0,,,,False
+938,INJ,"AI, logbook",212.0,113.0,,,,False
+938,INJ,"AI, logbook+3, original rule",212.0,113.0,185.0,185.0,27.0,False
+938,INJ,"AI, logbook+3",212.0,113.0,185.0,185.0,27.0,False
+939,INJ,Gauge alarms (ARC normal ranges),,131.0,,,,False
+939,INJ,"AI, logbook, original rule",,131.0,,,,False
+939,INJ,"AI, logbook",,131.0,,,,False
+939,INJ,"AI, logbook+3, original rule",,131.0,216.0,216.0,,False
+939,INJ,"AI, logbook+3",,131.0,216.0,216.0,,False
+940,INJ,Gauge alarms (ARC normal ranges),,138.0,,,,False
+940,INJ,"AI, logbook, original rule",,138.0,178.0,178.0,,False
+940,INJ,"AI, logbook",,138.0,,,,False
+940,INJ,"AI, logbook+3, original rule",,138.0,241.0,241.0,,False
+940,INJ,"AI, logbook+3",,138.0,241.0,241.0,,False
+945,INJ,Gauge alarms (ARC normal ranges),,109.0,,,,False
+945,INJ,"AI, logbook, original rule",,109.0,196.0,196.0,,False
+945,INJ,"AI, logbook",,109.0,,,,False
+945,INJ,"AI, logbook+3, original rule",,109.0,208.0,208.0,,False
+945,INJ,"AI, logbook+3",,109.0,208.0,208.0,,False
+946,INJ,Gauge alarms (ARC normal ranges),,145.0,72.0,,,True
+946,INJ,"AI, logbook, original rule",,145.0,211.0,211.0,,False
+946,INJ,"AI, logbook",,145.0,276.0,276.0,,False
+946,INJ,"AI, logbook+3, original rule",,145.0,265.0,265.0,,False
+946,INJ,"AI, logbook+3",,145.0,265.0,265.0,,False
+948,INJ,Gauge alarms (ARC normal ranges),,141.0,,,,False
+948,INJ,"AI, logbook, original rule",,141.0,258.0,258.0,,False
+948,INJ,"AI, logbook",,141.0,,,,False
+948,INJ,"AI, logbook+3, original rule",,141.0,243.0,243.0,,False
+948,INJ,"AI, logbook+3",,141.0,243.0,243.0,,False
+952,INJ,Gauge alarms (ARC normal ranges),178.0,77.0,,,,False
+952,INJ,"AI, logbook, original rule",178.0,77.0,203.0,203.0,-25.0,False
+952,INJ,"AI, logbook",178.0,77.0,285.0,285.0,-107.0,False
+952,INJ,"AI, logbook+3, original rule",178.0,77.0,154.0,154.0,24.0,False
+952,INJ,"AI, logbook+3",178.0,77.0,154.0,154.0,24.0,False
+954,INJ,Gauge alarms (ARC normal ranges),,139.0,,,,False
+954,INJ,"AI, logbook, original rule",,139.0,,,,False
+954,INJ,"AI, logbook",,139.0,,,,False
+954,INJ,"AI, logbook+3, original rule",,139.0,,,,False
+954,INJ,"AI, logbook+3",,139.0,,,,False
+959,INJ,Gauge alarms (ARC normal ranges),,81.0,,,,False
+959,INJ,"AI, logbook, original rule",,81.0,,,,False
+959,INJ,"AI, logbook",,81.0,,,,False
+959,INJ,"AI, logbook+3, original rule",,81.0,239.0,239.0,,False
+959,INJ,"AI, logbook+3",,81.0,239.0,239.0,,False
+968,INJ,Gauge alarms (ARC normal ranges),,132.0,,,,False
+968,INJ,"AI, logbook, original rule",,132.0,,,,False
+968,INJ,"AI, logbook",,132.0,,,,False
+968,INJ,"AI, logbook+3, original rule",,132.0,249.0,249.0,,False
+968,INJ,"AI, logbook+3",,132.0,249.0,249.0,,False
+970,INJ,Gauge alarms (ARC normal ranges),220.0,122.0,,,,False
+970,INJ,"AI, logbook, original rule",220.0,122.0,,,,False
+970,INJ,"AI, logbook",220.0,122.0,,,,False
+970,INJ,"AI, logbook+3, original rule",220.0,122.0,197.0,197.0,23.0,False
+970,INJ,"AI, logbook+3",220.0,122.0,197.0,197.0,23.0,False
+977,INJ,Gauge alarms (ARC normal ranges),,137.0,,,,False
+977,INJ,"AI, logbook, original rule",,137.0,,,,False
+977,INJ,"AI, logbook",,137.0,,,,False
+977,INJ,"AI, logbook+3, original rule",,137.0,242.0,242.0,,False
+977,INJ,"AI, logbook+3",,137.0,242.0,242.0,,False
+982,INJ,Gauge alarms (ARC normal ranges),164.0,74.0,,,,False
+982,INJ,"AI, logbook, original rule",164.0,74.0,,,,False
+982,INJ,"AI, logbook",164.0,74.0,,,,False
+982,INJ,"AI, logbook+3, original rule",164.0,74.0,118.0,118.0,46.0,False
+982,INJ,"AI, logbook+3",164.0,74.0,118.0,118.0,46.0,False
+989,INJ,Gauge alarms (ARC normal ranges),179.0,51.0,,,,False
+989,INJ,"AI, logbook, original rule",179.0,51.0,,,,False
+989,INJ,"AI, logbook",179.0,51.0,,,,False
+989,INJ,"AI, logbook+3, original rule",179.0,51.0,148.0,148.0,31.0,False
+989,INJ,"AI, logbook+3",179.0,51.0,148.0,148.0,31.0,False
+991,INJ,Gauge alarms (ARC normal ranges),,100.0,,,,False
+991,INJ,"AI, logbook, original rule",,100.0,,,,False
+991,INJ,"AI, logbook",,100.0,,,,False
+991,INJ,"AI, logbook+3, original rule",,100.0,,,,False
+991,INJ,"AI, logbook+3",,100.0,,,,False
+993,INJ,Gauge alarms (ARC normal ranges),,127.0,,,,False
+993,INJ,"AI, logbook, original rule",,127.0,,,,False
+993,INJ,"AI, logbook",,127.0,,,,False
+993,INJ,"AI, logbook+3, original rule",,127.0,244.0,244.0,,False
+993,INJ,"AI, logbook+3",,127.0,244.0,244.0,,False
+1000,INJ,Gauge alarms (ARC normal ranges),289.0,152.0,,,,False
+1000,INJ,"AI, logbook, original rule",289.0,152.0,,,,False
+1000,INJ,"AI, logbook",289.0,152.0,,,,False
+1000,INJ,"AI, logbook+3, original rule",289.0,152.0,252.0,252.0,37.0,False
+1000,INJ,"AI, logbook+3",289.0,152.0,252.0,252.0,37.0,False
+1004,INJ,Gauge alarms (ARC normal ranges),232.0,78.0,,,,False
+1004,INJ,"AI, logbook, original rule",232.0,78.0,,,,False
+1004,INJ,"AI, logbook",232.0,78.0,,,,False
+1004,INJ,"AI, logbook+3, original rule",232.0,78.0,157.0,157.0,75.0,False
+1004,INJ,"AI, logbook+3",232.0,78.0,157.0,157.0,75.0,False
+1010,INJ,Gauge alarms (ARC normal ranges),,114.0,,,,False
+1010,INJ,"AI, logbook, original rule",,114.0,,,,False
+1010,INJ,"AI, logbook",,114.0,,,,False
+1010,INJ,"AI, logbook+3, original rule",,114.0,,,,False
+1010,INJ,"AI, logbook+3",,114.0,,,,False
+1011,INJ,Gauge alarms (ARC normal ranges),,135.0,,,,False
+1011,INJ,"AI, logbook, original rule",,135.0,,,,False
+1011,INJ,"AI, logbook",,135.0,,,,False
+1011,INJ,"AI, logbook+3, original rule",,135.0,279.0,279.0,,False
+1011,INJ,"AI, logbook+3",,135.0,279.0,279.0,,False
+1015,INJ,Gauge alarms (ARC normal ranges),,107.0,,,,False
+1015,INJ,"AI, logbook, original rule",,107.0,,,,False
+1015,INJ,"AI, logbook",,107.0,,,,False
+1015,INJ,"AI, logbook+3, original rule",,107.0,223.0,223.0,,False
+1015,INJ,"AI, logbook+3",,107.0,223.0,223.0,,False
+1016,INJ,Gauge alarms (ARC normal ranges),240.0,146.0,22.0,158.0,82.0,True
+1016,INJ,"AI, logbook, original rule",240.0,146.0,286.0,286.0,-46.0,False
+1016,INJ,"AI, logbook",240.0,146.0,286.0,286.0,-46.0,False
+1016,INJ,"AI, logbook+3, original rule",240.0,146.0,198.0,198.0,42.0,False
+1016,INJ,"AI, logbook+3",240.0,146.0,198.0,198.0,42.0,False
+1021,TC,Gauge alarms (ARC normal ranges),,65.0,,,,False
+1021,TC,"AI, logbook, original rule",,65.0,253.0,253.0,,False
+1021,TC,"AI, logbook",,65.0,,,,False
+1021,TC,"AI, logbook+3, original rule",,65.0,232.0,232.0,,False
+1021,TC,"AI, logbook+3",,65.0,232.0,232.0,,False
+1025,TC,Gauge alarms (ARC normal ranges),,82.0,,,,False
+1025,TC,"AI, logbook, original rule",,82.0,,,,False
+1025,TC,"AI, logbook",,82.0,,,,False
+1025,TC,"AI, logbook+3, original rule",,82.0,,,,False
+1025,TC,"AI, logbook+3",,82.0,,,,False
+1030,TC,Gauge alarms (ARC normal ranges),,147.0,,,,False
+1030,TC,"AI, logbook, original rule",,147.0,243.0,243.0,,False
+1030,TC,"AI, logbook",,147.0,,,,False
+1030,TC,"AI, logbook+3, original rule",,147.0,,,,False
+1030,TC,"AI, logbook+3",,147.0,,,,False
+1035,TC,Gauge alarms (ARC normal ranges),,140.0,,,,False
+1035,TC,"AI, logbook, original rule",,140.0,,,,False
+1035,TC,"AI, logbook",,140.0,,,,False
+1035,TC,"AI, logbook+3, original rule",,140.0,,,,False
+1035,TC,"AI, logbook+3",,140.0,,,,False
+1037,TC,Gauge alarms (ARC normal ranges),285.0,139.0,,,,False
+1037,TC,"AI, logbook, original rule",285.0,139.0,156.0,156.0,129.0,False
+1037,TC,"AI, logbook",285.0,139.0,,,,False
+1037,TC,"AI, logbook+3, original rule",285.0,139.0,242.0,242.0,43.0,False
+1037,TC,"AI, logbook+3",285.0,139.0,242.0,242.0,43.0,False
+1041,TC,Gauge alarms (ARC normal ranges),210.0,122.0,207.0,207.0,3.0,False
+1041,TC,"AI, logbook, original rule",210.0,122.0,91.0,224.0,-14.0,True
+1041,TC,"AI, logbook",210.0,122.0,,,,False
+1041,TC,"AI, logbook+3, original rule",210.0,122.0,169.0,169.0,41.0,False
+1041,TC,"AI, logbook+3",210.0,122.0,169.0,169.0,41.0,False
+1044,TC,Gauge alarms (ARC normal ranges),,99.0,,,,False
+1044,TC,"AI, logbook, original rule",,99.0,,,,False
+1044,TC,"AI, logbook",,99.0,,,,False
+1044,TC,"AI, logbook+3, original rule",,99.0,211.0,211.0,,False
+1044,TC,"AI, logbook+3",,99.0,211.0,211.0,,False
+1052,TC,Gauge alarms (ARC normal ranges),265.0,98.0,,,,False
+1052,TC,"AI, logbook, original rule",265.0,98.0,276.0,276.0,-11.0,False
+1052,TC,"AI, logbook",265.0,98.0,,,,False
+1052,TC,"AI, logbook+3, original rule",265.0,98.0,216.0,216.0,49.0,False
+1052,TC,"AI, logbook+3",265.0,98.0,216.0,216.0,49.0,False
+1056,TC,Gauge alarms (ARC normal ranges),216.0,60.0,,,,False
+1056,TC,"AI, logbook, original rule",216.0,60.0,222.0,222.0,-6.0,False
+1056,TC,"AI, logbook",216.0,60.0,225.0,225.0,-9.0,False
+1056,TC,"AI, logbook+3, original rule",216.0,60.0,173.0,173.0,43.0,False
+1056,TC,"AI, logbook+3",216.0,60.0,173.0,173.0,43.0,False
+1063,TC,Gauge alarms (ARC normal ranges),201.0,112.0,,,,False
+1063,TC,"AI, logbook, original rule",201.0,112.0,275.0,275.0,-74.0,False
+1063,TC,"AI, logbook",201.0,112.0,,,,False
+1063,TC,"AI, logbook+3, original rule",201.0,112.0,163.0,163.0,38.0,False
+1063,TC,"AI, logbook+3",201.0,112.0,163.0,163.0,38.0,False
+1069,TC,Gauge alarms (ARC normal ranges),,111.0,,,,False
+1069,TC,"AI, logbook, original rule",,111.0,,,,False
+1069,TC,"AI, logbook",,111.0,,,,False
+1069,TC,"AI, logbook+3, original rule",,111.0,272.0,272.0,,False
+1069,TC,"AI, logbook+3",,111.0,272.0,272.0,,False
+1074,TC,Gauge alarms (ARC normal ranges),242.0,68.0,253.0,253.0,-11.0,False
+1074,TC,"AI, logbook, original rule",242.0,68.0,,,,False
+1074,TC,"AI, logbook",242.0,68.0,,,,False
+1074,TC,"AI, logbook+3, original rule",242.0,68.0,187.0,187.0,55.0,False
+1074,TC,"AI, logbook+3",242.0,68.0,187.0,187.0,55.0,False
+1081,TC,Gauge alarms (ARC normal ranges),,122.0,,,,False
+1081,TC,"AI, logbook, original rule",,122.0,,,,False
+1081,TC,"AI, logbook",,122.0,,,,False
+1081,TC,"AI, logbook+3, original rule",,122.0,251.0,251.0,,False
+1081,TC,"AI, logbook+3",,122.0,251.0,251.0,,False
+1083,TC,Gauge alarms (ARC normal ranges),160.0,50.0,206.0,206.0,-46.0,False
+1083,TC,"AI, logbook, original rule",160.0,50.0,45.0,99.0,61.0,True
+1083,TC,"AI, logbook",160.0,50.0,120.0,120.0,40.0,False
+1083,TC,"AI, logbook+3, original rule",160.0,50.0,131.0,131.0,29.0,False
+1083,TC,"AI, logbook+3",160.0,50.0,131.0,131.0,29.0,False
+1084,TC,Gauge alarms (ARC normal ranges),277.0,65.0,,,,False
+1084,TC,"AI, logbook, original rule",277.0,65.0,252.0,252.0,25.0,False
+1084,TC,"AI, logbook",277.0,65.0,,,,False
+1084,TC,"AI, logbook+3, original rule",277.0,65.0,178.0,178.0,99.0,False
+1084,TC,"AI, logbook+3",277.0,65.0,178.0,178.0,99.0,False
+1085,TC,Gauge alarms (ARC normal ranges),,145.0,,,,False
+1085,TC,"AI, logbook, original rule",,145.0,,,,False
+1085,TC,"AI, logbook",,145.0,,,,False
+1085,TC,"AI, logbook+3, original rule",,145.0,,,,False
+1085,TC,"AI, logbook+3",,145.0,,,,False
+1087,TC,Gauge alarms (ARC normal ranges),,112.0,,,,False
+1087,TC,"AI, logbook, original rule",,112.0,270.0,270.0,,False
+1087,TC,"AI, logbook",,112.0,,,,False
+1087,TC,"AI, logbook+3, original rule",,112.0,,,,False
+1087,TC,"AI, logbook+3",,112.0,,,,False
+1088,TC,Gauge alarms (ARC normal ranges),245.0,55.0,,,,False
+1088,TC,"AI, logbook, original rule",245.0,55.0,259.0,259.0,-14.0,False
+1088,TC,"AI, logbook",245.0,55.0,,,,False
+1088,TC,"AI, logbook+3, original rule",245.0,55.0,189.0,189.0,56.0,False
+1088,TC,"AI, logbook+3",245.0,55.0,189.0,189.0,56.0,False
+1089,TC,Gauge alarms (ARC normal ranges),,143.0,,,,False
+1089,TC,"AI, logbook, original rule",,143.0,,,,False
+1089,TC,"AI, logbook",,143.0,,,,False
+1089,TC,"AI, logbook+3, original rule",,143.0,247.0,247.0,,False
+1089,TC,"AI, logbook+3",,143.0,247.0,247.0,,False
+1098,TC,Gauge alarms (ARC normal ranges),266.0,129.0,,,,False
+1098,TC,"AI, logbook, original rule",266.0,129.0,,,,False
+1098,TC,"AI, logbook",266.0,129.0,,,,False
+1098,TC,"AI, logbook+3, original rule",266.0,129.0,225.0,225.0,41.0,False
+1098,TC,"AI, logbook+3",266.0,129.0,225.0,225.0,41.0,False
+1099,TC,Gauge alarms (ARC normal ranges),,121.0,,,,False
+1099,TC,"AI, logbook, original rule",,121.0,,,,False
+1099,TC,"AI, logbook",,121.0,,,,False
+1099,TC,"AI, logbook+3, original rule",,121.0,,,,False
+1099,TC,"AI, logbook+3",,121.0,,,,False
+1103,TC,Gauge alarms (ARC normal ranges),266.0,144.0,,,,False
+1103,TC,"AI, logbook, original rule",266.0,144.0,261.0,261.0,5.0,False
+1103,TC,"AI, logbook",266.0,144.0,273.0,273.0,-7.0,False
+1103,TC,"AI, logbook+3, original rule",266.0,144.0,237.0,237.0,29.0,False
+1103,TC,"AI, logbook+3",266.0,144.0,237.0,237.0,29.0,False
+1109,TC,Gauge alarms (ARC normal ranges),,87.0,,,,False
+1109,TC,"AI, logbook, original rule",,87.0,,,,False
+1109,TC,"AI, logbook",,87.0,,,,False
+1109,TC,"AI, logbook+3, original rule",,87.0,182.0,182.0,,False
+1109,TC,"AI, logbook+3",,87.0,182.0,182.0,,False
+1111,TC,Gauge alarms (ARC normal ranges),261.0,64.0,,,,False
+1111,TC,"AI, logbook, original rule",261.0,64.0,,,,False
+1111,TC,"AI, logbook",261.0,64.0,,,,False
+1111,TC,"AI, logbook+3, original rule",261.0,64.0,170.0,170.0,91.0,False
+1111,TC,"AI, logbook+3",261.0,64.0,170.0,170.0,91.0,False
+1114,TC,Gauge alarms (ARC normal ranges),,131.0,,,,False
+1114,TC,"AI, logbook, original rule",,131.0,290.0,290.0,,False
+1114,TC,"AI, logbook",,131.0,292.0,292.0,,False
+1114,TC,"AI, logbook+3, original rule",,131.0,249.0,249.0,,False
+1114,TC,"AI, logbook+3",,131.0,249.0,249.0,,False
+1115,TC,Gauge alarms (ARC normal ranges),,56.0,12.0,101.0,,True
+1115,TC,"AI, logbook, original rule",,56.0,104.0,104.0,,False
+1115,TC,"AI, logbook",,56.0,,,,False
+1115,TC,"AI, logbook+3, original rule",,56.0,290.0,290.0,,False
+1115,TC,"AI, logbook+3",,56.0,290.0,290.0,,False
+1117,TC,Gauge alarms (ARC normal ranges),202.0,102.0,,,,False
+1117,TC,"AI, logbook, original rule",202.0,102.0,223.0,223.0,-21.0,False
+1117,TC,"AI, logbook",202.0,102.0,237.0,237.0,-35.0,False
+1117,TC,"AI, logbook+3, original rule",202.0,102.0,179.0,179.0,23.0,False
+1117,TC,"AI, logbook+3",202.0,102.0,179.0,179.0,23.0,False
+1128,TC,Gauge alarms (ARC normal ranges),295.0,124.0,32.0,130.0,165.0,True
+1128,TC,"AI, logbook, original rule",295.0,124.0,133.0,133.0,162.0,False
+1128,TC,"AI, logbook",295.0,124.0,263.0,263.0,32.0,False
+1128,TC,"AI, logbook+3, original rule",295.0,124.0,249.0,249.0,46.0,False
+1128,TC,"AI, logbook+3",295.0,124.0,249.0,249.0,46.0,False
+1134,CAC,Gauge alarms (ARC normal ranges),185.0,64.0,,,,False
+1134,CAC,"AI, logbook, original rule",185.0,64.0,153.0,153.0,32.0,False
+1134,CAC,"AI, logbook",185.0,64.0,157.0,157.0,28.0,False
+1134,CAC,"AI, logbook+3, original rule",185.0,64.0,153.0,153.0,32.0,False
+1134,CAC,"AI, logbook+3",185.0,64.0,153.0,153.0,32.0,False
+1141,CAC,Gauge alarms (ARC normal ranges),,147.0,,,,False
+1141,CAC,"AI, logbook, original rule",,147.0,295.0,295.0,,False
+1141,CAC,"AI, logbook",,147.0,295.0,295.0,,False
+1141,CAC,"AI, logbook+3, original rule",,147.0,284.0,284.0,,False
+1141,CAC,"AI, logbook+3",,147.0,284.0,284.0,,False
+1142,CAC,Gauge alarms (ARC normal ranges),277.0,136.0,82.0,,,True
+1142,CAC,"AI, logbook, original rule",277.0,136.0,203.0,203.0,74.0,False
+1142,CAC,"AI, logbook",277.0,136.0,208.0,208.0,69.0,False
+1142,CAC,"AI, logbook+3, original rule",277.0,136.0,209.0,209.0,68.0,False
+1142,CAC,"AI, logbook+3",277.0,136.0,209.0,209.0,68.0,False
+1146,CAC,Gauge alarms (ARC normal ranges),,88.0,,,,False
+1146,CAC,"AI, logbook, original rule",,88.0,,,,False
+1146,CAC,"AI, logbook",,88.0,,,,False
+1146,CAC,"AI, logbook+3, original rule",,88.0,,,,False
+1146,CAC,"AI, logbook+3",,88.0,,,,False
+1147,CAC,Gauge alarms (ARC normal ranges),,119.0,,,,False
+1147,CAC,"AI, logbook, original rule",,119.0,,,,False
+1147,CAC,"AI, logbook",,119.0,,,,False
+1147,CAC,"AI, logbook+3, original rule",,119.0,,,,False
+1147,CAC,"AI, logbook+3",,119.0,,,,False
+1148,CAC,Gauge alarms (ARC normal ranges),214.0,54.0,,,,False
+1148,CAC,"AI, logbook, original rule",214.0,54.0,173.0,173.0,41.0,False
+1148,CAC,"AI, logbook",214.0,54.0,176.0,176.0,38.0,False
+1148,CAC,"AI, logbook+3, original rule",214.0,54.0,169.0,169.0,45.0,False
+1148,CAC,"AI, logbook+3",214.0,54.0,169.0,169.0,45.0,False
+1151,CAC,Gauge alarms (ARC normal ranges),,149.0,,,,False
+1151,CAC,"AI, logbook, original rule",,149.0,274.0,274.0,,False
+1151,CAC,"AI, logbook",,149.0,274.0,274.0,,False
+1151,CAC,"AI, logbook+3, original rule",,149.0,274.0,274.0,,False
+1151,CAC,"AI, logbook+3",,149.0,274.0,274.0,,False
+1153,CAC,Gauge alarms (ARC normal ranges),259.0,111.0,,,,False
+1153,CAC,"AI, logbook, original rule",259.0,111.0,221.0,221.0,38.0,False
+1153,CAC,"AI, logbook",259.0,111.0,221.0,221.0,38.0,False
+1153,CAC,"AI, logbook+3, original rule",259.0,111.0,211.0,211.0,48.0,False
+1153,CAC,"AI, logbook+3",259.0,111.0,211.0,211.0,48.0,False
+1156,CAC,Gauge alarms (ARC normal ranges),,138.0,,,,False
+1156,CAC,"AI, logbook, original rule",,138.0,106.0,165.0,,True
+1156,CAC,"AI, logbook",,138.0,106.0,200.0,,True
+1156,CAC,"AI, logbook+3, original rule",,138.0,233.0,233.0,,False
+1156,CAC,"AI, logbook+3",,138.0,233.0,233.0,,False
+1162,CAC,Gauge alarms (ARC normal ranges),217.0,61.0,,,,False
+1162,CAC,"AI, logbook, original rule",217.0,61.0,173.0,173.0,44.0,False
+1162,CAC,"AI, logbook",217.0,61.0,173.0,173.0,44.0,False
+1162,CAC,"AI, logbook+3, original rule",217.0,61.0,171.0,171.0,46.0,False
+1162,CAC,"AI, logbook+3",217.0,61.0,171.0,171.0,46.0,False
+1164,CAC,Gauge alarms (ARC normal ranges),,150.0,,,,False
+1164,CAC,"AI, logbook, original rule",,150.0,277.0,277.0,,False
+1164,CAC,"AI, logbook",,150.0,278.0,278.0,,False
+1164,CAC,"AI, logbook+3, original rule",,150.0,278.0,278.0,,False
+1164,CAC,"AI, logbook+3",,150.0,278.0,278.0,,False
+1165,CAC,Gauge alarms (ARC normal ranges),291.0,141.0,,,,False
+1165,CAC,"AI, logbook, original rule",291.0,141.0,218.0,218.0,73.0,False
+1165,CAC,"AI, logbook",291.0,141.0,218.0,218.0,73.0,False
+1165,CAC,"AI, logbook+3, original rule",291.0,141.0,218.0,218.0,73.0,False
+1165,CAC,"AI, logbook+3",291.0,141.0,218.0,218.0,73.0,False
+1174,CAC,Gauge alarms (ARC normal ranges),260.0,63.0,,,,False
+1174,CAC,"AI, logbook, original rule",260.0,63.0,168.0,168.0,92.0,False
+1174,CAC,"AI, logbook",260.0,63.0,168.0,168.0,92.0,False
+1174,CAC,"AI, logbook+3, original rule",260.0,63.0,170.0,170.0,90.0,False
+1174,CAC,"AI, logbook+3",260.0,63.0,170.0,170.0,90.0,False
+1178,CAC,Gauge alarms (ARC normal ranges),,98.0,,,,False
+1178,CAC,"AI, logbook, original rule",,98.0,107.0,107.0,,False
+1178,CAC,"AI, logbook",,98.0,126.0,126.0,,False
+1178,CAC,"AI, logbook+3, original rule",,98.0,272.0,272.0,,False
+1178,CAC,"AI, logbook+3",,98.0,272.0,272.0,,False
+1179,CAC,Gauge alarms (ARC normal ranges),,117.0,,,,False
+1179,CAC,"AI, logbook, original rule",,117.0,50.0,119.0,,True
+1179,CAC,"AI, logbook",,117.0,50.0,121.0,,True
+1179,CAC,"AI, logbook+3, original rule",,117.0,261.0,261.0,,False
+1179,CAC,"AI, logbook+3",,117.0,261.0,261.0,,False
+1185,CAC,Gauge alarms (ARC normal ranges),201.0,95.0,,,,False
+1185,CAC,"AI, logbook, original rule",201.0,95.0,173.0,173.0,28.0,False
+1185,CAC,"AI, logbook",201.0,95.0,173.0,173.0,28.0,False
+1185,CAC,"AI, logbook+3, original rule",201.0,95.0,172.0,172.0,29.0,False
+1185,CAC,"AI, logbook+3",201.0,95.0,172.0,172.0,29.0,False
+1186,CAC,Gauge alarms (ARC normal ranges),172.0,89.0,,,,False
+1186,CAC,"AI, logbook, original rule",172.0,89.0,135.0,135.0,37.0,False
+1186,CAC,"AI, logbook",172.0,89.0,135.0,135.0,37.0,False
+1186,CAC,"AI, logbook+3, original rule",172.0,89.0,135.0,135.0,37.0,False
+1186,CAC,"AI, logbook+3",172.0,89.0,135.0,135.0,37.0,False
+1193,CAC,Gauge alarms (ARC normal ranges),240.0,126.0,,,,False
+1193,CAC,"AI, logbook, original rule",240.0,126.0,186.0,186.0,54.0,False
+1193,CAC,"AI, logbook",240.0,126.0,189.0,189.0,51.0,False
+1193,CAC,"AI, logbook+3, original rule",240.0,126.0,189.0,189.0,51.0,False
+1193,CAC,"AI, logbook+3",240.0,126.0,189.0,189.0,51.0,False
+1201,CAC,Gauge alarms (ARC normal ranges),,89.0,,,,False
+1201,CAC,"AI, logbook, original rule",,89.0,230.0,230.0,,False
+1201,CAC,"AI, logbook",,89.0,230.0,230.0,,False
+1201,CAC,"AI, logbook+3, original rule",,89.0,232.0,232.0,,False
+1201,CAC,"AI, logbook+3",,89.0,232.0,232.0,,False
+1203,CAC,Gauge alarms (ARC normal ranges),,55.0,,,,False
+1203,CAC,"AI, logbook, original rule",,55.0,250.0,250.0,,False
+1203,CAC,"AI, logbook",,55.0,253.0,253.0,,False
+1203,CAC,"AI, logbook+3, original rule",,55.0,250.0,250.0,,False
+1203,CAC,"AI, logbook+3",,55.0,250.0,250.0,,False
+1204,CAC,Gauge alarms (ARC normal ranges),,145.0,,,,False
+1204,CAC,"AI, logbook, original rule",,145.0,,,,False
+1204,CAC,"AI, logbook",,145.0,,,,False
+1204,CAC,"AI, logbook+3, original rule",,145.0,,,,False
+1204,CAC,"AI, logbook+3",,145.0,,,,False
+1214,CAC,Gauge alarms (ARC normal ranges),252.0,107.0,,,,False
+1214,CAC,"AI, logbook, original rule",252.0,107.0,207.0,207.0,45.0,False
+1214,CAC,"AI, logbook",252.0,107.0,207.0,207.0,45.0,False
+1214,CAC,"AI, logbook+3, original rule",252.0,107.0,213.0,213.0,39.0,False
+1214,CAC,"AI, logbook+3",252.0,107.0,213.0,213.0,39.0,False
+1220,CAC,Gauge alarms (ARC normal ranges),,47.0,,,,False
+1220,CAC,"AI, logbook, original rule",,47.0,178.0,178.0,,False
+1220,CAC,"AI, logbook",,47.0,178.0,178.0,,False
+1220,CAC,"AI, logbook+3, original rule",,47.0,179.0,179.0,,False
+1220,CAC,"AI, logbook+3",,47.0,179.0,179.0,,False
+1223,CAC,Gauge alarms (ARC normal ranges),,130.0,4.0,163.0,,True
+1223,CAC,"AI, logbook, original rule",,130.0,225.0,225.0,,False
+1223,CAC,"AI, logbook",,130.0,225.0,225.0,,False
+1223,CAC,"AI, logbook+3, original rule",,130.0,221.0,221.0,,False
+1223,CAC,"AI, logbook+3",,130.0,221.0,221.0,,False
+1224,CAC,Gauge alarms (ARC normal ranges),,131.0,,,,False
+1224,CAC,"AI, logbook, original rule",,131.0,224.0,224.0,,False
+1224,CAC,"AI, logbook",,131.0,224.0,224.0,,False
+1224,CAC,"AI, logbook+3, original rule",,131.0,243.0,243.0,,False
+1224,CAC,"AI, logbook+3",,131.0,243.0,243.0,,False
+1226,CAC,Gauge alarms (ARC normal ranges),,136.0,,,,False
+1226,CAC,"AI, logbook, original rule",,136.0,241.0,241.0,,False
+1226,CAC,"AI, logbook",,136.0,263.0,263.0,,False
+1226,CAC,"AI, logbook+3, original rule",,136.0,244.0,244.0,,False
+1226,CAC,"AI, logbook+3",,136.0,244.0,244.0,,False
+1236,CAC,Gauge alarms (ARC normal ranges),299.0,103.0,,,,False
+1236,CAC,"AI, logbook, original rule",299.0,103.0,200.0,200.0,99.0,False
+1236,CAC,"AI, logbook",299.0,103.0,206.0,206.0,93.0,False
+1236,CAC,"AI, logbook+3, original rule",299.0,103.0,201.0,201.0,98.0,False
+1236,CAC,"AI, logbook+3",299.0,103.0,201.0,201.0,98.0,False
+1237,CAC,Gauge alarms (ARC normal ranges),,90.0,,,,False
+1237,CAC,"AI, logbook, original rule",,90.0,205.0,205.0,,False
+1237,CAC,"AI, logbook",,90.0,234.0,234.0,,False
+1237,CAC,"AI, logbook+3, original rule",,90.0,216.0,216.0,,False
+1237,CAC,"AI, logbook+3",,90.0,216.0,216.0,,False
+1242,COOL,Gauge alarms (ARC normal ranges),180.0,90.0,141.0,141.0,39.0,False
+1242,COOL,"AI, logbook, original rule",180.0,90.0,146.0,146.0,34.0,False
+1242,COOL,"AI, logbook",180.0,90.0,147.0,147.0,33.0,False
+1242,COOL,"AI, logbook+3, original rule",180.0,90.0,146.0,146.0,34.0,False
+1242,COOL,"AI, logbook+3",180.0,90.0,146.0,146.0,34.0,False
+1245,COOL,Gauge alarms (ARC normal ranges),,152.0,276.0,276.0,,False
+1245,COOL,"AI, logbook, original rule",,152.0,,,,False
+1245,COOL,"AI, logbook",,152.0,,,,False
+1245,COOL,"AI, logbook+3, original rule",,152.0,,,,False
+1245,COOL,"AI, logbook+3",,152.0,,,,False
+1246,COOL,Gauge alarms (ARC normal ranges),189.0,76.0,156.0,156.0,33.0,False
+1246,COOL,"AI, logbook, original rule",189.0,76.0,162.0,162.0,27.0,False
+1246,COOL,"AI, logbook",189.0,76.0,162.0,162.0,27.0,False
+1246,COOL,"AI, logbook+3, original rule",189.0,76.0,162.0,162.0,27.0,False
+1246,COOL,"AI, logbook+3",189.0,76.0,162.0,162.0,27.0,False
+1249,COOL,Gauge alarms (ARC normal ranges),247.0,87.0,175.0,175.0,72.0,False
+1249,COOL,"AI, logbook, original rule",247.0,87.0,63.0,156.0,91.0,True
+1249,COOL,"AI, logbook",247.0,87.0,159.0,159.0,88.0,False
+1249,COOL,"AI, logbook+3, original rule",247.0,87.0,157.0,157.0,90.0,False
+1249,COOL,"AI, logbook+3",247.0,87.0,157.0,157.0,90.0,False
+1256,COOL,Gauge alarms (ARC normal ranges),,134.0,274.0,274.0,,False
+1256,COOL,"AI, logbook, original rule",,134.0,252.0,252.0,,False
+1256,COOL,"AI, logbook",,134.0,258.0,258.0,,False
+1256,COOL,"AI, logbook+3, original rule",,134.0,258.0,258.0,,False
+1256,COOL,"AI, logbook+3",,134.0,258.0,258.0,,False
+1259,COOL,Gauge alarms (ARC normal ranges),,126.0,220.0,220.0,,False
+1259,COOL,"AI, logbook, original rule",,126.0,169.0,169.0,,False
+1259,COOL,"AI, logbook",,126.0,229.0,229.0,,False
+1259,COOL,"AI, logbook+3, original rule",,126.0,222.0,222.0,,False
+1259,COOL,"AI, logbook+3",,126.0,222.0,222.0,,False
+1265,COOL,Gauge alarms (ARC normal ranges),253.0,114.0,3.0,123.0,130.0,True
+1265,COOL,"AI, logbook, original rule",253.0,114.0,172.0,172.0,81.0,False
+1265,COOL,"AI, logbook",253.0,114.0,202.0,202.0,51.0,False
+1265,COOL,"AI, logbook+3, original rule",253.0,114.0,221.0,221.0,32.0,False
+1265,COOL,"AI, logbook+3",253.0,114.0,221.0,221.0,32.0,False
+1268,COOL,Gauge alarms (ARC normal ranges),,138.0,,,,False
+1268,COOL,"AI, logbook, original rule",,138.0,282.0,282.0,,False
+1268,COOL,"AI, logbook",,138.0,,,,False
+1268,COOL,"AI, logbook+3, original rule",,138.0,273.0,273.0,,False
+1268,COOL,"AI, logbook+3",,138.0,273.0,273.0,,False
+1273,COOL,Gauge alarms (ARC normal ranges),269.0,137.0,219.0,219.0,50.0,False
+1273,COOL,"AI, logbook, original rule",269.0,137.0,237.0,237.0,32.0,False
+1273,COOL,"AI, logbook",269.0,137.0,238.0,238.0,31.0,False
+1273,COOL,"AI, logbook+3, original rule",269.0,137.0,237.0,237.0,32.0,False
+1273,COOL,"AI, logbook+3",269.0,137.0,237.0,237.0,32.0,False
+1277,COOL,Gauge alarms (ARC normal ranges),222.0,136.0,163.0,163.0,59.0,False
+1277,COOL,"AI, logbook, original rule",222.0,136.0,186.0,186.0,36.0,False
+1277,COOL,"AI, logbook",222.0,136.0,186.0,186.0,36.0,False
+1277,COOL,"AI, logbook+3, original rule",222.0,136.0,186.0,186.0,36.0,False
+1277,COOL,"AI, logbook+3",222.0,136.0,186.0,186.0,36.0,False
+1280,COOL,Gauge alarms (ARC normal ranges),,154.0,279.0,279.0,,False
+1280,COOL,"AI, logbook, original rule",,154.0,271.0,271.0,,False
+1280,COOL,"AI, logbook",,154.0,279.0,279.0,,False
+1280,COOL,"AI, logbook+3, original rule",,154.0,254.0,254.0,,False
+1280,COOL,"AI, logbook+3",,154.0,254.0,254.0,,False
+1288,COOL,Gauge alarms (ARC normal ranges),,133.0,70.0,184.0,,True
+1288,COOL,"AI, logbook, original rule",,133.0,199.0,199.0,,False
+1288,COOL,"AI, logbook",,133.0,260.0,260.0,,False
+1288,COOL,"AI, logbook+3, original rule",,133.0,192.0,192.0,,False
+1288,COOL,"AI, logbook+3",,133.0,192.0,192.0,,False
+1290,COOL,Gauge alarms (ARC normal ranges),,66.0,258.0,258.0,,False
+1290,COOL,"AI, logbook, original rule",,66.0,195.0,195.0,,False
+1290,COOL,"AI, logbook",,66.0,204.0,204.0,,False
+1290,COOL,"AI, logbook+3, original rule",,66.0,206.0,206.0,,False
+1290,COOL,"AI, logbook+3",,66.0,206.0,206.0,,False
+1297,COOL,Gauge alarms (ARC normal ranges),280.0,145.0,11.0,148.0,132.0,True
+1297,COOL,"AI, logbook, original rule",280.0,145.0,246.0,246.0,34.0,False
+1297,COOL,"AI, logbook",280.0,145.0,248.0,248.0,32.0,False
+1297,COOL,"AI, logbook+3, original rule",280.0,145.0,246.0,246.0,34.0,False
+1297,COOL,"AI, logbook+3",280.0,145.0,246.0,246.0,34.0,False
+1300,COOL,Gauge alarms (ARC normal ranges),209.0,88.0,159.0,159.0,50.0,False
+1300,COOL,"AI, logbook, original rule",209.0,88.0,157.0,157.0,52.0,False
+1300,COOL,"AI, logbook",209.0,88.0,179.0,179.0,30.0,False
+1300,COOL,"AI, logbook+3, original rule",209.0,88.0,157.0,157.0,52.0,False
+1300,COOL,"AI, logbook+3",209.0,88.0,157.0,157.0,52.0,False
+1303,COOL,Gauge alarms (ARC normal ranges),,154.0,266.0,266.0,,False
+1303,COOL,"AI, logbook, original rule",,154.0,297.0,297.0,,False
+1303,COOL,"AI, logbook",,154.0,298.0,298.0,,False
+1303,COOL,"AI, logbook+3, original rule",,154.0,297.0,297.0,,False
+1303,COOL,"AI, logbook+3",,154.0,297.0,297.0,,False
+1307,COOL,Gauge alarms (ARC normal ranges),,99.0,206.0,206.0,,False
+1307,COOL,"AI, logbook, original rule",,99.0,296.0,296.0,,False
+1307,COOL,"AI, logbook",,99.0,,,,False
+1307,COOL,"AI, logbook+3, original rule",,99.0,,,,False
+1307,COOL,"AI, logbook+3",,99.0,,,,False
+1308,COOL,Gauge alarms (ARC normal ranges),186.0,62.0,122.0,122.0,64.0,False
+1308,COOL,"AI, logbook, original rule",186.0,62.0,96.0,96.0,90.0,False
+1308,COOL,"AI, logbook",186.0,62.0,126.0,126.0,60.0,False
+1308,COOL,"AI, logbook+3, original rule",186.0,62.0,125.0,125.0,61.0,False
+1308,COOL,"AI, logbook+3",186.0,62.0,125.0,125.0,61.0,False
+1310,COOL,Gauge alarms (ARC normal ranges),254.0,129.0,214.0,214.0,40.0,False
+1310,COOL,"AI, logbook, original rule",254.0,129.0,198.0,198.0,56.0,False
+1310,COOL,"AI, logbook",254.0,129.0,224.0,224.0,30.0,False
+1310,COOL,"AI, logbook+3, original rule",254.0,129.0,225.0,225.0,29.0,False
+1310,COOL,"AI, logbook+3",254.0,129.0,225.0,225.0,29.0,False
+1311,COOL,Gauge alarms (ARC normal ranges),218.0,65.0,131.0,131.0,87.0,False
+1311,COOL,"AI, logbook, original rule",218.0,65.0,100.0,100.0,118.0,False
+1311,COOL,"AI, logbook",218.0,65.0,101.0,101.0,117.0,False
+1311,COOL,"AI, logbook+3, original rule",218.0,65.0,142.0,142.0,76.0,False
+1311,COOL,"AI, logbook+3",218.0,65.0,142.0,142.0,76.0,False
+1312,COOL,Gauge alarms (ARC normal ranges),,114.0,232.0,232.0,,False
+1312,COOL,"AI, logbook, original rule",,114.0,279.0,279.0,,False
+1312,COOL,"AI, logbook",,114.0,,,,False
+1312,COOL,"AI, logbook+3, original rule",,114.0,279.0,279.0,,False
+1312,COOL,"AI, logbook+3",,114.0,279.0,279.0,,False
+1318,COOL,Gauge alarms (ARC normal ranges),,123.0,265.0,265.0,,False
+1318,COOL,"AI, logbook, original rule",,123.0,270.0,270.0,,False
+1318,COOL,"AI, logbook",,123.0,275.0,275.0,,False
+1318,COOL,"AI, logbook+3, original rule",,123.0,270.0,270.0,,False
+1318,COOL,"AI, logbook+3",,123.0,270.0,270.0,,False
+1322,COOL,Gauge alarms (ARC normal ranges),,78.0,138.0,138.0,,False
+1322,COOL,"AI, logbook, original rule",,78.0,49.0,119.0,,True
+1322,COOL,"AI, logbook",,78.0,128.0,128.0,,False
+1322,COOL,"AI, logbook+3, original rule",,78.0,193.0,193.0,,False
+1322,COOL,"AI, logbook+3",,78.0,193.0,193.0,,False
+1323,COOL,Gauge alarms (ARC normal ranges),291.0,147.0,191.0,191.0,100.0,False
+1323,COOL,"AI, logbook, original rule",291.0,147.0,178.0,178.0,113.0,False
+1323,COOL,"AI, logbook",291.0,147.0,222.0,222.0,69.0,False
+1323,COOL,"AI, logbook+3, original rule",291.0,147.0,181.0,181.0,110.0,False
+1323,COOL,"AI, logbook+3",291.0,147.0,181.0,181.0,110.0,False
+1324,COOL,Gauge alarms (ARC normal ranges),214.0,80.0,170.0,170.0,44.0,False
+1324,COOL,"AI, logbook, original rule",214.0,80.0,92.0,92.0,122.0,False
+1324,COOL,"AI, logbook",214.0,80.0,132.0,132.0,82.0,False
+1324,COOL,"AI, logbook+3, original rule",214.0,80.0,172.0,172.0,42.0,False
+1324,COOL,"AI, logbook+3",214.0,80.0,172.0,172.0,42.0,False
+1328,COOL,Gauge alarms (ARC normal ranges),207.0,74.0,104.0,104.0,103.0,False
+1328,COOL,"AI, logbook, original rule",207.0,74.0,109.0,109.0,98.0,False
+1328,COOL,"AI, logbook",207.0,74.0,111.0,111.0,96.0,False
+1328,COOL,"AI, logbook+3, original rule",207.0,74.0,108.0,108.0,99.0,False
+1328,COOL,"AI, logbook+3",207.0,74.0,108.0,108.0,99.0,False
+1338,COOL,Gauge alarms (ARC normal ranges),,128.0,160.0,160.0,,False
+1338,COOL,"AI, logbook, original rule",,128.0,29.0,133.0,,True
+1338,COOL,"AI, logbook",,128.0,176.0,176.0,,False
+1338,COOL,"AI, logbook+3, original rule",,128.0,176.0,176.0,,False
+1338,COOL,"AI, logbook+3",,128.0,176.0,176.0,,False
+1339,COOL,Gauge alarms (ARC normal ranges),268.0,140.0,193.0,193.0,75.0,False
+1339,COOL,"AI, logbook, original rule",268.0,140.0,79.0,162.0,106.0,True
+1339,COOL,"AI, logbook",268.0,140.0,208.0,208.0,60.0,False
+1339,COOL,"AI, logbook+3, original rule",268.0,140.0,83.0,162.0,106.0,True
+1339,COOL,"AI, logbook+3",268.0,140.0,83.0,162.0,106.0,True
+1351,OILC,Gauge alarms (ARC normal ranges),205.0,61.0,236.0,236.0,-31.0,False
+1351,OILC,"AI, logbook, original rule",205.0,61.0,178.0,178.0,27.0,False
+1351,OILC,"AI, logbook",205.0,61.0,184.0,184.0,21.0,False
+1351,OILC,"AI, logbook+3, original rule",205.0,61.0,179.0,179.0,26.0,False
+1351,OILC,"AI, logbook+3",205.0,61.0,179.0,179.0,26.0,False
+1353,OILC,Gauge alarms (ARC normal ranges),,147.0,,,,False
+1353,OILC,"AI, logbook, original rule",,147.0,,,,False
+1353,OILC,"AI, logbook",,147.0,,,,False
+1353,OILC,"AI, logbook+3, original rule",,147.0,,,,False
+1353,OILC,"AI, logbook+3",,147.0,,,,False
+1359,OILC,Gauge alarms (ARC normal ranges),,55.0,,,,False
+1359,OILC,"AI, logbook, original rule",,55.0,158.0,158.0,,False
+1359,OILC,"AI, logbook",,55.0,160.0,160.0,,False
+1359,OILC,"AI, logbook+3, original rule",,55.0,217.0,217.0,,False
+1359,OILC,"AI, logbook+3",,55.0,217.0,217.0,,False
+1360,OILC,Gauge alarms (ARC normal ranges),170.0,63.0,140.0,140.0,30.0,False
+1360,OILC,"AI, logbook, original rule",170.0,63.0,148.0,148.0,22.0,False
+1360,OILC,"AI, logbook",170.0,63.0,148.0,148.0,22.0,False
+1360,OILC,"AI, logbook+3, original rule",170.0,63.0,145.0,145.0,25.0,False
+1360,OILC,"AI, logbook+3",170.0,63.0,145.0,145.0,25.0,False
+1361,OILC,Gauge alarms (ARC normal ranges),,54.0,,,,False
+1361,OILC,"AI, logbook, original rule",,54.0,227.0,227.0,,False
+1361,OILC,"AI, logbook",,54.0,265.0,265.0,,False
+1361,OILC,"AI, logbook+3, original rule",,54.0,223.0,223.0,,False
+1361,OILC,"AI, logbook+3",,54.0,223.0,223.0,,False
+1365,OILC,Gauge alarms (ARC normal ranges),,129.0,,,,False
+1365,OILC,"AI, logbook, original rule",,129.0,,,,False
+1365,OILC,"AI, logbook",,129.0,,,,False
+1365,OILC,"AI, logbook+3, original rule",,129.0,,,,False
+1365,OILC,"AI, logbook+3",,129.0,,,,False
+1374,OILC,Gauge alarms (ARC normal ranges),,105.0,,,,False
+1374,OILC,"AI, logbook, original rule",,105.0,254.0,254.0,,False
+1374,OILC,"AI, logbook",,105.0,256.0,256.0,,False
+1374,OILC,"AI, logbook+3, original rule",,105.0,254.0,254.0,,False
+1374,OILC,"AI, logbook+3",,105.0,254.0,254.0,,False
+1375,OILC,Gauge alarms (ARC normal ranges),293.0,63.0,232.0,232.0,61.0,False
+1375,OILC,"AI, logbook, original rule",293.0,63.0,180.0,180.0,113.0,False
+1375,OILC,"AI, logbook",293.0,63.0,188.0,188.0,105.0,False
+1375,OILC,"AI, logbook+3, original rule",293.0,63.0,181.0,181.0,112.0,False
+1375,OILC,"AI, logbook+3",293.0,63.0,181.0,181.0,112.0,False
+1379,OILC,Gauge alarms (ARC normal ranges),,146.0,258.0,258.0,,False
+1379,OILC,"AI, logbook, original rule",,146.0,260.0,260.0,,False
+1379,OILC,"AI, logbook",,146.0,260.0,260.0,,False
+1379,OILC,"AI, logbook+3, original rule",,146.0,259.0,259.0,,False
+1379,OILC,"AI, logbook+3",,146.0,259.0,259.0,,False
+1385,OILC,Gauge alarms (ARC normal ranges),297.0,126.0,289.0,289.0,8.0,False
+1385,OILC,"AI, logbook, original rule",297.0,126.0,239.0,239.0,58.0,False
+1385,OILC,"AI, logbook",297.0,126.0,243.0,243.0,54.0,False
+1385,OILC,"AI, logbook+3, original rule",297.0,126.0,243.0,243.0,54.0,False
+1385,OILC,"AI, logbook+3",297.0,126.0,243.0,243.0,54.0,False
+1388,OILC,Gauge alarms (ARC normal ranges),,115.0,,,,False
+1388,OILC,"AI, logbook, original rule",,115.0,71.0,,,True
+1388,OILC,"AI, logbook",,115.0,,,,False
+1388,OILC,"AI, logbook+3, original rule",,115.0,,,,False
+1388,OILC,"AI, logbook+3",,115.0,,,,False
+1392,OILC,Gauge alarms (ARC normal ranges),,157.0,88.0,,,True
+1392,OILC,"AI, logbook, original rule",,157.0,53.0,277.0,,True
+1392,OILC,"AI, logbook",,157.0,,,,False
+1392,OILC,"AI, logbook+3, original rule",,157.0,,,,False
+1392,OILC,"AI, logbook+3",,157.0,,,,False
+1397,OILC,Gauge alarms (ARC normal ranges),283.0,89.0,,,,False
+1397,OILC,"AI, logbook, original rule",283.0,89.0,90.0,91.0,192.0,False
+1397,OILC,"AI, logbook",283.0,89.0,209.0,209.0,74.0,False
+1397,OILC,"AI, logbook+3, original rule",283.0,89.0,214.0,214.0,69.0,False
+1397,OILC,"AI, logbook+3",283.0,89.0,214.0,214.0,69.0,False
+1398,OILC,Gauge alarms (ARC normal ranges),199.0,103.0,204.0,204.0,-5.0,False
+1398,OILC,"AI, logbook, original rule",199.0,103.0,202.0,202.0,-3.0,False
+1398,OILC,"AI, logbook",199.0,103.0,206.0,206.0,-7.0,False
+1398,OILC,"AI, logbook+3, original rule",199.0,103.0,202.0,202.0,-3.0,False
+1398,OILC,"AI, logbook+3",199.0,103.0,202.0,202.0,-3.0,False
+1406,OILC,Gauge alarms (ARC normal ranges),227.0,95.0,279.0,279.0,-52.0,False
+1406,OILC,"AI, logbook, original rule",227.0,95.0,178.0,178.0,49.0,False
+1406,OILC,"AI, logbook",227.0,95.0,178.0,178.0,49.0,False
+1406,OILC,"AI, logbook+3, original rule",227.0,95.0,174.0,174.0,53.0,False
+1406,OILC,"AI, logbook+3",227.0,95.0,174.0,174.0,53.0,False
+1410,OILC,Gauge alarms (ARC normal ranges),,110.0,,,,False
+1410,OILC,"AI, logbook, original rule",,110.0,75.0,127.0,,True
+1410,OILC,"AI, logbook",,110.0,80.0,138.0,,True
+1410,OILC,"AI, logbook+3, original rule",,110.0,251.0,251.0,,False
+1410,OILC,"AI, logbook+3",,110.0,251.0,251.0,,False
+1412,OILC,Gauge alarms (ARC normal ranges),245.0,104.0,36.0,186.0,59.0,True
+1412,OILC,"AI, logbook, original rule",245.0,104.0,161.0,161.0,84.0,False
+1412,OILC,"AI, logbook",245.0,104.0,173.0,173.0,72.0,False
+1412,OILC,"AI, logbook+3, original rule",245.0,104.0,163.0,163.0,82.0,False
+1412,OILC,"AI, logbook+3",245.0,104.0,163.0,163.0,82.0,False
+1413,OILC,Gauge alarms (ARC normal ranges),233.0,100.0,212.0,212.0,21.0,False
+1413,OILC,"AI, logbook, original rule",233.0,100.0,185.0,185.0,48.0,False
+1413,OILC,"AI, logbook",233.0,100.0,187.0,187.0,46.0,False
+1413,OILC,"AI, logbook+3, original rule",233.0,100.0,185.0,185.0,48.0,False
+1413,OILC,"AI, logbook+3",233.0,100.0,185.0,185.0,48.0,False
+1416,OILC,Gauge alarms (ARC normal ranges),,136.0,,,,False
+1416,OILC,"AI, logbook, original rule",,136.0,259.0,259.0,,False
+1416,OILC,"AI, logbook",,136.0,,,,False
+1416,OILC,"AI, logbook+3, original rule",,136.0,255.0,255.0,,False
+1416,OILC,"AI, logbook+3",,136.0,255.0,255.0,,False
+1420,OILC,Gauge alarms (ARC normal ranges),220.0,52.0,148.0,148.0,72.0,False
+1420,OILC,"AI, logbook, original rule",220.0,52.0,156.0,156.0,64.0,False
+1420,OILC,"AI, logbook",220.0,52.0,176.0,176.0,44.0,False
+1420,OILC,"AI, logbook+3, original rule",220.0,52.0,158.0,158.0,62.0,False
+1420,OILC,"AI, logbook+3",220.0,52.0,158.0,158.0,62.0,False
+1421,OILC,Gauge alarms (ARC normal ranges),187.0,85.0,201.0,201.0,-14.0,False
+1421,OILC,"AI, logbook, original rule",187.0,85.0,201.0,201.0,-14.0,False
+1421,OILC,"AI, logbook",187.0,85.0,206.0,206.0,-19.0,False
+1421,OILC,"AI, logbook+3, original rule",187.0,85.0,198.0,198.0,-11.0,False
+1421,OILC,"AI, logbook+3",187.0,85.0,198.0,198.0,-11.0,False
+1424,OILC,Gauge alarms (ARC normal ranges),,128.0,297.0,297.0,,False
+1424,OILC,"AI, logbook, original rule",,128.0,251.0,251.0,,False
+1424,OILC,"AI, logbook",,128.0,256.0,256.0,,False
+1424,OILC,"AI, logbook+3, original rule",,128.0,251.0,251.0,,False
+1424,OILC,"AI, logbook+3",,128.0,251.0,251.0,,False
+1427,OILC,Gauge alarms (ARC normal ranges),198.0,99.0,209.0,209.0,-11.0,False
+1427,OILC,"AI, logbook, original rule",198.0,99.0,149.0,149.0,49.0,False
+1427,OILC,"AI, logbook",198.0,99.0,157.0,157.0,41.0,False
+1427,OILC,"AI, logbook+3, original rule",198.0,99.0,147.0,147.0,51.0,False
+1427,OILC,"AI, logbook+3",198.0,99.0,147.0,147.0,51.0,False
+1428,OILC,Gauge alarms (ARC normal ranges),158.0,54.0,173.0,173.0,-15.0,False
+1428,OILC,"AI, logbook, original rule",158.0,54.0,145.0,145.0,13.0,False
+1428,OILC,"AI, logbook",158.0,54.0,145.0,145.0,13.0,False
+1428,OILC,"AI, logbook+3, original rule",158.0,54.0,143.0,143.0,15.0,False
+1428,OILC,"AI, logbook+3",158.0,54.0,143.0,143.0,15.0,False
+1436,OILC,Gauge alarms (ARC normal ranges),271.0,150.0,280.0,280.0,-9.0,False
+1436,OILC,"AI, logbook, original rule",271.0,150.0,260.0,260.0,11.0,False
+1436,OILC,"AI, logbook",271.0,150.0,262.0,262.0,9.0,False
+1436,OILC,"AI, logbook+3, original rule",271.0,150.0,260.0,260.0,11.0,False
+1436,OILC,"AI, logbook+3",271.0,150.0,260.0,260.0,11.0,False
+1442,OILC,Gauge alarms (ARC normal ranges),,54.0,264.0,264.0,,False
+1442,OILC,"AI, logbook, original rule",,54.0,159.0,159.0,,False
+1442,OILC,"AI, logbook",,54.0,204.0,204.0,,False
+1442,OILC,"AI, logbook+3, original rule",,54.0,208.0,208.0,,False
+1442,OILC,"AI, logbook+3",,54.0,208.0,208.0,,False
+1449,OILC,Gauge alarms (ARC normal ranges),286.0,87.0,197.0,197.0,89.0,False
+1449,OILC,"AI, logbook, original rule",286.0,87.0,180.0,180.0,106.0,False
+1449,OILC,"AI, logbook",286.0,87.0,186.0,186.0,100.0,False
+1449,OILC,"AI, logbook+3, original rule",286.0,87.0,177.0,177.0,109.0,False
+1449,OILC,"AI, logbook+3",286.0,87.0,177.0,177.0,109.0,False
+1451,OILC,Gauge alarms (ARC normal ranges),196.0,99.0,230.0,230.0,-34.0,False
+1451,OILC,"AI, logbook, original rule",196.0,99.0,149.0,149.0,47.0,False
+1451,OILC,"AI, logbook",196.0,99.0,149.0,149.0,47.0,False
+1451,OILC,"AI, logbook+3, original rule",196.0,99.0,148.0,148.0,48.0,False
+1451,OILC,"AI, logbook+3",196.0,99.0,148.0,148.0,48.0,False
+1473,OILP,Gauge alarms (ARC normal ranges),,144.0,,,,False
+1473,OILP,"AI, logbook, original rule",,144.0,,,,False
+1473,OILP,"AI, logbook",,144.0,,,,False
+1473,OILP,"AI, logbook+3, original rule",,144.0,,,,False
+1473,OILP,"AI, logbook+3",,144.0,,,,False
+1483,OILP,Gauge alarms (ARC normal ranges),296.0,55.0,254.0,254.0,42.0,False
+1483,OILP,"AI, logbook, original rule",296.0,55.0,238.0,238.0,58.0,False
+1483,OILP,"AI, logbook",296.0,55.0,238.0,238.0,58.0,False
+1483,OILP,"AI, logbook+3, original rule",296.0,55.0,229.0,229.0,67.0,False
+1483,OILP,"AI, logbook+3",296.0,55.0,229.0,229.0,67.0,False
+1486,OILP,Gauge alarms (ARC normal ranges),215.0,64.0,237.0,237.0,-22.0,False
+1486,OILP,"AI, logbook, original rule",215.0,64.0,172.0,172.0,43.0,False
+1486,OILP,"AI, logbook",215.0,64.0,172.0,172.0,43.0,False
+1486,OILP,"AI, logbook+3, original rule",215.0,64.0,172.0,172.0,43.0,False
+1486,OILP,"AI, logbook+3",215.0,64.0,172.0,172.0,43.0,False
+1489,OILP,Gauge alarms (ARC normal ranges),,153.0,,,,False
+1489,OILP,"AI, logbook, original rule",,153.0,120.0,261.0,,True
+1489,OILP,"AI, logbook",,153.0,261.0,261.0,,False
+1489,OILP,"AI, logbook+3, original rule",,153.0,261.0,261.0,,False
+1489,OILP,"AI, logbook+3",,153.0,261.0,261.0,,False
+1493,OILP,Gauge alarms (ARC normal ranges),,120.0,,,,False
+1493,OILP,"AI, logbook, original rule",,120.0,,,,False
+1493,OILP,"AI, logbook",,120.0,,,,False
+1493,OILP,"AI, logbook+3, original rule",,120.0,,,,False
+1493,OILP,"AI, logbook+3",,120.0,,,,False
+1494,OILP,Gauge alarms (ARC normal ranges),,144.0,,,,False
+1494,OILP,"AI, logbook, original rule",,144.0,,,,False
+1494,OILP,"AI, logbook",,144.0,,,,False
+1494,OILP,"AI, logbook+3, original rule",,144.0,,,,False
+1494,OILP,"AI, logbook+3",,144.0,,,,False
+1495,OILP,Gauge alarms (ARC normal ranges),272.0,62.0,278.0,278.0,-6.0,False
+1495,OILP,"AI, logbook, original rule",272.0,62.0,69.0,69.0,203.0,False
+1495,OILP,"AI, logbook",272.0,62.0,202.0,202.0,70.0,False
+1495,OILP,"AI, logbook+3, original rule",272.0,62.0,202.0,202.0,70.0,False
+1495,OILP,"AI, logbook+3",272.0,62.0,202.0,202.0,70.0,False
+1496,OILP,Gauge alarms (ARC normal ranges),299.0,129.0,,,,False
+1496,OILP,"AI, logbook, original rule",299.0,129.0,261.0,261.0,38.0,False
+1496,OILP,"AI, logbook",299.0,129.0,262.0,262.0,37.0,False
+1496,OILP,"AI, logbook+3, original rule",299.0,129.0,266.0,266.0,33.0,False
+1496,OILP,"AI, logbook+3",299.0,129.0,266.0,266.0,33.0,False
+1500,OILP,Gauge alarms (ARC normal ranges),268.0,153.0,284.0,284.0,-16.0,False
+1500,OILP,"AI, logbook, original rule",268.0,153.0,248.0,248.0,20.0,False
+1500,OILP,"AI, logbook",268.0,153.0,251.0,251.0,17.0,False
+1500,OILP,"AI, logbook+3, original rule",268.0,153.0,243.0,243.0,25.0,False
+1500,OILP,"AI, logbook+3",268.0,153.0,243.0,243.0,25.0,False
+1503,OILP,Gauge alarms (ARC normal ranges),281.0,101.0,26.0,,,True
+1503,OILP,"AI, logbook, original rule",281.0,101.0,186.0,186.0,95.0,False
+1503,OILP,"AI, logbook",281.0,101.0,186.0,186.0,95.0,False
+1503,OILP,"AI, logbook+3, original rule",281.0,101.0,186.0,186.0,95.0,False
+1503,OILP,"AI, logbook+3",281.0,101.0,186.0,186.0,95.0,False
+1506,OILP,Gauge alarms (ARC normal ranges),256.0,78.0,258.0,258.0,-2.0,False
+1506,OILP,"AI, logbook, original rule",256.0,78.0,171.0,171.0,85.0,False
+1506,OILP,"AI, logbook",256.0,78.0,197.0,197.0,59.0,False
+1506,OILP,"AI, logbook+3, original rule",256.0,78.0,171.0,171.0,85.0,False
+1506,OILP,"AI, logbook+3",256.0,78.0,171.0,171.0,85.0,False
+1507,OILP,Gauge alarms (ARC normal ranges),,144.0,,,,False
+1507,OILP,"AI, logbook, original rule",,144.0,65.0,,,True
+1507,OILP,"AI, logbook",,144.0,,,,False
+1507,OILP,"AI, logbook+3, original rule",,144.0,,,,False
+1507,OILP,"AI, logbook+3",,144.0,,,,False
+1511,OILP,Gauge alarms (ARC normal ranges),246.0,61.0,204.0,204.0,42.0,False
+1511,OILP,"AI, logbook, original rule",246.0,61.0,187.0,187.0,59.0,False
+1511,OILP,"AI, logbook",246.0,61.0,201.0,201.0,45.0,False
+1511,OILP,"AI, logbook+3, original rule",246.0,61.0,191.0,191.0,55.0,False
+1511,OILP,"AI, logbook+3",246.0,61.0,191.0,191.0,55.0,False
+1513,OILP,Gauge alarms (ARC normal ranges),,100.0,,,,False
+1513,OILP,"AI, logbook, original rule",,100.0,268.0,268.0,,False
+1513,OILP,"AI, logbook",,100.0,272.0,272.0,,False
+1513,OILP,"AI, logbook+3, original rule",,100.0,270.0,270.0,,False
+1513,OILP,"AI, logbook+3",,100.0,270.0,270.0,,False
+1517,OILP,Gauge alarms (ARC normal ranges),254.0,139.0,257.0,257.0,-3.0,False
+1517,OILP,"AI, logbook, original rule",254.0,139.0,190.0,190.0,64.0,False
+1517,OILP,"AI, logbook",254.0,139.0,190.0,190.0,64.0,False
+1517,OILP,"AI, logbook+3, original rule",254.0,139.0,190.0,190.0,64.0,False
+1517,OILP,"AI, logbook+3",254.0,139.0,190.0,190.0,64.0,False
+1518,OILP,Gauge alarms (ARC normal ranges),,90.0,,,,False
+1518,OILP,"AI, logbook, original rule",,90.0,,,,False
+1518,OILP,"AI, logbook",,90.0,,,,False
+1518,OILP,"AI, logbook+3, original rule",,90.0,,,,False
+1518,OILP,"AI, logbook+3",,90.0,,,,False
+1521,OILP,Gauge alarms (ARC normal ranges),,81.0,,,,False
+1521,OILP,"AI, logbook, original rule",,81.0,195.0,195.0,,False
+1521,OILP,"AI, logbook",,81.0,195.0,195.0,,False
+1521,OILP,"AI, logbook+3, original rule",,81.0,195.0,195.0,,False
+1521,OILP,"AI, logbook+3",,81.0,195.0,195.0,,False
+1522,OILP,Gauge alarms (ARC normal ranges),264.0,101.0,243.0,243.0,21.0,False
+1522,OILP,"AI, logbook, original rule",264.0,101.0,163.0,163.0,101.0,False
+1522,OILP,"AI, logbook",264.0,101.0,163.0,163.0,101.0,False
+1522,OILP,"AI, logbook+3, original rule",264.0,101.0,163.0,163.0,101.0,False
+1522,OILP,"AI, logbook+3",264.0,101.0,163.0,163.0,101.0,False
+1523,OILP,Gauge alarms (ARC normal ranges),,147.0,,,,False
+1523,OILP,"AI, logbook, original rule",,147.0,,,,False
+1523,OILP,"AI, logbook",,147.0,,,,False
+1523,OILP,"AI, logbook+3, original rule",,147.0,,,,False
+1523,OILP,"AI, logbook+3",,147.0,,,,False
+1524,OILP,Gauge alarms (ARC normal ranges),,121.0,,,,False
+1524,OILP,"AI, logbook, original rule",,121.0,276.0,276.0,,False
+1524,OILP,"AI, logbook",,121.0,276.0,276.0,,False
+1524,OILP,"AI, logbook+3, original rule",,121.0,276.0,276.0,,False
+1524,OILP,"AI, logbook+3",,121.0,276.0,276.0,,False
+1531,OILP,Gauge alarms (ARC normal ranges),,141.0,,,,False
+1531,OILP,"AI, logbook, original rule",,141.0,,,,False
+1531,OILP,"AI, logbook",,141.0,,,,False
+1531,OILP,"AI, logbook+3, original rule",,141.0,,,,False
+1531,OILP,"AI, logbook+3",,141.0,,,,False
+1533,OILP,Gauge alarms (ARC normal ranges),,130.0,,,,False
+1533,OILP,"AI, logbook, original rule",,130.0,259.0,259.0,,False
+1533,OILP,"AI, logbook",,130.0,274.0,274.0,,False
+1533,OILP,"AI, logbook+3, original rule",,130.0,259.0,259.0,,False
+1533,OILP,"AI, logbook+3",,130.0,259.0,259.0,,False
+1535,OILP,Gauge alarms (ARC normal ranges),,95.0,,,,False
+1535,OILP,"AI, logbook, original rule",,95.0,275.0,275.0,,False
+1535,OILP,"AI, logbook",,95.0,277.0,277.0,,False
+1535,OILP,"AI, logbook+3, original rule",,95.0,,,,False
+1535,OILP,"AI, logbook+3",,95.0,,,,False
+1552,OILP,Gauge alarms (ARC normal ranges),237.0,87.0,266.0,266.0,-29.0,False
+1552,OILP,"AI, logbook, original rule",237.0,87.0,166.0,166.0,71.0,False
+1552,OILP,"AI, logbook",237.0,87.0,166.0,166.0,71.0,False
+1552,OILP,"AI, logbook+3, original rule",237.0,87.0,166.0,166.0,71.0,False
+1552,OILP,"AI, logbook+3",237.0,87.0,166.0,166.0,71.0,False
+1561,OILP,Gauge alarms (ARC normal ranges),,86.0,,,,False
+1561,OILP,"AI, logbook, original rule",,86.0,269.0,269.0,,False
+1561,OILP,"AI, logbook",,86.0,279.0,279.0,,False
+1561,OILP,"AI, logbook+3, original rule",,86.0,279.0,279.0,,False
+1561,OILP,"AI, logbook+3",,86.0,279.0,279.0,,False
+1562,OILP,Gauge alarms (ARC normal ranges),223.0,101.0,225.0,225.0,-2.0,False
+1562,OILP,"AI, logbook, original rule",223.0,101.0,34.0,173.0,50.0,True
+1562,OILP,"AI, logbook",223.0,101.0,173.0,173.0,50.0,False
+1562,OILP,"AI, logbook+3, original rule",223.0,101.0,173.0,173.0,50.0,False
+1562,OILP,"AI, logbook+3",223.0,101.0,173.0,173.0,50.0,False
+1563,OILP,Gauge alarms (ARC normal ranges),,152.0,,,,False
+1563,OILP,"AI, logbook, original rule",,152.0,295.0,295.0,,False
+1563,OILP,"AI, logbook",,152.0,,,,False
+1563,OILP,"AI, logbook+3, original rule",,152.0,,,,False
+1563,OILP,"AI, logbook+3",,152.0,,,,False
+1564,OILP,Gauge alarms (ARC normal ranges),288.0,95.0,284.0,284.0,4.0,False
+1564,OILP,"AI, logbook, original rule",288.0,95.0,185.0,185.0,103.0,False
+1564,OILP,"AI, logbook",288.0,95.0,194.0,194.0,94.0,False
+1564,OILP,"AI, logbook+3, original rule",288.0,95.0,185.0,185.0,103.0,False
+1564,OILP,"AI, logbook+3",288.0,95.0,185.0,185.0,103.0,False
+1570,FUELF,Gauge alarms (ARC normal ranges),222.0,120.0,225.0,225.0,-3.0,False
+1570,FUELF,"AI, logbook, original rule",222.0,120.0,195.0,195.0,27.0,False
+1570,FUELF,"AI, logbook",222.0,120.0,195.0,195.0,27.0,False
+1570,FUELF,"AI, logbook+3, original rule",222.0,120.0,195.0,195.0,27.0,False
+1570,FUELF,"AI, logbook+3",222.0,120.0,195.0,195.0,27.0,False
+1572,FUELF,Gauge alarms (ARC normal ranges),,87.0,,,,False
+1572,FUELF,"AI, logbook, original rule",,87.0,203.0,203.0,,False
+1572,FUELF,"AI, logbook",,87.0,203.0,203.0,,False
+1572,FUELF,"AI, logbook+3, original rule",,87.0,203.0,203.0,,False
+1572,FUELF,"AI, logbook+3",,87.0,203.0,203.0,,False
+1575,FUELF,Gauge alarms (ARC normal ranges),,118.0,,,,False
+1575,FUELF,"AI, logbook, original rule",,118.0,,,,False
+1575,FUELF,"AI, logbook",,118.0,,,,False
+1575,FUELF,"AI, logbook+3, original rule",,118.0,,,,False
+1575,FUELF,"AI, logbook+3",,118.0,,,,False
+1576,FUELF,Gauge alarms (ARC normal ranges),298.0,132.0,,,,False
+1576,FUELF,"AI, logbook, original rule",298.0,132.0,120.0,219.0,79.0,True
+1576,FUELF,"AI, logbook",298.0,132.0,124.0,219.0,79.0,True
+1576,FUELF,"AI, logbook+3, original rule",298.0,132.0,219.0,219.0,79.0,False
+1576,FUELF,"AI, logbook+3",298.0,132.0,219.0,219.0,79.0,False
+1578,FUELF,Gauge alarms (ARC normal ranges),216.0,64.0,230.0,230.0,-14.0,False
+1578,FUELF,"AI, logbook, original rule",216.0,64.0,147.0,147.0,69.0,False
+1578,FUELF,"AI, logbook",216.0,64.0,154.0,154.0,62.0,False
+1578,FUELF,"AI, logbook+3, original rule",216.0,64.0,144.0,144.0,72.0,False
+1578,FUELF,"AI, logbook+3",216.0,64.0,144.0,144.0,72.0,False
+1584,FUELF,Gauge alarms (ARC normal ranges),298.0,136.0,,,,False
+1584,FUELF,"AI, logbook, original rule",298.0,136.0,248.0,248.0,50.0,False
+1584,FUELF,"AI, logbook",298.0,136.0,252.0,252.0,46.0,False
+1584,FUELF,"AI, logbook+3, original rule",298.0,136.0,248.0,248.0,50.0,False
+1584,FUELF,"AI, logbook+3",298.0,136.0,248.0,248.0,50.0,False
+1595,FUELF,Gauge alarms (ARC normal ranges),227.0,80.0,232.0,232.0,-5.0,False
+1595,FUELF,"AI, logbook, original rule",227.0,80.0,182.0,182.0,45.0,False
+1595,FUELF,"AI, logbook",227.0,80.0,183.0,183.0,44.0,False
+1595,FUELF,"AI, logbook+3, original rule",227.0,80.0,182.0,182.0,45.0,False
+1595,FUELF,"AI, logbook+3",227.0,80.0,182.0,182.0,45.0,False
+1598,FUELF,Gauge alarms (ARC normal ranges),,122.0,181.0,181.0,,False
+1598,FUELF,"AI, logbook, original rule",,122.0,,,,False
+1598,FUELF,"AI, logbook",,122.0,,,,False
+1598,FUELF,"AI, logbook+3, original rule",,122.0,,,,False
+1598,FUELF,"AI, logbook+3",,122.0,,,,False
+1600,FUELF,Gauge alarms (ARC normal ranges),288.0,101.0,,,,False
+1600,FUELF,"AI, logbook, original rule",288.0,101.0,188.0,188.0,100.0,False
+1600,FUELF,"AI, logbook",288.0,101.0,188.0,188.0,100.0,False
+1600,FUELF,"AI, logbook+3, original rule",288.0,101.0,188.0,188.0,100.0,False
+1600,FUELF,"AI, logbook+3",288.0,101.0,188.0,188.0,100.0,False
+1601,FUELF,Gauge alarms (ARC normal ranges),270.0,123.0,264.0,264.0,6.0,False
+1601,FUELF,"AI, logbook, original rule",270.0,123.0,200.0,200.0,70.0,False
+1601,FUELF,"AI, logbook",270.0,123.0,200.0,200.0,70.0,False
+1601,FUELF,"AI, logbook+3, original rule",270.0,123.0,200.0,200.0,70.0,False
+1601,FUELF,"AI, logbook+3",270.0,123.0,200.0,200.0,70.0,False
+1603,FUELF,Gauge alarms (ARC normal ranges),224.0,79.0,230.0,230.0,-6.0,False
+1603,FUELF,"AI, logbook, original rule",224.0,79.0,150.0,150.0,74.0,False
+1603,FUELF,"AI, logbook",224.0,79.0,151.0,151.0,73.0,False
+1603,FUELF,"AI, logbook+3, original rule",224.0,79.0,151.0,151.0,73.0,False
+1603,FUELF,"AI, logbook+3",224.0,79.0,151.0,151.0,73.0,False
+1614,FUELF,Gauge alarms (ARC normal ranges),,99.0,,,,False
+1614,FUELF,"AI, logbook, original rule",,99.0,199.0,199.0,,False
+1614,FUELF,"AI, logbook",,99.0,202.0,202.0,,False
+1614,FUELF,"AI, logbook+3, original rule",,99.0,202.0,202.0,,False
+1614,FUELF,"AI, logbook+3",,99.0,202.0,202.0,,False
+1622,FUELF,Gauge alarms (ARC normal ranges),,135.0,,,,False
+1622,FUELF,"AI, logbook, original rule",,135.0,125.0,,,True
+1622,FUELF,"AI, logbook",,135.0,,,,False
+1622,FUELF,"AI, logbook+3, original rule",,135.0,,,,False
+1622,FUELF,"AI, logbook+3",,135.0,,,,False
+1626,FUELF,Gauge alarms (ARC normal ranges),177.0,95.0,189.0,189.0,-12.0,False
+1626,FUELF,"AI, logbook, original rule",177.0,95.0,140.0,140.0,37.0,False
+1626,FUELF,"AI, logbook",177.0,95.0,140.0,140.0,37.0,False
+1626,FUELF,"AI, logbook+3, original rule",177.0,95.0,140.0,140.0,37.0,False
+1626,FUELF,"AI, logbook+3",177.0,95.0,140.0,140.0,37.0,False
+1634,FUELF,Gauge alarms (ARC normal ranges),291.0,92.0,286.0,286.0,5.0,False
+1634,FUELF,"AI, logbook, original rule",291.0,92.0,185.0,185.0,106.0,False
+1634,FUELF,"AI, logbook",291.0,92.0,192.0,192.0,99.0,False
+1634,FUELF,"AI, logbook+3, original rule",291.0,92.0,177.0,177.0,114.0,False
+1634,FUELF,"AI, logbook+3",291.0,92.0,177.0,177.0,114.0,False
+1643,FUELF,Gauge alarms (ARC normal ranges),,89.0,,,,False
+1643,FUELF,"AI, logbook, original rule",,89.0,197.0,197.0,,False
+1643,FUELF,"AI, logbook",,89.0,207.0,207.0,,False
+1643,FUELF,"AI, logbook+3, original rule",,89.0,197.0,197.0,,False
+1643,FUELF,"AI, logbook+3",,89.0,197.0,197.0,,False
+1645,FUELF,Gauge alarms (ARC normal ranges),296.0,123.0,,,,False
+1645,FUELF,"AI, logbook, original rule",296.0,123.0,204.0,204.0,92.0,False
+1645,FUELF,"AI, logbook",296.0,123.0,210.0,210.0,86.0,False
+1645,FUELF,"AI, logbook+3, original rule",296.0,123.0,204.0,204.0,92.0,False
+1645,FUELF,"AI, logbook+3",296.0,123.0,204.0,204.0,92.0,False
+1646,FUELF,Gauge alarms (ARC normal ranges),256.0,118.0,269.0,269.0,-13.0,False
+1646,FUELF,"AI, logbook, original rule",256.0,118.0,190.0,190.0,66.0,False
+1646,FUELF,"AI, logbook",256.0,118.0,192.0,192.0,64.0,False
+1646,FUELF,"AI, logbook+3, original rule",256.0,118.0,185.0,185.0,71.0,False
+1646,FUELF,"AI, logbook+3",256.0,118.0,185.0,185.0,71.0,False
+1650,FUELF,Gauge alarms (ARC normal ranges),283.0,57.0,296.0,296.0,-13.0,False
+1650,FUELF,"AI, logbook, original rule",283.0,57.0,163.0,163.0,120.0,False
+1650,FUELF,"AI, logbook",283.0,57.0,166.0,166.0,117.0,False
+1650,FUELF,"AI, logbook+3, original rule",283.0,57.0,163.0,163.0,120.0,False
+1650,FUELF,"AI, logbook+3",283.0,57.0,163.0,163.0,120.0,False
+1654,FUELF,Gauge alarms (ARC normal ranges),279.0,141.0,44.0,204.0,75.0,True
+1654,FUELF,"AI, logbook, original rule",279.0,141.0,210.0,210.0,69.0,False
+1654,FUELF,"AI, logbook",279.0,141.0,210.0,210.0,69.0,False
+1654,FUELF,"AI, logbook+3, original rule",279.0,141.0,210.0,210.0,69.0,False
+1654,FUELF,"AI, logbook+3",279.0,141.0,210.0,210.0,69.0,False
+1659,FUELF,Gauge alarms (ARC normal ranges),,142.0,,,,False
+1659,FUELF,"AI, logbook, original rule",,142.0,,,,False
+1659,FUELF,"AI, logbook",,142.0,,,,False
+1659,FUELF,"AI, logbook+3, original rule",,142.0,,,,False
+1659,FUELF,"AI, logbook+3",,142.0,,,,False
+1660,FUELF,Gauge alarms (ARC normal ranges),,77.0,,,,False
+1660,FUELF,"AI, logbook, original rule",,77.0,197.0,197.0,,False
+1660,FUELF,"AI, logbook",,77.0,198.0,198.0,,False
+1660,FUELF,"AI, logbook+3, original rule",,77.0,197.0,197.0,,False
+1660,FUELF,"AI, logbook+3",,77.0,197.0,197.0,,False
+1661,FUELF,Gauge alarms (ARC normal ranges),,114.0,,,,False
+1661,FUELF,"AI, logbook, original rule",,114.0,244.0,244.0,,False
+1661,FUELF,"AI, logbook",,114.0,253.0,253.0,,False
+1661,FUELF,"AI, logbook+3, original rule",,114.0,244.0,244.0,,False
+1661,FUELF,"AI, logbook+3",,114.0,244.0,244.0,,False
+1666,FUELF,Gauge alarms (ARC normal ranges),,148.0,,,,False
+1666,FUELF,"AI, logbook, original rule",,148.0,272.0,272.0,,False
+1666,FUELF,"AI, logbook",,148.0,272.0,272.0,,False
+1666,FUELF,"AI, logbook+3, original rule",,148.0,272.0,272.0,,False
+1666,FUELF,"AI, logbook+3",,148.0,272.0,272.0,,False
+1668,FUELF,Gauge alarms (ARC normal ranges),,125.0,,,,False
+1668,FUELF,"AI, logbook, original rule",,125.0,231.0,231.0,,False
+1668,FUELF,"AI, logbook",,125.0,232.0,232.0,,False
+1668,FUELF,"AI, logbook+3, original rule",,125.0,227.0,227.0,,False
+1668,FUELF,"AI, logbook+3",,125.0,227.0,227.0,,False
+1674,FUELF,Gauge alarms (ARC normal ranges),,110.0,,,,False
+1674,FUELF,"AI, logbook, original rule",,110.0,,,,False
+1674,FUELF,"AI, logbook",,110.0,,,,False
+1674,FUELF,"AI, logbook+3, original rule",,110.0,,,,False
+1674,FUELF,"AI, logbook+3",,110.0,,,,False
+1676,FUELF,Gauge alarms (ARC normal ranges),,150.0,,,,False
+1676,FUELF,"AI, logbook, original rule",,150.0,264.0,264.0,,False
+1676,FUELF,"AI, logbook",,150.0,266.0,266.0,,False
+1676,FUELF,"AI, logbook+3, original rule",,150.0,264.0,264.0,,False
+1676,FUELF,"AI, logbook+3",,150.0,264.0,264.0,,False
+1679,FUELF,Gauge alarms (ARC normal ranges),,104.0,,,,False
+1679,FUELF,"AI, logbook, original rule",,104.0,234.0,234.0,,False
+1679,FUELF,"AI, logbook",,104.0,241.0,241.0,,False
+1679,FUELF,"AI, logbook+3, original rule",,104.0,234.0,234.0,,False
+1679,FUELF,"AI, logbook+3",,104.0,234.0,234.0,,False
+1682,BATT,Gauge alarms (ARC normal ranges),,126.0,,,,False
+1682,BATT,"AI, logbook, original rule",,126.0,294.0,294.0,,False
+1682,BATT,"AI, logbook",,126.0,294.0,294.0,,False
+1682,BATT,"AI, logbook+3, original rule",,126.0,294.0,294.0,,False
+1682,BATT,"AI, logbook+3",,126.0,294.0,294.0,,False
+1688,BATT,Gauge alarms (ARC normal ranges),,156.0,,,,False
+1688,BATT,"AI, logbook, original rule",,156.0,149.0,,,True
+1688,BATT,"AI, logbook",,156.0,,,,False
+1688,BATT,"AI, logbook+3, original rule",,156.0,,,,False
+1688,BATT,"AI, logbook+3",,156.0,,,,False
+1700,BATT,Gauge alarms (ARC normal ranges),219.0,106.0,230.0,230.0,-11.0,False
+1700,BATT,"AI, logbook, original rule",219.0,106.0,167.0,167.0,52.0,False
+1700,BATT,"AI, logbook",219.0,106.0,167.0,167.0,52.0,False
+1700,BATT,"AI, logbook+3, original rule",219.0,106.0,167.0,167.0,52.0,False
+1700,BATT,"AI, logbook+3",219.0,106.0,167.0,167.0,52.0,False
+1701,BATT,Gauge alarms (ARC normal ranges),202.0,93.0,218.0,218.0,-16.0,False
+1701,BATT,"AI, logbook, original rule",202.0,93.0,155.0,155.0,47.0,False
+1701,BATT,"AI, logbook",202.0,93.0,156.0,156.0,46.0,False
+1701,BATT,"AI, logbook+3, original rule",202.0,93.0,154.0,154.0,48.0,False
+1701,BATT,"AI, logbook+3",202.0,93.0,154.0,154.0,48.0,False
+1702,BATT,Gauge alarms (ARC normal ranges),230.0,58.0,211.0,211.0,19.0,False
+1702,BATT,"AI, logbook, original rule",230.0,58.0,146.0,146.0,84.0,False
+1702,BATT,"AI, logbook",230.0,58.0,146.0,146.0,84.0,False
+1702,BATT,"AI, logbook+3, original rule",230.0,58.0,146.0,146.0,84.0,False
+1702,BATT,"AI, logbook+3",230.0,58.0,146.0,146.0,84.0,False
+1703,BATT,Gauge alarms (ARC normal ranges),,119.0,,,,False
+1703,BATT,"AI, logbook, original rule",,119.0,,,,False
+1703,BATT,"AI, logbook",,119.0,,,,False
+1703,BATT,"AI, logbook+3, original rule",,119.0,,,,False
+1703,BATT,"AI, logbook+3",,119.0,,,,False
+1704,BATT,Gauge alarms (ARC normal ranges),,132.0,,,,False
+1704,BATT,"AI, logbook, original rule",,132.0,,,,False
+1704,BATT,"AI, logbook",,132.0,,,,False
+1704,BATT,"AI, logbook+3, original rule",,132.0,,,,False
+1704,BATT,"AI, logbook+3",,132.0,,,,False
+1710,BATT,Gauge alarms (ARC normal ranges),199.0,90.0,208.0,208.0,-9.0,False
+1710,BATT,"AI, logbook, original rule",199.0,90.0,174.0,174.0,25.0,False
+1710,BATT,"AI, logbook",199.0,90.0,174.0,174.0,25.0,False
+1710,BATT,"AI, logbook+3, original rule",199.0,90.0,174.0,174.0,25.0,False
+1710,BATT,"AI, logbook+3",199.0,90.0,174.0,174.0,25.0,False
+1713,BATT,Gauge alarms (ARC normal ranges),,122.0,,,,False
+1713,BATT,"AI, logbook, original rule",,122.0,241.0,241.0,,False
+1713,BATT,"AI, logbook",,122.0,241.0,241.0,,False
+1713,BATT,"AI, logbook+3, original rule",,122.0,241.0,241.0,,False
+1713,BATT,"AI, logbook+3",,122.0,241.0,241.0,,False
+1719,BATT,Gauge alarms (ARC normal ranges),,97.0,,,,False
+1719,BATT,"AI, logbook, original rule",,97.0,47.0,294.0,,True
+1719,BATT,"AI, logbook",,97.0,294.0,294.0,,False
+1719,BATT,"AI, logbook+3, original rule",,97.0,294.0,294.0,,False
+1719,BATT,"AI, logbook+3",,97.0,294.0,294.0,,False
+1721,BATT,Gauge alarms (ARC normal ranges),,140.0,,,,False
+1721,BATT,"AI, logbook, original rule",,140.0,,,,False
+1721,BATT,"AI, logbook",,140.0,,,,False
+1721,BATT,"AI, logbook+3, original rule",,140.0,,,,False
+1721,BATT,"AI, logbook+3",,140.0,,,,False
+1725,BATT,Gauge alarms (ARC normal ranges),244.0,146.0,258.0,258.0,-14.0,False
+1725,BATT,"AI, logbook, original rule",244.0,146.0,48.0,220.0,24.0,True
+1725,BATT,"AI, logbook",244.0,146.0,223.0,223.0,21.0,False
+1725,BATT,"AI, logbook+3, original rule",244.0,146.0,223.0,223.0,21.0,False
+1725,BATT,"AI, logbook+3",244.0,146.0,223.0,223.0,21.0,False
+1728,BATT,Gauge alarms (ARC normal ranges),,118.0,,,,False
+1728,BATT,"AI, logbook, original rule",,118.0,270.0,270.0,,False
+1728,BATT,"AI, logbook",,118.0,270.0,270.0,,False
+1728,BATT,"AI, logbook+3, original rule",,118.0,270.0,270.0,,False
+1728,BATT,"AI, logbook+3",,118.0,270.0,270.0,,False
+1729,BATT,Gauge alarms (ARC normal ranges),,131.0,,,,False
+1729,BATT,"AI, logbook, original rule",,131.0,287.0,287.0,,False
+1729,BATT,"AI, logbook",,131.0,287.0,287.0,,False
+1729,BATT,"AI, logbook+3, original rule",,131.0,287.0,287.0,,False
+1729,BATT,"AI, logbook+3",,131.0,287.0,287.0,,False
+1735,BATT,Gauge alarms (ARC normal ranges),,111.0,258.0,258.0,,False
+1735,BATT,"AI, logbook, original rule",,111.0,211.0,211.0,,False
+1735,BATT,"AI, logbook",,111.0,214.0,214.0,,False
+1735,BATT,"AI, logbook+3, original rule",,111.0,211.0,211.0,,False
+1735,BATT,"AI, logbook+3",,111.0,211.0,211.0,,False
+1739,BATT,Gauge alarms (ARC normal ranges),,151.0,,,,False
+1739,BATT,"AI, logbook, original rule",,151.0,,,,False
+1739,BATT,"AI, logbook",,151.0,,,,False
+1739,BATT,"AI, logbook+3, original rule",,151.0,,,,False
+1739,BATT,"AI, logbook+3",,151.0,,,,False
+1741,BATT,Gauge alarms (ARC normal ranges),,54.0,292.0,292.0,,False
+1741,BATT,"AI, logbook, original rule",,54.0,172.0,172.0,,False
+1741,BATT,"AI, logbook",,54.0,172.0,172.0,,False
+1741,BATT,"AI, logbook+3, original rule",,54.0,172.0,172.0,,False
+1741,BATT,"AI, logbook+3",,54.0,172.0,172.0,,False
+1742,BATT,Gauge alarms (ARC normal ranges),,143.0,,,,False
+1742,BATT,"AI, logbook, original rule",,143.0,99.0,277.0,,True
+1742,BATT,"AI, logbook",,143.0,277.0,277.0,,False
+1742,BATT,"AI, logbook+3, original rule",,143.0,277.0,277.0,,False
+1742,BATT,"AI, logbook+3",,143.0,277.0,277.0,,False
+1744,BATT,Gauge alarms (ARC normal ranges),,113.0,,,,False
+1744,BATT,"AI, logbook, original rule",,113.0,,,,False
+1744,BATT,"AI, logbook",,113.0,,,,False
+1744,BATT,"AI, logbook+3, original rule",,113.0,,,,False
+1744,BATT,"AI, logbook+3",,113.0,,,,False
+1749,BATT,Gauge alarms (ARC normal ranges),263.0,47.0,266.0,266.0,-3.0,False
+1749,BATT,"AI, logbook, original rule",263.0,47.0,149.0,149.0,114.0,False
+1749,BATT,"AI, logbook",263.0,47.0,149.0,149.0,114.0,False
+1749,BATT,"AI, logbook+3, original rule",263.0,47.0,149.0,149.0,114.0,False
+1749,BATT,"AI, logbook+3",263.0,47.0,149.0,149.0,114.0,False
+1755,BATT,Gauge alarms (ARC normal ranges),170.0,70.0,164.0,164.0,6.0,False
+1755,BATT,"AI, logbook, original rule",170.0,70.0,127.0,127.0,43.0,False
+1755,BATT,"AI, logbook",170.0,70.0,131.0,131.0,39.0,False
+1755,BATT,"AI, logbook+3, original rule",170.0,70.0,127.0,127.0,43.0,False
+1755,BATT,"AI, logbook+3",170.0,70.0,127.0,127.0,43.0,False
+1756,BATT,Gauge alarms (ARC normal ranges),,98.0,275.0,275.0,,False
+1756,BATT,"AI, logbook, original rule",,98.0,295.0,295.0,,False
+1756,BATT,"AI, logbook",,98.0,295.0,295.0,,False
+1756,BATT,"AI, logbook+3, original rule",,98.0,295.0,295.0,,False
+1756,BATT,"AI, logbook+3",,98.0,295.0,295.0,,False
+1768,BATT,Gauge alarms (ARC normal ranges),,75.0,,,,False
+1768,BATT,"AI, logbook, original rule",,75.0,,,,False
+1768,BATT,"AI, logbook",,75.0,,,,False
+1768,BATT,"AI, logbook+3, original rule",,75.0,,,,False
+1768,BATT,"AI, logbook+3",,75.0,,,,False
+1769,BATT,Gauge alarms (ARC normal ranges),213.0,61.0,219.0,219.0,-6.0,False
+1769,BATT,"AI, logbook, original rule",213.0,61.0,171.0,171.0,42.0,False
+1769,BATT,"AI, logbook",213.0,61.0,171.0,171.0,42.0,False
+1769,BATT,"AI, logbook+3, original rule",213.0,61.0,171.0,171.0,42.0,False
+1769,BATT,"AI, logbook+3",213.0,61.0,171.0,171.0,42.0,False
+1770,BATT,Gauge alarms (ARC normal ranges),,106.0,14.0,,,True
+1770,BATT,"AI, logbook, original rule",,106.0,287.0,287.0,,False
+1770,BATT,"AI, logbook",,106.0,287.0,287.0,,False
+1770,BATT,"AI, logbook+3, original rule",,106.0,287.0,287.0,,False
+1770,BATT,"AI, logbook+3",,106.0,287.0,287.0,,False
+1772,BATT,Gauge alarms (ARC normal ranges),,85.0,,,,False
+1772,BATT,"AI, logbook, original rule",,85.0,216.0,216.0,,False
+1772,BATT,"AI, logbook",,85.0,216.0,216.0,,False
+1772,BATT,"AI, logbook+3, original rule",,85.0,216.0,216.0,,False
+1772,BATT,"AI, logbook+3",,85.0,216.0,216.0,,False
+1783,BATT,Gauge alarms (ARC normal ranges),222.0,52.0,271.0,271.0,-49.0,False
+1783,BATT,"AI, logbook, original rule",222.0,52.0,92.0,92.0,130.0,False
+1783,BATT,"AI, logbook",222.0,52.0,183.0,183.0,39.0,False
+1783,BATT,"AI, logbook+3, original rule",222.0,52.0,179.0,179.0,43.0,False
+1783,BATT,"AI, logbook+3",222.0,52.0,179.0,179.0,43.0,False
+1789,BATT,Gauge alarms (ARC normal ranges),,118.0,290.0,290.0,,False
+1789,BATT,"AI, logbook, original rule",,118.0,265.0,265.0,,False
+1789,BATT,"AI, logbook",,118.0,266.0,266.0,,False
+1789,BATT,"AI, logbook+3, original rule",,118.0,265.0,265.0,,False
+1789,BATT,"AI, logbook+3",,118.0,265.0,265.0,,False
+1792,SENS,Gauge alarms (ARC normal ranges),,89.0,,,,False
+1792,SENS,"AI, logbook, original rule",,89.0,28.0,156.0,,True
+1792,SENS,"AI, logbook",,89.0,,,,False
+1792,SENS,"AI, logbook+3, original rule",,89.0,,,,False
+1792,SENS,"AI, logbook+3",,89.0,,,,False
+1795,SENS,Gauge alarms (ARC normal ranges),240.0,67.0,273.0,273.0,-33.0,False
+1795,SENS,"AI, logbook, original rule",240.0,67.0,206.0,206.0,34.0,False
+1795,SENS,"AI, logbook",240.0,67.0,206.0,206.0,34.0,False
+1795,SENS,"AI, logbook+3, original rule",240.0,67.0,201.0,201.0,39.0,False
+1795,SENS,"AI, logbook+3",240.0,67.0,201.0,201.0,39.0,False
+1805,SENS,Gauge alarms (ARC normal ranges),,135.0,,,,False
+1805,SENS,"AI, logbook, original rule",,135.0,171.0,171.0,,False
+1805,SENS,"AI, logbook",,135.0,225.0,225.0,,False
+1805,SENS,"AI, logbook+3, original rule",,135.0,290.0,290.0,,False
+1805,SENS,"AI, logbook+3",,135.0,290.0,290.0,,False
+1807,SENS,Gauge alarms (ARC normal ranges),,157.0,,,,False
+1807,SENS,"AI, logbook, original rule",,157.0,215.0,215.0,,False
+1807,SENS,"AI, logbook",,157.0,,,,False
+1807,SENS,"AI, logbook+3, original rule",,157.0,,,,False
+1807,SENS,"AI, logbook+3",,157.0,,,,False
+1808,SENS,Gauge alarms (ARC normal ranges),280.0,78.0,283.0,283.0,-3.0,False
+1808,SENS,"AI, logbook, original rule",280.0,78.0,230.0,230.0,50.0,False
+1808,SENS,"AI, logbook",280.0,78.0,230.0,230.0,50.0,False
+1808,SENS,"AI, logbook+3, original rule",280.0,78.0,230.0,230.0,50.0,False
+1808,SENS,"AI, logbook+3",280.0,78.0,230.0,230.0,50.0,False
+1810,SENS,Gauge alarms (ARC normal ranges),195.0,46.0,200.0,200.0,-5.0,False
+1810,SENS,"AI, logbook, original rule",195.0,46.0,99.0,99.0,96.0,False
+1810,SENS,"AI, logbook",195.0,46.0,119.0,119.0,76.0,False
+1810,SENS,"AI, logbook+3, original rule",195.0,46.0,137.0,137.0,58.0,False
+1810,SENS,"AI, logbook+3",195.0,46.0,137.0,137.0,58.0,False
+1814,SENS,Gauge alarms (ARC normal ranges),,88.0,,,,False
+1814,SENS,"AI, logbook, original rule",,88.0,260.0,260.0,,False
+1814,SENS,"AI, logbook",,88.0,,,,False
+1814,SENS,"AI, logbook+3, original rule",,88.0,289.0,289.0,,False
+1814,SENS,"AI, logbook+3",,88.0,289.0,289.0,,False
+1825,SENS,Gauge alarms (ARC normal ranges),251.0,146.0,241.0,241.0,10.0,False
+1825,SENS,"AI, logbook, original rule",251.0,146.0,201.0,201.0,50.0,False
+1825,SENS,"AI, logbook",251.0,146.0,202.0,202.0,49.0,False
+1825,SENS,"AI, logbook+3, original rule",251.0,146.0,201.0,201.0,50.0,False
+1825,SENS,"AI, logbook+3",251.0,146.0,201.0,201.0,50.0,False
+1828,SENS,Gauge alarms (ARC normal ranges),243.0,59.0,275.0,275.0,-32.0,False
+1828,SENS,"AI, logbook, original rule",243.0,59.0,212.0,212.0,31.0,False
+1828,SENS,"AI, logbook",243.0,59.0,212.0,212.0,31.0,False
+1828,SENS,"AI, logbook+3, original rule",243.0,59.0,210.0,210.0,33.0,False
+1828,SENS,"AI, logbook+3",243.0,59.0,210.0,210.0,33.0,False
+1829,SENS,Gauge alarms (ARC normal ranges),282.0,79.0,,,,False
+1829,SENS,"AI, logbook, original rule",282.0,79.0,218.0,218.0,64.0,False
+1829,SENS,"AI, logbook",282.0,79.0,221.0,221.0,61.0,False
+1829,SENS,"AI, logbook+3, original rule",282.0,79.0,218.0,218.0,64.0,False
+1829,SENS,"AI, logbook+3",282.0,79.0,218.0,218.0,64.0,False
+1830,SENS,Gauge alarms (ARC normal ranges),,60.0,,,,False
+1830,SENS,"AI, logbook, original rule",,60.0,,,,False
+1830,SENS,"AI, logbook",,60.0,,,,False
+1830,SENS,"AI, logbook+3, original rule",,60.0,,,,False
+1830,SENS,"AI, logbook+3",,60.0,,,,False
+1835,SENS,Gauge alarms (ARC normal ranges),294.0,90.0,,,,False
+1835,SENS,"AI, logbook, original rule",294.0,90.0,213.0,213.0,81.0,False
+1835,SENS,"AI, logbook",294.0,90.0,229.0,229.0,65.0,False
+1835,SENS,"AI, logbook+3, original rule",294.0,90.0,213.0,213.0,81.0,False
+1835,SENS,"AI, logbook+3",294.0,90.0,213.0,213.0,81.0,False
+1839,SENS,Gauge alarms (ARC normal ranges),,155.0,,,,False
+1839,SENS,"AI, logbook, original rule",,155.0,,,,False
+1839,SENS,"AI, logbook",,155.0,,,,False
+1839,SENS,"AI, logbook+3, original rule",,155.0,,,,False
+1839,SENS,"AI, logbook+3",,155.0,,,,False
+1841,SENS,Gauge alarms (ARC normal ranges),,135.0,,,,False
+1841,SENS,"AI, logbook, original rule",,135.0,239.0,239.0,,False
+1841,SENS,"AI, logbook",,135.0,283.0,283.0,,False
+1841,SENS,"AI, logbook+3, original rule",,135.0,239.0,239.0,,False
+1841,SENS,"AI, logbook+3",,135.0,239.0,239.0,,False
+1843,SENS,Gauge alarms (ARC normal ranges),,109.0,295.0,295.0,,False
+1843,SENS,"AI, logbook, original rule",,109.0,232.0,232.0,,False
+1843,SENS,"AI, logbook",,109.0,268.0,268.0,,False
+1843,SENS,"AI, logbook+3, original rule",,109.0,271.0,271.0,,False
+1843,SENS,"AI, logbook+3",,109.0,271.0,271.0,,False
+1846,SENS,Gauge alarms (ARC normal ranges),,92.0,,,,False
+1846,SENS,"AI, logbook, original rule",,92.0,213.0,213.0,,False
+1846,SENS,"AI, logbook",,92.0,225.0,225.0,,False
+1846,SENS,"AI, logbook+3, original rule",,92.0,214.0,214.0,,False
+1846,SENS,"AI, logbook+3",,92.0,214.0,214.0,,False
+1850,SENS,Gauge alarms (ARC normal ranges),218.0,108.0,218.0,218.0,0.0,False
+1850,SENS,"AI, logbook, original rule",218.0,108.0,184.0,184.0,34.0,False
+1850,SENS,"AI, logbook",218.0,108.0,184.0,184.0,34.0,False
+1850,SENS,"AI, logbook+3, original rule",218.0,108.0,184.0,184.0,34.0,False
+1850,SENS,"AI, logbook+3",218.0,108.0,184.0,184.0,34.0,False
+1855,SENS,Gauge alarms (ARC normal ranges),164.0,82.0,173.0,173.0,-9.0,False
+1855,SENS,"AI, logbook, original rule",164.0,82.0,136.0,136.0,28.0,False
+1855,SENS,"AI, logbook",164.0,82.0,136.0,136.0,28.0,False
+1855,SENS,"AI, logbook+3, original rule",164.0,82.0,136.0,136.0,28.0,False
+1855,SENS,"AI, logbook+3",164.0,82.0,136.0,136.0,28.0,False
+1856,SENS,Gauge alarms (ARC normal ranges),,71.0,220.0,220.0,,False
+1856,SENS,"AI, logbook, original rule",,71.0,206.0,206.0,,False
+1856,SENS,"AI, logbook",,71.0,222.0,222.0,,False
+1856,SENS,"AI, logbook+3, original rule",,71.0,213.0,213.0,,False
+1856,SENS,"AI, logbook+3",,71.0,213.0,213.0,,False
+1858,SENS,Gauge alarms (ARC normal ranges),288.0,63.0,,,,False
+1858,SENS,"AI, logbook, original rule",288.0,63.0,217.0,217.0,71.0,False
+1858,SENS,"AI, logbook",288.0,63.0,217.0,217.0,71.0,False
+1858,SENS,"AI, logbook+3, original rule",288.0,63.0,217.0,217.0,71.0,False
+1858,SENS,"AI, logbook+3",288.0,63.0,217.0,217.0,71.0,False
+1859,SENS,Gauge alarms (ARC normal ranges),245.0,82.0,264.0,264.0,-19.0,False
+1859,SENS,"AI, logbook, original rule",245.0,82.0,178.0,178.0,67.0,False
+1859,SENS,"AI, logbook",245.0,82.0,198.0,198.0,47.0,False
+1859,SENS,"AI, logbook+3, original rule",245.0,82.0,198.0,198.0,47.0,False
+1859,SENS,"AI, logbook+3",245.0,82.0,198.0,198.0,47.0,False
+1860,SENS,Gauge alarms (ARC normal ranges),250.0,137.0,189.0,189.0,61.0,False
+1860,SENS,"AI, logbook, original rule",250.0,137.0,234.0,234.0,16.0,False
+1860,SENS,"AI, logbook",250.0,137.0,238.0,238.0,12.0,False
+1860,SENS,"AI, logbook+3, original rule",250.0,137.0,230.0,230.0,20.0,False
+1860,SENS,"AI, logbook+3",250.0,137.0,230.0,230.0,20.0,False
+1871,SENS,Gauge alarms (ARC normal ranges),,149.0,154.0,154.0,,False
+1871,SENS,"AI, logbook, original rule",,149.0,166.0,166.0,,False
+1871,SENS,"AI, logbook",,149.0,173.0,173.0,,False
+1871,SENS,"AI, logbook+3, original rule",,149.0,293.0,293.0,,False
+1871,SENS,"AI, logbook+3",,149.0,293.0,293.0,,False
+1883,SENS,Gauge alarms (ARC normal ranges),,79.0,105.0,105.0,,False
+1883,SENS,"AI, logbook, original rule",,79.0,220.0,220.0,,False
+1883,SENS,"AI, logbook",,79.0,250.0,250.0,,False
+1883,SENS,"AI, logbook+3, original rule",,79.0,222.0,222.0,,False
+1883,SENS,"AI, logbook+3",,79.0,222.0,222.0,,False
+1884,SENS,Gauge alarms (ARC normal ranges),298.0,137.0,297.0,297.0,1.0,False
+1884,SENS,"AI, logbook, original rule",298.0,137.0,50.0,139.0,159.0,True
+1884,SENS,"AI, logbook",298.0,137.0,60.0,139.0,159.0,True
+1884,SENS,"AI, logbook+3, original rule",298.0,137.0,215.0,215.0,83.0,False
+1884,SENS,"AI, logbook+3",298.0,137.0,215.0,215.0,83.0,False
+1892,SENS,Gauge alarms (ARC normal ranges),257.0,81.0,37.0,176.0,81.0,True
+1892,SENS,"AI, logbook, original rule",257.0,81.0,152.0,152.0,105.0,False
+1892,SENS,"AI, logbook",257.0,81.0,157.0,157.0,100.0,False
+1892,SENS,"AI, logbook+3, original rule",257.0,81.0,173.0,173.0,84.0,False
+1892,SENS,"AI, logbook+3",257.0,81.0,173.0,173.0,84.0,False
+1894,SENS,Gauge alarms (ARC normal ranges),,108.0,,,,False
+1894,SENS,"AI, logbook, original rule",,108.0,280.0,280.0,,False
+1894,SENS,"AI, logbook",,108.0,,,,False
+1894,SENS,"AI, logbook+3, original rule",,108.0,280.0,280.0,,False
+1894,SENS,"AI, logbook+3",,108.0,280.0,280.0,,False
+1899,SENS,Gauge alarms (ARC normal ranges),,72.0,,,,False
+1899,SENS,"AI, logbook, original rule",,72.0,220.0,220.0,,False
+1899,SENS,"AI, logbook",,72.0,241.0,241.0,,False
+1899,SENS,"AI, logbook+3, original rule",,72.0,241.0,241.0,,False
+1899,SENS,"AI, logbook+3",,72.0,241.0,241.0,,False

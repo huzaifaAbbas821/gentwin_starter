@@ -57,10 +57,11 @@ def _episode_split(ep_fault, rng, share):
 
 def split_episodes(d):
     """Test = 25% of the episodes of each fault. The v2 episodes are split exactly as before (seed 0); the extra
-    healthy episodes of v3 get their own split (seed 1), so adding them does not move any v2 episode."""
+    healthy episodes of v3 get their own split (seed 1) and the v4 episodes theirs (seed 3; seed 2 is the validation
+    split), so adding episodes never moves an earlier episode between train and test."""
     ep = d.groupby("episode").agg(fault=("fault", "first"), batch=("batch", "first"))
     test = []
-    for batch, seed in (("v2", SEED), ("extra_healthy", SEED + 1)):
+    for batch, seed in (("v2", SEED), ("extra_healthy", SEED + 1), ("v4_extra", SEED + 3)):
         part = ep[ep.batch == batch].fault
         if len(part):
             test += _episode_split(part, np.random.default_rng(seed), 0.25)
