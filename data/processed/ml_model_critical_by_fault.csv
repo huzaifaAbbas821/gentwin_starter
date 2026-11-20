@@ -1,0 +1,161 @@
+sensors,model,fault,critical_readings,called_Normal,caught_High_or_Critical,caught_pct
+logbook,XGBoost,AF,991,746,9,0.9
+logbook,XGBoost,BATT,1055,0,1055,100.0
+logbook,XGBoost,CAC,1049,0,1049,100.0
+logbook,XGBoost,COOL,1531,0,1531,100.0
+logbook,XGBoost,FUELF,576,0,576,100.0
+logbook,XGBoost,INJ,1457,723,234,16.1
+logbook,XGBoost,OILC,1598,0,1575,98.6
+logbook,XGBoost,OILP,925,0,925,100.0
+logbook,XGBoost,SENS,807,0,807,100.0
+logbook,XGBoost,TC,1064,260,598,56.2
+logbook,Random Forest,AF,991,752,0,0.0
+logbook,Random Forest,BATT,1055,0,1055,100.0
+logbook,Random Forest,CAC,1049,0,1049,100.0
+logbook,Random Forest,COOL,1531,0,1531,100.0
+logbook,Random Forest,FUELF,576,0,576,100.0
+logbook,Random Forest,INJ,1457,831,123,8.4
+logbook,Random Forest,OILC,1598,0,1528,95.6
+logbook,Random Forest,OILP,925,0,925,100.0
+logbook,Random Forest,SENS,807,0,807,100.0
+logbook,Random Forest,TC,1064,336,557,52.3
+logbook,LightGBM,AF,991,732,35,3.5
+logbook,LightGBM,BATT,1055,0,1055,100.0
+logbook,LightGBM,CAC,1049,0,1049,100.0
+logbook,LightGBM,COOL,1531,0,1531,100.0
+logbook,LightGBM,FUELF,576,0,576,100.0
+logbook,LightGBM,INJ,1457,734,326,22.4
+logbook,LightGBM,OILC,1598,0,1569,98.2
+logbook,LightGBM,OILP,925,0,925,100.0
+logbook,LightGBM,SENS,807,0,807,100.0
+logbook,LightGBM,TC,1064,236,653,61.4
+logbook,Extra Trees,AF,991,890,0,0.0
+logbook,Extra Trees,BATT,1055,0,1055,100.0
+logbook,Extra Trees,CAC,1049,0,1049,100.0
+logbook,Extra Trees,COOL,1531,0,1531,100.0
+logbook,Extra Trees,FUELF,576,0,576,100.0
+logbook,Extra Trees,INJ,1457,1048,32,2.2
+logbook,Extra Trees,OILC,1598,0,1521,95.2
+logbook,Extra Trees,OILP,925,0,925,100.0
+logbook,Extra Trees,SENS,807,0,807,100.0
+logbook,Extra Trees,TC,1064,482,368,34.6
+logbook,HistGradientBoosting,AF,991,712,45,4.5
+logbook,HistGradientBoosting,BATT,1055,0,1055,100.0
+logbook,HistGradientBoosting,CAC,1049,0,1049,100.0
+logbook,HistGradientBoosting,COOL,1531,0,1531,100.0
+logbook,HistGradientBoosting,FUELF,576,0,576,100.0
+logbook,HistGradientBoosting,INJ,1457,659,363,24.9
+logbook,HistGradientBoosting,OILC,1598,0,1567,98.1
+logbook,HistGradientBoosting,OILP,925,0,925,100.0
+logbook,HistGradientBoosting,SENS,807,0,807,100.0
+logbook,HistGradientBoosting,TC,1064,171,676,63.5
+logbook,1D-CNN,AF,991,640,104,10.5
+logbook,1D-CNN,BATT,1055,0,1055,100.0
+logbook,1D-CNN,CAC,1049,0,1049,100.0
+logbook,1D-CNN,COOL,1531,0,1531,100.0
+logbook,1D-CNN,FUELF,576,0,576,100.0
+logbook,1D-CNN,INJ,1457,504,353,24.2
+logbook,1D-CNN,OILC,1598,0,1520,95.1
+logbook,1D-CNN,OILP,925,0,925,100.0
+logbook,1D-CNN,SENS,807,0,807,100.0
+logbook,1D-CNN,TC,1064,190,597,56.1
+logbook,MLP,AF,991,565,270,27.2
+logbook,MLP,BATT,1055,0,1055,100.0
+logbook,MLP,CAC,1049,0,1049,100.0
+logbook,MLP,COOL,1531,0,1531,100.0
+logbook,MLP,FUELF,576,0,576,100.0
+logbook,MLP,INJ,1457,632,487,33.4
+logbook,MLP,OILC,1598,0,1566,98.0
+logbook,MLP,OILP,925,0,925,100.0
+logbook,MLP,SENS,807,0,807,100.0
+logbook,MLP,TC,1064,254,617,58.0
+logbook,Logistic Regression,AF,991,615,96,9.7
+logbook,Logistic Regression,BATT,1055,0,1055,100.0
+logbook,Logistic Regression,CAC,1049,0,1049,100.0
+logbook,Logistic Regression,COOL,1531,0,1531,100.0
+logbook,Logistic Regression,FUELF,576,0,576,100.0
+logbook,Logistic Regression,INJ,1457,419,598,41.0
+logbook,Logistic Regression,OILC,1598,0,1581,98.9
+logbook,Logistic Regression,OILP,925,0,916,99.0
+logbook,Logistic Regression,SENS,807,0,805,99.8
+logbook,Logistic Regression,TC,1064,175,689,64.8
+logbook+3,XGBoost,AF,991,0,991,100.0
+logbook+3,XGBoost,BATT,1055,0,1055,100.0
+logbook+3,XGBoost,CAC,1049,0,1049,100.0
+logbook+3,XGBoost,COOL,1531,0,1531,100.0
+logbook+3,XGBoost,FUELF,576,0,576,100.0
+logbook+3,XGBoost,INJ,1457,0,1457,100.0
+logbook+3,XGBoost,OILC,1598,0,1529,95.7
+logbook+3,XGBoost,OILP,925,0,925,100.0
+logbook+3,XGBoost,SENS,807,0,807,100.0
+logbook+3,XGBoost,TC,1064,0,1064,100.0
+logbook+3,Random Forest,AF,991,0,991,100.0
+logbook+3,Random Forest,BATT,1055,0,1055,100.0
+logbook+3,Random Forest,CAC,1049,0,1049,100.0
+logbook+3,Random Forest,COOL,1531,0,1531,100.0
+logbook+3,Random Forest,FUELF,576,0,576,100.0
+logbook+3,Random Forest,INJ,1457,0,1457,100.0
+logbook+3,Random Forest,OILC,1598,0,1502,94.0
+logbook+3,Random Forest,OILP,925,0,923,99.8
+logbook+3,Random Forest,SENS,807,0,807,100.0
+logbook+3,Random Forest,TC,1064,0,1064,100.0
+logbook+3,LightGBM,AF,991,0,991,100.0
+logbook+3,LightGBM,BATT,1055,0,1055,100.0
+logbook+3,LightGBM,CAC,1049,0,1049,100.0
+logbook+3,LightGBM,COOL,1531,0,1531,100.0
+logbook+3,LightGBM,FUELF,576,0,576,100.0
+logbook+3,LightGBM,INJ,1457,0,1457,100.0
+logbook+3,LightGBM,OILC,1598,0,1547,96.8
+logbook+3,LightGBM,OILP,925,0,925,100.0
+logbook+3,LightGBM,SENS,807,0,807,100.0
+logbook+3,LightGBM,TC,1064,0,1064,100.0
+logbook+3,Extra Trees,AF,991,0,991,100.0
+logbook+3,Extra Trees,BATT,1055,0,1055,100.0
+logbook+3,Extra Trees,CAC,1049,0,1049,100.0
+logbook+3,Extra Trees,COOL,1531,0,1531,100.0
+logbook+3,Extra Trees,FUELF,576,0,576,100.0
+logbook+3,Extra Trees,INJ,1457,0,1457,100.0
+logbook+3,Extra Trees,OILC,1598,0,1536,96.1
+logbook+3,Extra Trees,OILP,925,0,925,100.0
+logbook+3,Extra Trees,SENS,807,0,807,100.0
+logbook+3,Extra Trees,TC,1064,0,1064,100.0
+logbook+3,HistGradientBoosting,AF,991,0,991,100.0
+logbook+3,HistGradientBoosting,BATT,1055,0,1055,100.0
+logbook+3,HistGradientBoosting,CAC,1049,0,1049,100.0
+logbook+3,HistGradientBoosting,COOL,1531,0,1531,100.0
+logbook+3,HistGradientBoosting,FUELF,576,0,576,100.0
+logbook+3,HistGradientBoosting,INJ,1457,0,1457,100.0
+logbook+3,HistGradientBoosting,OILC,1598,0,1554,97.2
+logbook+3,HistGradientBoosting,OILP,925,0,925,100.0
+logbook+3,HistGradientBoosting,SENS,807,0,807,100.0
+logbook+3,HistGradientBoosting,TC,1064,0,1064,100.0
+logbook+3,1D-CNN,AF,991,0,991,100.0
+logbook+3,1D-CNN,BATT,1055,0,1055,100.0
+logbook+3,1D-CNN,CAC,1049,0,1049,100.0
+logbook+3,1D-CNN,COOL,1531,0,1531,100.0
+logbook+3,1D-CNN,FUELF,576,0,576,100.0
+logbook+3,1D-CNN,INJ,1457,0,1457,100.0
+logbook+3,1D-CNN,OILC,1598,0,1595,99.8
+logbook+3,1D-CNN,OILP,925,0,925,100.0
+logbook+3,1D-CNN,SENS,807,0,807,100.0
+logbook+3,1D-CNN,TC,1064,0,1064,100.0
+logbook+3,MLP,AF,991,0,991,100.0
+logbook+3,MLP,BATT,1055,0,1055,100.0
+logbook+3,MLP,CAC,1049,0,1049,100.0
+logbook+3,MLP,COOL,1531,0,1531,100.0
+logbook+3,MLP,FUELF,576,0,576,100.0
+logbook+3,MLP,INJ,1457,0,1457,100.0
+logbook+3,MLP,OILC,1598,0,1510,94.5
+logbook+3,MLP,OILP,925,0,925,100.0
+logbook+3,MLP,SENS,807,0,807,100.0
+logbook+3,MLP,TC,1064,0,1064,100.0
+logbook+3,Logistic Regression,AF,991,0,991,100.0
+logbook+3,Logistic Regression,BATT,1055,0,1055,100.0
+logbook+3,Logistic Regression,CAC,1049,0,1049,100.0
+logbook+3,Logistic Regression,COOL,1531,0,1531,100.0
+logbook+3,Logistic Regression,FUELF,576,0,576,100.0
+logbook+3,Logistic Regression,INJ,1457,0,1457,100.0
+logbook+3,Logistic Regression,OILC,1598,0,1561,97.7
+logbook+3,Logistic Regression,OILP,925,0,925,100.0
+logbook+3,Logistic Regression,SENS,807,26,778,96.4
+logbook+3,Logistic Regression,TC,1064,0,1064,100.0

@@ -618,6 +618,16 @@ false alarms (28% vs 9% for XGBoost, logbook). (3) The sensors matter far more t
 0.18 for every model. (4) The platform keeps the `09_train_models.py` models; the winners are saved as
 `models/health_*_best.joblib` and are not used until the student decides to switch.
 
+**Detailed test metrics** (`scripts/09d_model_metrics.py`, from the saved models, nothing retrained;
+`docs/model_metrics_detailed.md`, `data/processed/ml_model_metrics_detailed.csv`, `ml_model_confusion_matrices.csv`,
+`ml_model_critical_by_fault.csv`, `docs/figures/ml_confusion_all_*.png`). Test: 144,000 readings (Normal 68,539,
+Warning 47,191, High 17,217, Critical 11,053). XGBoost, logbook: accuracy 0.683, balanced accuracy 0.652, macro
+precision / recall / F1 0.711 / 0.652 / 0.663; recall Normal 0.91, Warning 0.37, High 0.62, Critical 0.70; precision
+Critical 0.72. Warning is the weak class: 55% of true Warning readings are called Normal. All 1,729 true Critical
+readings it calls Normal are air-filter (746), injector (723) or turbocharger (260) faults, the three the logbook
+cannot see; every other fault is caught at Critical 99–100%. XGBoost, +3 sensors: accuracy 0.811, balanced 0.836;
+recall 0.94 / 0.56 / 0.91 / 0.93; no true Critical reading is called Normal.
+
 ## Next
 
 Retrain with technician labels; give the twin a sea-water / engine-room temperature input; thesis write-up and defense demo script.

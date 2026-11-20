@@ -1,0 +1,257 @@
+sensors,model,true,predicted,count
+logbook,XGBoost,Normal,Normal,62317
+logbook,XGBoost,Normal,Warning,5383
+logbook,XGBoost,Normal,High,82
+logbook,XGBoost,Normal,Critical,757
+logbook,XGBoost,Warning,Normal,25996
+logbook,XGBoost,Warning,Warning,17594
+logbook,XGBoost,Warning,High,2500
+logbook,XGBoost,Warning,Critical,1101
+logbook,XGBoost,High,Normal,3664
+logbook,XGBoost,High,Warning,1725
+logbook,XGBoost,High,High,10693
+logbook,XGBoost,High,Critical,1135
+logbook,XGBoost,Critical,Normal,1729
+logbook,XGBoost,Critical,Warning,965
+logbook,XGBoost,Critical,High,587
+logbook,XGBoost,Critical,Critical,7772
+logbook,Random Forest,Normal,Normal,63007
+logbook,Random Forest,Normal,Warning,4901
+logbook,Random Forest,Normal,High,81
+logbook,Random Forest,Normal,Critical,550
+logbook,Random Forest,Warning,Normal,26810
+logbook,Random Forest,Warning,Warning,18378
+logbook,Random Forest,Warning,High,1161
+logbook,Random Forest,Warning,Critical,842
+logbook,Random Forest,High,Normal,3790
+logbook,Random Forest,High,Warning,2210
+logbook,Random Forest,High,High,10439
+logbook,Random Forest,High,Critical,778
+logbook,Random Forest,Critical,Normal,1919
+logbook,Random Forest,Critical,Warning,983
+logbook,Random Forest,Critical,High,628
+logbook,Random Forest,Critical,Critical,7523
+logbook,LightGBM,Normal,Normal,58589
+logbook,LightGBM,Normal,Warning,8761
+logbook,LightGBM,Normal,High,290
+logbook,LightGBM,Normal,Critical,899
+logbook,LightGBM,Warning,Normal,23038
+logbook,LightGBM,Warning,Warning,20749
+logbook,LightGBM,Warning,High,2094
+logbook,LightGBM,Warning,Critical,1310
+logbook,LightGBM,High,Normal,3273
+logbook,LightGBM,High,Warning,2177
+logbook,LightGBM,High,High,10286
+logbook,LightGBM,High,Critical,1481
+logbook,LightGBM,Critical,Normal,1702
+logbook,LightGBM,Critical,Warning,825
+logbook,LightGBM,Critical,High,710
+logbook,LightGBM,Critical,Critical,7816
+logbook,Extra Trees,Normal,Normal,65881
+logbook,Extra Trees,Normal,Warning,2519
+logbook,Extra Trees,Normal,High,90
+logbook,Extra Trees,Normal,Critical,49
+logbook,Extra Trees,Warning,Normal,29140
+logbook,Extra Trees,Warning,Warning,16214
+logbook,Extra Trees,Warning,High,1566
+logbook,Extra Trees,Warning,Critical,271
+logbook,Extra Trees,High,Normal,4500
+logbook,Extra Trees,High,Warning,1581
+logbook,Extra Trees,High,High,10754
+logbook,Extra Trees,High,Critical,382
+logbook,Extra Trees,Critical,Normal,2420
+logbook,Extra Trees,Critical,Warning,769
+logbook,Extra Trees,Critical,High,738
+logbook,Extra Trees,Critical,Critical,7126
+logbook,HistGradientBoosting,Normal,Normal,55849
+logbook,HistGradientBoosting,Normal,Warning,11234
+logbook,HistGradientBoosting,Normal,High,533
+logbook,HistGradientBoosting,Normal,Critical,923
+logbook,HistGradientBoosting,Warning,Normal,21140
+logbook,HistGradientBoosting,Warning,Warning,22350
+logbook,HistGradientBoosting,Warning,High,2397
+logbook,HistGradientBoosting,Warning,Critical,1304
+logbook,HistGradientBoosting,High,Normal,3115
+logbook,HistGradientBoosting,High,Warning,2367
+logbook,HistGradientBoosting,High,High,10354
+logbook,HistGradientBoosting,High,Critical,1381
+logbook,HistGradientBoosting,Critical,Normal,1542
+logbook,HistGradientBoosting,Critical,Warning,917
+logbook,HistGradientBoosting,Critical,High,914
+logbook,HistGradientBoosting,Critical,Critical,7680
+logbook,1D-CNN,Normal,Normal,48840
+logbook,1D-CNN,Normal,Warning,17546
+logbook,1D-CNN,Normal,High,985
+logbook,1D-CNN,Normal,Critical,1168
+logbook,1D-CNN,Warning,Normal,18834
+logbook,1D-CNN,Warning,Warning,24485
+logbook,1D-CNN,Warning,High,2746
+logbook,1D-CNN,Warning,Critical,1126
+logbook,1D-CNN,High,Normal,2674
+logbook,1D-CNN,High,Warning,3239
+logbook,1D-CNN,High,High,9675
+logbook,1D-CNN,High,Critical,1629
+logbook,1D-CNN,Critical,Normal,1334
+logbook,1D-CNN,Critical,Warning,1202
+logbook,1D-CNN,Critical,High,966
+logbook,1D-CNN,Critical,Critical,7551
+logbook,MLP,Normal,Normal,49530
+logbook,MLP,Normal,Warning,12496
+logbook,MLP,Normal,High,4338
+logbook,MLP,Normal,Critical,2175
+logbook,MLP,Warning,Normal,19860
+logbook,MLP,Warning,Warning,19505
+logbook,MLP,Warning,High,6090
+logbook,MLP,Warning,Critical,1736
+logbook,MLP,High,Normal,2706
+logbook,MLP,High,Warning,2386
+logbook,MLP,High,High,10694
+logbook,MLP,High,Critical,1431
+logbook,MLP,Critical,Normal,1451
+logbook,MLP,Critical,Warning,719
+logbook,MLP,Critical,High,1588
+logbook,MLP,Critical,Critical,7295
+logbook,Logistic Regression,Normal,Normal,47692
+logbook,Logistic Regression,Normal,Warning,17911
+logbook,Logistic Regression,Normal,High,2603
+logbook,Logistic Regression,Normal,Critical,333
+logbook,Logistic Regression,Warning,Normal,19913
+logbook,Logistic Regression,Warning,Warning,17778
+logbook,Logistic Regression,Warning,High,8555
+logbook,Logistic Regression,Warning,Critical,945
+logbook,Logistic Regression,High,Normal,2530
+logbook,Logistic Regression,High,Warning,3112
+logbook,Logistic Regression,High,High,6643
+logbook,Logistic Regression,High,Critical,4932
+logbook,Logistic Regression,Critical,Normal,1209
+logbook,Logistic Regression,Critical,Warning,948
+logbook,Logistic Regression,Critical,High,3071
+logbook,Logistic Regression,Critical,Critical,5825
+logbook+3,XGBoost,Normal,Normal,64539
+logbook+3,XGBoost,Normal,Warning,3965
+logbook+3,XGBoost,Normal,High,35
+logbook+3,XGBoost,Normal,Critical,0
+logbook+3,XGBoost,Warning,Normal,18985
+logbook+3,XGBoost,Warning,Warning,26234
+logbook+3,XGBoost,Warning,High,1942
+logbook+3,XGBoost,Warning,Critical,30
+logbook+3,XGBoost,High,Normal,94
+logbook+3,XGBoost,High,Warning,970
+logbook+3,XGBoost,High,High,15700
+logbook+3,XGBoost,High,Critical,453
+logbook+3,XGBoost,Critical,Normal,0
+logbook+3,XGBoost,Critical,Warning,69
+logbook+3,XGBoost,Critical,High,666
+logbook+3,XGBoost,Critical,Critical,10318
+logbook+3,Random Forest,Normal,Normal,66167
+logbook+3,Random Forest,Normal,Warning,2355
+logbook+3,Random Forest,Normal,High,16
+logbook+3,Random Forest,Normal,Critical,1
+logbook+3,Random Forest,Warning,Normal,20758
+logbook+3,Random Forest,Warning,Warning,25156
+logbook+3,Random Forest,Warning,High,1231
+logbook+3,Random Forest,Warning,Critical,46
+logbook+3,Random Forest,High,Normal,120
+logbook+3,Random Forest,High,Warning,1214
+logbook+3,Random Forest,High,High,15438
+logbook+3,Random Forest,High,Critical,445
+logbook+3,Random Forest,Critical,Normal,0
+logbook+3,Random Forest,Critical,Warning,98
+logbook+3,Random Forest,Critical,High,608
+logbook+3,Random Forest,Critical,Critical,10347
+logbook+3,LightGBM,Normal,Normal,64232
+logbook+3,LightGBM,Normal,Warning,4243
+logbook+3,LightGBM,Normal,High,63
+logbook+3,LightGBM,Normal,Critical,1
+logbook+3,LightGBM,Warning,Normal,18828
+logbook+3,LightGBM,Warning,Warning,26303
+logbook+3,LightGBM,Warning,High,1995
+logbook+3,LightGBM,Warning,Critical,65
+logbook+3,LightGBM,High,Normal,87
+logbook+3,LightGBM,High,Warning,908
+logbook+3,LightGBM,High,High,15516
+logbook+3,LightGBM,High,Critical,706
+logbook+3,LightGBM,Critical,Normal,0
+logbook+3,LightGBM,Critical,Warning,51
+logbook+3,LightGBM,Critical,High,625
+logbook+3,LightGBM,Critical,Critical,10377
+logbook+3,Extra Trees,Normal,Normal,67530
+logbook+3,Extra Trees,Normal,Warning,996
+logbook+3,Extra Trees,Normal,High,13
+logbook+3,Extra Trees,Normal,Critical,0
+logbook+3,Extra Trees,Warning,Normal,23161
+logbook+3,Extra Trees,Warning,Warning,22363
+logbook+3,Extra Trees,Warning,High,1579
+logbook+3,Extra Trees,Warning,Critical,88
+logbook+3,Extra Trees,High,Normal,329
+logbook+3,Extra Trees,High,Warning,968
+logbook+3,Extra Trees,High,High,15544
+logbook+3,Extra Trees,High,Critical,376
+logbook+3,Extra Trees,Critical,Normal,0
+logbook+3,Extra Trees,Critical,Warning,62
+logbook+3,Extra Trees,Critical,High,736
+logbook+3,Extra Trees,Critical,Critical,10255
+logbook+3,HistGradientBoosting,Normal,Normal,63012
+logbook+3,HistGradientBoosting,Normal,Warning,5503
+logbook+3,HistGradientBoosting,Normal,High,24
+logbook+3,HistGradientBoosting,Normal,Critical,0
+logbook+3,HistGradientBoosting,Warning,Normal,18052
+logbook+3,HistGradientBoosting,Warning,Warning,27343
+logbook+3,HistGradientBoosting,Warning,High,1749
+logbook+3,HistGradientBoosting,Warning,Critical,47
+logbook+3,HistGradientBoosting,High,Normal,83
+logbook+3,HistGradientBoosting,High,Warning,1061
+logbook+3,HistGradientBoosting,High,High,15382
+logbook+3,HistGradientBoosting,High,Critical,691
+logbook+3,HistGradientBoosting,Critical,Normal,0
+logbook+3,HistGradientBoosting,Critical,Warning,44
+logbook+3,HistGradientBoosting,Critical,High,693
+logbook+3,HistGradientBoosting,Critical,Critical,10316
+logbook+3,1D-CNN,Normal,Normal,50564
+logbook+3,1D-CNN,Normal,Warning,17667
+logbook+3,1D-CNN,Normal,High,308
+logbook+3,1D-CNN,Normal,Critical,0
+logbook+3,1D-CNN,Warning,Normal,12878
+logbook+3,1D-CNN,Warning,Warning,31084
+logbook+3,1D-CNN,Warning,High,3135
+logbook+3,1D-CNN,Warning,Critical,94
+logbook+3,1D-CNN,High,Normal,69
+logbook+3,1D-CNN,High,Warning,997
+logbook+3,1D-CNN,High,High,14443
+logbook+3,1D-CNN,High,Critical,1708
+logbook+3,1D-CNN,Critical,Normal,0
+logbook+3,1D-CNN,Critical,Warning,3
+logbook+3,1D-CNN,Critical,High,475
+logbook+3,1D-CNN,Critical,Critical,10575
+logbook+3,MLP,Normal,Normal,56780
+logbook+3,MLP,Normal,Warning,11607
+logbook+3,MLP,Normal,High,151
+logbook+3,MLP,Normal,Critical,1
+logbook+3,MLP,Warning,Normal,15975
+logbook+3,MLP,Warning,Warning,29204
+logbook+3,MLP,Warning,High,1894
+logbook+3,MLP,Warning,Critical,118
+logbook+3,MLP,High,Normal,112
+logbook+3,MLP,High,Warning,1575
+logbook+3,MLP,High,High,14988
+logbook+3,MLP,High,Critical,542
+logbook+3,MLP,Critical,Normal,0
+logbook+3,MLP,Critical,Warning,88
+logbook+3,MLP,Critical,High,1050
+logbook+3,MLP,Critical,Critical,9915
+logbook+3,Logistic Regression,Normal,Normal,55028
+logbook+3,Logistic Regression,Normal,Warning,13378
+logbook+3,Logistic Regression,Normal,High,131
+logbook+3,Logistic Regression,Normal,Critical,2
+logbook+3,Logistic Regression,Warning,Normal,17046
+logbook+3,Logistic Regression,Warning,Warning,24326
+logbook+3,Logistic Regression,Warning,High,5783
+logbook+3,Logistic Regression,Warning,Critical,36
+logbook+3,Logistic Regression,High,Normal,343
+logbook+3,Logistic Regression,High,Warning,2295
+logbook+3,Logistic Regression,High,High,12203
+logbook+3,Logistic Regression,High,Critical,2376
+logbook+3,Logistic Regression,Critical,Normal,26
+logbook+3,Logistic Regression,Critical,Warning,40
+logbook+3,Logistic Regression,Critical,High,2557
+logbook+3,Logistic Regression,Critical,Critical,8430
