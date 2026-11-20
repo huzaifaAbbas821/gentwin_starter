@@ -628,6 +628,50 @@ readings it calls Normal are air-filter (746), injector (723) or turbocharger (2
 cannot see; every other fault is caught at Critical 99–100%. XGBoost, +3 sensors: accuracy 0.811, balanced 0.836;
 recall 0.94 / 0.56 / 0.91 / 0.93; no true Critical reading is called Normal.
 
+## Platform switched to XGBoost (done, 20 Nov 2026)
+
+Code: `twin/ml.py` (XGBoost with text labels and balanced class weights, the settings chosen in the comparison),
+`scripts/09_train_models.py` (health and fault models now XGBoost; the readings-to-Critical regressor stays
+HistGradientBoosting, it was not part of the comparison). `requirements.txt` adds xgboost 3.4.1. The previous
+HistGradientBoosting models are kept in `models/backup_hgb_v4/`. Settings (best of 6 in the comparison): logbook
+300 trees, depth 4, learning rate 0.03; +3 sensors 500 trees, depth 6, learning rate 0.03; both subsample 0.8,
+column sample 0.7. For +3 sensors Random Forest won the comparison's tie-break; XGBoost was inside the tie (0.001
+higher balanced accuracy) and is about 10 times faster to train, so the student chose XGBoost for both sensor sets.
+`09_train_models.py` took 28 minutes on the office PC. Its test results are identical to the XGBoost of the
+comparison (`09d_model_metrics.py`, row "Platform model (09)").
+
+**Test results, XGBoost (HistGradientBoosting v4 in brackets).**
+
+| Task | Logbook gauges only | Logbook + 3 extra sensors |
+|---|---|---|
+| Health class, balanced accuracy | 0.652 (0.638) | 0.836 (0.824) |
+| Accuracy (all readings) | 0.683 | 0.811 |
+| Macro precision / recall / F1 | 0.711 / 0.652 / 0.663 | 0.856 / 0.836 / 0.836 |
+| Critical precision / recall | 0.722 / 0.703 (recall 0.661) | 0.955 / 0.934 (recall 0.917) |
+| Fault type (from High onwards), balanced accuracy | 0.731 (0.711) | 0.976 (0.973) |
+| Readings left until Critical, mean error (unchanged model) | 52.1 | 41.8 |
+
+| System (test episodes) | Warned before Critical (of 181) | At least a day ahead | Median lead | Healthy with a false alarm (of 100) | Alarm before the fault started (of 380) |
+|---|---|---|---|---|---|
+| Gauge alarms (ARC normal ranges) | 30% (55) | 22% (40) | 2 | 7 | 22 |
+| XGBoost, logbook, original rule | 76% (138) | 73% (132) | 57 | 9 | 26 |
+| **XGBoost, logbook, tuned rule** (chance >= 0.6, 3 in a row) | **75% (135)** | **70% (126)** | 56 | **2** | **7** |
+| **XGBoost, + 3** (original rule kept) | **99% (179)** | **94% (170)** | 51 | **2** | **1** |
+
+Against HistGradientBoosting v4 the tuned logbook AI warns earlier and more often (a day ahead 65% → 70%) with the
+same healthy false alarms (2 of 100) and one fewer alarm before onset (8 → 7 of 380). With +3 sensors the warning
+is the same (99% / 94%) but healthy false alarms rise from 0 to 2 of 100.
+
+**Real ARC Gloria logbook (XGBoost).** 75% Normal, 20% Warning, 5% High or Critical (HistGradientBoosting v4: 81 / 14 / 5).
+Alarms over the 8,845 real readings: 41 with the original rule, **15 with the tuned rule** (v4: 43 and 17). XGBoost
+calls more real readings Warning but raises slightly fewer alarms. The longest stretch is again starboard 2025
+(21–23 Jul, suggested lube-oil pressure loss); of the 26 starboard 2025 readings at or below 42 psi, 9 are called High.
+Without real fault labels this cannot be scored: flags remain leads for a technician.
+
+**Platform demo check (XGBoost).** GEN-04 (oil cooler) alert 12 Jul 23:00, GEN-03 (cooling-water pump) 13 Jul 00:00,
+GEN-05 (air filter, extra sensors) 13 Jul 03:00, each with the right suggested fault, about 3–4 days before the twin's
+Critical point; no early alert on GEN-04. 30 automated platform checks pass.
+
 ## Next
 
 Retrain with technician labels; give the twin a sea-water / engine-room temperature input; thesis write-up and defense demo script.

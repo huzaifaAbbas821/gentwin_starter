@@ -1,0 +1,50 @@
+Episodes: 1900  (train 1420 of which validation 355, test 480); healthy episodes: train 300, test 100; rows: train 426,000, test 144,000
+
+RESULTS ON THE TEST EPISODES
+1) Health class
+  sensors  balanced_accuracy  macro_F1  recall_Normal  recall_Warning  recall_High  recall_Critical
+  logbook               0.65      0.66           0.91            0.37         0.62             0.70
+logbook+3               0.84      0.84           0.94            0.56         0.91             0.93
+
+2) Fault type (from High onwards)
+  sensors  balanced_accuracy  macro_F1  recall_NONE  recall_AF  recall_INJ  recall_TC  recall_CAC  recall_COOL  recall_OILC  recall_OILP  recall_FUELF  recall_BATT  recall_SENS
+  logbook               0.73      0.72         0.72       0.12        0.16       0.33         1.0         0.99          0.9         0.99           1.0          1.0         0.83
+logbook+3               0.98      0.98         1.00       1.00        1.00       1.00         1.0         0.99          0.9         0.99           1.0          1.0         0.86
+
+3) Readings left until Critical (Warning and High rows)
+  sensors  MAE_readings  MAE_if_always_median
+  logbook          52.1                  64.5
+logbook+3          41.8                  64.5
+
+4) Alarm rule chosen on the VALIDATION episodes (fewest false alarms; warned a day ahead at most 5 points less often than the original rule)
+  sensors  threshold  run  warned_a_day_ahead  healthy_with_false_alarm  faulty_alarm_before_onset  any_false_alarm  chosen
+  logbook        NaN    3                0.74                      0.19                       0.06             0.09   False
+  logbook        0.6    3                0.69                      0.08                       0.03             0.04    True
+logbook+3        NaN    3                0.98                      0.00                       0.00             0.00    True
+   logbook: chance of High+Critical >= 0.6, 3 readings in a row
+   logbook+3: top class High/Critical, 3 readings in a row
+
+5) Early warning on the TEST episodes (alarm before the fault started = false alarm, not a warning)
+                                  episodes  warned_before_critical  warned_a_day_ahead  median_lead_readings  healthy_episodes  healthy_with_false_alarm  faulty_alarm_before_onset  any_false_alarm
+system                                                                                                                                                                                              
+Gauge alarms (ARC normal ranges)       181                    0.30                0.22                   2.0               100                      0.07                       0.06             0.06
+AI, logbook, original rule             181                    0.76                0.73                  57.0               100                      0.09                       0.07             0.07
+AI, logbook                            181                    0.75                0.70                  56.0               100                      0.02                       0.02             0.02
+AI, logbook+3, original rule           181                    0.99                0.94                  51.0               100                      0.02                       0.00             0.01
+AI, logbook+3                          181                    0.99                0.94                  51.0               100                      0.02                       0.00             0.01
+
+   Share warned at least 24 readings (about a day) before Critical, by fault
+system  Gauge alarms (ARC normal ranges)  AI, logbook  AI, logbook+3
+fault                                                               
+AF                                  0.06         0.00           1.00
+BATT                                0.00         1.00           1.00
+CAC                                 0.00         1.00           0.94
+COOL                                1.00         1.00           1.00
+FUELF                               0.07         1.00           1.00
+INJ                                 0.06         0.06           0.88
+OILC                                0.38         0.75           0.79
+OILP                                0.10         0.95           0.95
+SENS                                0.12         0.94           0.94
+TC                                  0.16         0.21           0.95
+
+saved models/, data/processed/ml_alarm_rule.csv, docs/figures/ml_confusion.png and docs/figures/ml_early_warning.png

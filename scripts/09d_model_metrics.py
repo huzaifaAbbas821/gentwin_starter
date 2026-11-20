@@ -53,6 +53,7 @@ for _name in ("Encoded", "Oversampled", "SeqCNN", "CNNNet"):
 MODELS = ["XGBoost", "Random Forest", "LightGBM", "Extra Trees", "HistGradientBoosting", "1D-CNN", "MLP",
           "Logistic Regression"]
 CKPT = ROOT / "data/processed/ml_comparison_checkpoints"
+PLATFORM = "Platform model (09)"   # models/health_*.joblib, the model the platform uses (XGBoost since 20 Nov 2026)
 OUT_METRICS = ROOT / "data/processed/ml_model_metrics_detailed.csv"
 OUT_CM = ROOT / "data/processed/ml_model_confusion_matrices.csv"
 OUT_MD = ROOT / "docs/model_metrics_detailed.md"
@@ -75,12 +76,14 @@ def main():
         print(f"\n=== {set_name} ===")
         X = make_features(d, "episode", gauges).astype(np.float32)
         M.build_sequences(d, gauges)
-        for name in MODELS:
-            f = CKPT / tag / f"final_{M.safe(name)}.joblib"
+        for name in MODELS + [PLATFORM]:
+            f = (ROOT / f"models/health_{tag}.joblib") if name == PLATFORM else CKPT / tag / f"final_{M.safe(name)}.joblib"
             if not f.exists():
                 print(f"  {name}: no saved model ({f.name}), skipped")
                 continue
             mdl = joblib.load(f)
+            if name == PLATFORM:     # the file of 09_train_models.py holds the model and its feature list
+                mdl = mdl["model"]
             proba = mdl.predict_proba(M.model_input(name, X, test_rows))
             pred = np.asarray(mdl.classes_)[proba.argmax(1)]
             p, r, f1, s = precision_recall_fscore_support(y, pred, labels=CLASSES, zero_division=0)

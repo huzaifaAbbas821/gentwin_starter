@@ -127,6 +127,22 @@ logbook,Logistic Regression,Critical,Normal,1209
 logbook,Logistic Regression,Critical,Warning,948
 logbook,Logistic Regression,Critical,High,3071
 logbook,Logistic Regression,Critical,Critical,5825
+logbook,Platform model (09),Normal,Normal,62317
+logbook,Platform model (09),Normal,Warning,5383
+logbook,Platform model (09),Normal,High,82
+logbook,Platform model (09),Normal,Critical,757
+logbook,Platform model (09),Warning,Normal,25996
+logbook,Platform model (09),Warning,Warning,17594
+logbook,Platform model (09),Warning,High,2500
+logbook,Platform model (09),Warning,Critical,1101
+logbook,Platform model (09),High,Normal,3664
+logbook,Platform model (09),High,Warning,1725
+logbook,Platform model (09),High,High,10693
+logbook,Platform model (09),High,Critical,1135
+logbook,Platform model (09),Critical,Normal,1729
+logbook,Platform model (09),Critical,Warning,965
+logbook,Platform model (09),Critical,High,587
+logbook,Platform model (09),Critical,Critical,7772
 logbook+3,XGBoost,Normal,Normal,64539
 logbook+3,XGBoost,Normal,Warning,3965
 logbook+3,XGBoost,Normal,High,35
@@ -255,3 +271,19 @@ logbook+3,Logistic Regression,Critical,Normal,26
 logbook+3,Logistic Regression,Critical,Warning,40
 logbook+3,Logistic Regression,Critical,High,2557
 logbook+3,Logistic Regression,Critical,Critical,8430
+logbook+3,Platform model (09),Normal,Normal,64539
+logbook+3,Platform model (09),Normal,Warning,3965
+logbook+3,Platform model (09),Normal,High,35
+logbook+3,Platform model (09),Normal,Critical,0
+logbook+3,Platform model (09),Warning,Normal,18985
+logbook+3,Platform model (09),Warning,Warning,26234
+logbook+3,Platform model (09),Warning,High,1942
+logbook+3,Platform model (09),Warning,Critical,30
+logbook+3,Platform model (09),High,Normal,94
+logbook+3,Platform model (09),High,Warning,970
+logbook+3,Platform model (09),High,High,15700
+logbook+3,Platform model (09),High,Critical,453
+logbook+3,Platform model (09),Critical,Normal,0
+logbook+3,Platform model (09),Critical,Warning,69
+logbook+3,Platform model (09),Critical,High,666
+logbook+3,Platform model (09),Critical,Critical,10318

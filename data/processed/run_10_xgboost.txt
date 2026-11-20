@@ -1,0 +1,26 @@
+Predicted health of the REAL generators (% of readings)
+predicted_health  Normal  Warning  High  Critical  readings
+record                                                     
+port_2021           72.7     23.6   2.0       1.7      1351
+port_2023           80.6     18.8   0.6       0.0      3021
+port_2024           81.3      7.0   9.0       2.7       630
+port_2025           82.4     13.9   3.0       0.6       638
+stbd_2021           59.2     34.7   0.5       5.5       942
+stbd_2023           65.8     32.3   1.3       0.5      1262
+stbd_2024           89.9      4.3   5.8       0.0       346
+stbd_2025           69.5      4.0  26.6       0.0       655
+
+All readings: Normal 75%, Warning 20%, High or Critical 5%
+
+Longest stretch of High/Critical readings in each record, and the fault the model suggests most
+   record  longest High/Critical run (readings)       from         to            most suggested fault
+port_2021                                    10 2021-05-05 2021-05-13       OILC (Oil cooler fouling)
+port_2023                                     7 2023-12-01 2023-12-02       OILC (Oil cooler fouling)
+port_2024                                    14 2024-01-21 2024-01-21              SENS (Gauge drift)
+port_2025                                     9 2025-08-25 2025-08-25 CAC (Charge-air cooler fouling)
+stbd_2021                                    24 2021-08-03 2021-08-04 CAC (Charge-air cooler fouling)
+stbd_2023                                    18 2023-06-11 2023-06-12              SENS (Gauge drift)
+stbd_2024                                    12 2024-02-25 2024-02-26              SENS (Gauge drift)
+stbd_2025                                    35 2025-07-21 2025-07-23   OILP (Lube oil pressure loss)
+
+saved data/processed/arc_predictions.csv and docs/figures/arc_health.png

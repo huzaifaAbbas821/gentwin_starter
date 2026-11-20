@@ -79,6 +79,16 @@ logbook,Logistic Regression,OILC,1598,0,1581,98.9
 logbook,Logistic Regression,OILP,925,0,916,99.0
 logbook,Logistic Regression,SENS,807,0,805,99.8
 logbook,Logistic Regression,TC,1064,175,689,64.8
+logbook,Platform model (09),AF,991,746,9,0.9
+logbook,Platform model (09),BATT,1055,0,1055,100.0
+logbook,Platform model (09),CAC,1049,0,1049,100.0
+logbook,Platform model (09),COOL,1531,0,1531,100.0
+logbook,Platform model (09),FUELF,576,0,576,100.0
+logbook,Platform model (09),INJ,1457,723,234,16.1
+logbook,Platform model (09),OILC,1598,0,1575,98.6
+logbook,Platform model (09),OILP,925,0,925,100.0
+logbook,Platform model (09),SENS,807,0,807,100.0
+logbook,Platform model (09),TC,1064,260,598,56.2
 logbook+3,XGBoost,AF,991,0,991,100.0
 logbook+3,XGBoost,BATT,1055,0,1055,100.0
 logbook+3,XGBoost,CAC,1049,0,1049,100.0
@@ -159,3 +169,13 @@ logbook+3,Logistic Regression,OILC,1598,0,1561,97.7
 logbook+3,Logistic Regression,OILP,925,0,925,100.0
 logbook+3,Logistic Regression,SENS,807,26,778,96.4
 logbook+3,Logistic Regression,TC,1064,0,1064,100.0
+logbook+3,Platform model (09),AF,991,0,991,100.0
+logbook+3,Platform model (09),BATT,1055,0,1055,100.0
+logbook+3,Platform model (09),CAC,1049,0,1049,100.0
+logbook+3,Platform model (09),COOL,1531,0,1531,100.0
+logbook+3,Platform model (09),FUELF,576,0,576,100.0
+logbook+3,Platform model (09),INJ,1457,0,1457,100.0
+logbook+3,Platform model (09),OILC,1598,0,1529,95.7
+logbook+3,Platform model (09),OILP,925,0,925,100.0
+logbook+3,Platform model (09),SENS,807,0,807,100.0
+logbook+3,Platform model (09),TC,1064,0,1064,100.0

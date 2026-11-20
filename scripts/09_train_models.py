@@ -1,7 +1,8 @@
 """AI stage: train the models on the twin's dataset and compare them with ordinary gauge alarms.
 
 Data  : data/synthetic/gentwin_dataset.csv (run 08_generate_dataset.py first)
-Models: gradient-boosted trees (scikit-learn HistGradientBoosting) on the physics-informed features of twin/features.py
+Models: XGBoost (twin/ml.py; chosen in the 8-model comparison, docs/model_comparison.md) on the physics-informed
+        features of twin/features.py; the readings-to-Critical regressor stays scikit-learn HistGradientBoosting
         1) health class   Normal / Warning / High / Critical
         2) fault type     which of the 10 faults (from High onwards)
         3) steps to Critical  how many readings are left before the fault turns Critical (the predictive part)
@@ -26,13 +27,14 @@ from pathlib import Path
 import joblib
 import numpy as np
 import pandas as pd
-from sklearn.ensemble import HistGradientBoostingClassifier, HistGradientBoostingRegressor
+from sklearn.ensemble import HistGradientBoostingRegressor
 from sklearn.metrics import balanced_accuracy_score, confusion_matrix, f1_score, mean_absolute_error
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from twin.faults import CLASSES, FAULTS  # noqa: E402
 from twin.features import gauge_sets, make_features  # noqa: E402
+from twin.ml import classifier  # noqa: E402
 
 MODELS = ROOT / "models"
 SEED = 0
@@ -74,9 +76,10 @@ def split_validation(d, test):
     return d.episode.isin(_episode_split(ep, np.random.default_rng(SEED + 2), VAL_SHARE)).to_numpy()
 
 
-def model(kind):
+def model(kind, sensor_set=None):
+    """Classifiers: XGBoost with the settings chosen in the comparison (twin/ml.py). Regressor: HistGradientBoosting."""
     if kind == "clf":
-        return HistGradientBoostingClassifier(max_iter=300, learning_rate=0.08, class_weight="balanced", random_state=SEED)
+        return classifier(sensor_set)
     return HistGradientBoostingRegressor(max_iter=300, learning_rate=0.08, random_state=SEED)
 
 
@@ -150,7 +153,7 @@ def summarise(ew):
 
 def choose_rule(d, X, y, fit_rows, val, set_name):
     """Fit the health model on training-minus-validation episodes and pick the alarm rule on the validation episodes."""
-    m = model("clf").fit(X[fit_rows], y[fit_rows])
+    m = model("clf", set_name).fit(X[fit_rows], y[fit_rows])
     proba, classes = m.predict_proba(X[val]), list(m.classes_)
     cands = []
     for thr in THRESHOLD_GRID:
@@ -201,13 +204,14 @@ def main():
         rule, grid = choose_rule(d, X, y, ~test & ~val, val, set_name)
         rules[set_name] = rule
         grids.append(grid)
-        m = model("clf").fit(X[~test], y[~test])
+        m = model("clf", set_name).fit(X[~test], y[~test])
         p = m.predict(X[test])
         conf[set_name] = confusion_matrix(y[test], p, labels=CLASSES, normalize="true")
         results.append({"model": "health class", "sensors": set_name, "balanced_accuracy": balanced_accuracy_score(y[test], p),
                         "macro_F1": f1_score(y[test], p, average="macro"),
                         **{f"recall_{c}": conf[set_name][i, i] for i, c in enumerate(CLASSES)}})
-        joblib.dump({"model": m, "features": cols, "gauges": gauges, "alarm": rule}, MODELS / f"health_{tag}.joblib")
+        joblib.dump({"model": m, "features": cols, "gauges": gauges, "alarm": rule, "algorithm": "XGBoost"},
+                    MODELS / f"health_{tag}.joblib")
         proba_all, classes = m.predict_proba(X), list(m.classes_)
         systems[f"AI, {set_name}, original rule"] = (alarm_flags(proba_all, classes, None), ALARM_RUN)
         systems[f"AI, {set_name}"] = (alarm_flags(proba_all, classes, rule["threshold"]), rule["run"])
@@ -215,7 +219,7 @@ def main():
         # 2) fault type (rows from High onwards, plus healthy episodes)
         sel = (d.severity >= 1 / 3) | (d.fault == "NONE")
         yf = d.fault.to_numpy()
-        mf = model("clf").fit(X[sel & ~test], yf[sel & ~test])
+        mf = model("clf", set_name).fit(X[sel & ~test], yf[sel & ~test])
         pf = mf.predict(X[sel & test])
         results.append({"model": "fault type", "sensors": set_name,
                         "balanced_accuracy": balanced_accuracy_score(yf[sel & test], pf),

@@ -21,6 +21,7 @@ Made by `scripts/09d_model_metrics.py` from the models trained by `09b_compare_m
 | 1D-CNN | 0.629 | 0.619 | 0.635 | 0.619 | 0.626 | 0.628 |
 | MLP | 0.604 | 0.604 | 0.569 | 0.604 | 0.581 | 0.598 |
 | Logistic Regression | 0.541 | 0.496 | 0.480 | 0.496 | 0.486 | 0.539 |
+| Platform model (09) | 0.683 | 0.652 | 0.711 | 0.652 | 0.663 | 0.661 |
 
 ### XGBoost (logbook)
 
@@ -182,6 +183,26 @@ Confusion matrix (rows = truth, columns = what the AI says; count and share of t
 | **High** | 2,530 (15%) | 3,112 (18%) | 6,643 (39%) | 4,932 (29%) |
 | **Critical** | 1,209 (11%) | 948 (9%) | 3,071 (28%) | 5,825 (53%) |
 
+### Platform model (09) (logbook)
+
+| Class | Precision | Recall | F1 | Support |
+|---|---|---|---|---|
+| Normal | 0.665 | 0.909 | 0.768 | 68,539 |
+| Warning | 0.685 | 0.373 | 0.483 | 47,191 |
+| High | 0.771 | 0.621 | 0.688 | 17,217 |
+| Critical | 0.722 | 0.703 | 0.712 | 11,053 |
+| macro avg | 0.711 | 0.652 | 0.663 | 144,000 |
+| weighted avg | 0.689 | 0.683 | 0.661 | 144,000 |
+
+Confusion matrix (rows = truth, columns = what the AI says; count and share of the true class):
+
+| Truth \ AI says | Normal | Warning | High | Critical |
+|---|---|---|---|---|
+| **Normal** | 62,317 (91%) | 5,383 (8%) | 82 (0%) | 757 (1%) |
+| **Warning** | 25,996 (55%) | 17,594 (37%) | 2,500 (5%) | 1,101 (2%) |
+| **High** | 3,664 (21%) | 1,725 (10%) | 10,693 (62%) | 1,135 (7%) |
+| **Critical** | 1,729 (16%) | 965 (9%) | 587 (5%) | 7,772 (70%) |
+
 ![Confusion matrices](figures/ml_confusion_all_logbook.png)
 
 ## Logbook + 3 extra sensors
@@ -196,6 +217,7 @@ Confusion matrix (rows = truth, columns = what the AI says; count and share of t
 | 1D-CNN | 0.741 | 0.798 | 0.765 | 0.798 | 0.780 | 0.741 |
 | MLP | 0.770 | 0.804 | 0.808 | 0.804 | 0.805 | 0.768 |
 | Logistic Regression | 0.694 | 0.697 | 0.684 | 0.697 | 0.688 | 0.690 |
+| Platform model (09) | 0.811 | 0.836 | 0.856 | 0.836 | 0.836 | 0.801 |
 
 ### XGBoost (logbook+3)
 
@@ -357,6 +379,26 @@ Confusion matrix (rows = truth, columns = what the AI says; count and share of t
 | **High** | 343 (2%) | 2,295 (13%) | 12,203 (71%) | 2,376 (14%) |
 | **Critical** | 26 (0%) | 40 (0%) | 2,557 (23%) | 8,430 (76%) |
 
+### Platform model (09) (logbook+3)
+
+| Class | Precision | Recall | F1 | Support |
+|---|---|---|---|---|
+| Normal | 0.772 | 0.942 | 0.848 | 68,539 |
+| Warning | 0.840 | 0.556 | 0.669 | 47,191 |
+| High | 0.856 | 0.912 | 0.883 | 17,217 |
+| Critical | 0.955 | 0.934 | 0.944 | 11,053 |
+| macro avg | 0.856 | 0.836 | 0.836 | 144,000 |
+| weighted avg | 0.818 | 0.811 | 0.801 | 144,000 |
+
+Confusion matrix (rows = truth, columns = what the AI says; count and share of the true class):
+
+| Truth \ AI says | Normal | Warning | High | Critical |
+|---|---|---|---|---|
+| **Normal** | 64,539 (94%) | 3,965 (6%) | 35 (0%) | 0 (0%) |
+| **Warning** | 18,985 (40%) | 26,234 (56%) | 1,942 (4%) | 30 (0%) |
+| **High** | 94 (1%) | 970 (6%) | 15,700 (91%) | 453 (3%) |
+| **Critical** | 0 (0%) | 69 (1%) | 666 (6%) | 10,318 (93%) |
+
 ![Confusion matrices](figures/ml_confusion_all_logbook_plus3.png)
 
 ## Which Critical readings are missed? (true Critical readings, by fault)
@@ -375,6 +417,7 @@ Share of each fault's true Critical readings that the model calls High or Critic
 | 1D-CNN | 10% (640) | 100% (0) | 100% (0) | 100% (0) | 100% (0) | 24% (504) | 95% (0) | 100% (0) | 100% (0) | 56% (190) |
 | MLP | 27% (565) | 100% (0) | 100% (0) | 100% (0) | 100% (0) | 33% (632) | 98% (0) | 100% (0) | 100% (0) | 58% (254) |
 | Logistic Regression | 10% (615) | 100% (0) | 100% (0) | 100% (0) | 100% (0) | 41% (419) | 99% (0) | 99% (0) | 100% (0) | 65% (175) |
+| Platform model (09) | 1% (746) | 100% (0) | 100% (0) | 100% (0) | 100% (0) | 16% (723) | 99% (0) | 100% (0) | 100% (0) | 56% (260) |
 
 **logbook+3** (caught %; called Normal in brackets)
 
@@ -388,3 +431,4 @@ Share of each fault's true Critical readings that the model calls High or Critic
 | 1D-CNN | 100% (0) | 100% (0) | 100% (0) | 100% (0) | 100% (0) | 100% (0) | 100% (0) | 100% (0) | 100% (0) | 100% (0) |
 | MLP | 100% (0) | 100% (0) | 100% (0) | 100% (0) | 100% (0) | 100% (0) | 94% (0) | 100% (0) | 100% (0) | 100% (0) |
 | Logistic Regression | 100% (0) | 100% (0) | 100% (0) | 100% (0) | 100% (0) | 100% (0) | 98% (0) | 100% (0) | 96% (26) | 100% (0) |
+| Platform model (09) | 100% (0) | 100% (0) | 100% (0) | 100% (0) | 100% (0) | 100% (0) | 96% (0) | 100% (0) | 100% (0) | 100% (0) |

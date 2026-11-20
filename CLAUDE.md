@@ -73,20 +73,26 @@ python scripts\12_run_platform.py        # http://127.0.0.1:5000  manager/manage
 - M4 electrical: current 11.6 A (best line 11.5), frequency 0.09 Hz PASS. Governor isochronous.
 - Faults L3 vs Aalto: direction right in 32 of 32; size ratio median 0.73.
 - Logbook gauges cannot see air filter, injector, turbo faults; fuel flow meter + exhaust thermocouple + boost gauge fix it.
-- AI v4 (HistGradientBoosting, physics residual features, episode split 75/25, scikit-learn 1.4.2 pinned;
-  dataset 1,900 episodes: 150 per fault + 400 healthy), logbook / +3 sensors: health balanced acc 0.64 / 0.82,
-  Critical recall 0.66 / 0.92, fault type 0.71 / 0.97, time-to-Critical MAE 52.1 / 41.8 readings (median
-  baseline 64.5). (v3: 0.62/0.81, 0.63/0.89, 0.65/0.95, 55.4/47.6.)
-- Alarm rule chosen on validation episodes (never test): logbook p(High+Critical) >= 0.7, 3 in a row;
+- 8-model comparison (09b, 19 Nov 2026; `docs/model_comparison.md`): XGBoost best with logbook gauges (CV balanced
+  acc 0.657), Random Forest won the +3 tie-break (0.835 vs XGBoost 0.836); tree ensembles within 0.011; MLP and
+  1D-CNN 0.04–0.06 lower; +3 sensors add about 0.18 for every model. Detailed metrics: 09d, `docs/model_metrics_detailed.md`.
+- AI (since 20 Nov 2026): XGBoost (`twin/ml.py`) for health and fault, HistGradientBoosting for time-to-Critical;
+  physics residual features, episode split 75/25, scikit-learn 1.4.2 + xgboost 3.4.1 pinned; dataset v4 (1,900
+  episodes: 150 per fault + 400 healthy). Logbook / +3: health balanced acc 0.652 / 0.836, accuracy 0.683 / 0.811,
+  macro F1 0.663 / 0.836, Critical precision 0.72 / 0.96 and recall 0.70 / 0.93, Warning recall 0.37 / 0.56,
+  fault type 0.731 / 0.976, time-to-Critical MAE 52.1 / 41.8 readings (median baseline 64.5).
+  (HGB v4: 0.638/0.824, Critical recall 0.66/0.92, fault 0.711/0.973.) All 1,729 logbook Critical readings called
+  Normal are air filter, injector or turbo faults. Old models kept in `models/backup_hgb_v4/`.
+- Alarm rule chosen on validation episodes (never test): logbook p(High+Critical) >= 0.6, 3 in a row;
   +3 sensors original rule (top class High/Critical, 3 in a row). Only alarms after fault onset count as warnings.
-- Early warning v4 (test: 181 episodes reach Critical, 100 healthy, 380 faulty): tuned logbook AI 70% before
-  Critical, 65% a day ahead, 2 of 100 healthy with a false alarm, 8 of 380 alarms before onset; original rule
-  76% / 71%, 10 of 100, 38 of 380; gauge alarms 30% / 22%, 7 of 100, 22 of 380. +3: 99% / 94%, 0 of 100, 1 of 380.
+- Early warning (test: 181 episodes reach Critical, 100 healthy, 380 faulty): tuned logbook AI 75% before
+  Critical, 70% a day ahead, 2 of 100 healthy with a false alarm, 7 of 380 alarms before onset; original rule
+  76% / 73%, 9 of 100, 26 of 380; gauge alarms 30% / 22%, 7 of 100, 22 of 380. +3: 99% / 94%, 2 of 100, 1 of 380.
   Tuned rule = fewer false alarms but slightly later warnings (trade-off).
-- Real ARC logbook (v4): 81% Normal, 14% Warning, 5% High/Critical; alarms 43 (original rule) → 17 (tuned)
-  (v3: 20 → 7: the v4 model is more sensitive on real data; open point, cannot be scored without real labels).
+- Real ARC logbook (XGBoost): 75% Normal, 20% Warning, 5% High/Critical; alarms 41 (original rule) → 15 (tuned)
+  (HGB v4: 81/14/5, 43 → 17; v3: 20 → 7; open point, cannot be scored without real labels).
   Flags cluster in August (hot season; twin has no sea-water temperature input). Starboard 2025 oil pressure really
-  drops to 40–42 psi several times (26 readings), flagged 5–16 Aug as oil-pressure loss — a real lead for a
+  drops to 40–42 psi several times (26 readings), flagged (21–23 Jul, oil-pressure loss) — a real lead for a
   technician, cause unknown. Flags are leads, not diagnoses.
 - Reproduced exactly on a second PC (17 Nov 2026): Modules 1–4, faults and v2 AI identical to the laptop run.
 

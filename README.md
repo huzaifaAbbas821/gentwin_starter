@@ -88,8 +88,10 @@ python scripts/10_apply_to_arc.py   # run the trained model on the real ARC Glor
 ```
 
 Features (`twin/features.py`) are physics-informed: each gauge's difference from what the healthy twin expects at the
-current load, averaged and trended over the last 6 and 24 readings. Models are scikit-learn gradient-boosted trees,
-trained on 75% of the episodes and tested on the other 25%.
+current load, averaged and trended over the last 6 and 24 readings. Health and fault models are XGBoost (gradient-
+boosted trees, `twin/ml.py`), chosen in an 8-model comparison (`scripts/09b_compare_models.py`,
+`docs/model_comparison.md`); the time-to-Critical model is scikit-learn HistGradientBoosting. Trained on 75% of the
+episodes and tested on the other 25%.
 
 ## Web platform
 
