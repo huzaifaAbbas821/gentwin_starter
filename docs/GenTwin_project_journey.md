@@ -6,6 +6,7 @@
 
 > Har number is file mein kisi script ke output se liya gaya hai. Poori English detail:
 > `docs/twin_setup_summary.md` (progress log), `docs/model_comparison.md`, `docs/model_metrics_detailed.md`.
+> Isi file ka English version (thesis ke liye): `docs/GenTwin_project_journey_EN.md`.
 
 ---
 
