@@ -53,12 +53,39 @@ Run from the project folder (after 08 and 09):
     python scripts/09b_compare_models.py --merge
     python scripts/09b_compare_models.py --quick    (v2 episodes, 2 settings, 2 folds: only to test the script)
   Not for the 4 GB laptop: the 570,000-reading dataset needs about 2-3 GB per run.
+  Easiest: double-click RUN_MODEL_COMPARISON.bat in the project folder (runs overnight, no internet needed).
+
+Resume: every finished fold, refit and top-3 check is saved at once in data/processed/ml_comparison_checkpoints/.
+If the run stops (power cut, crash, window closed), start it again with the same command: finished work is
+loaded from the checkpoints and the run continues where it stopped (at most one fold is repeated). Delete that
+folder only to start again from zero.
 """
 try:   # Windows: LightGBM must be loaded before scikit-learn and XGBoost, otherwise its OpenMP runtime clashes and
     import lightgbm  # noqa: F401  # LightGBM crashes with "access violation" (tested 19 Nov 2026, lightgbm 4.7.0).
 except Exception:  # noqa: BLE001
     pass
+try:
+    import torch
+    import torch.nn as _nn
+
+    class CNNNet(_nn.Module):
+        """Two 1D convolutions over the last 24 readings; average over the window + the latest step -> classes."""
+
+        def __init__(self, c_in, ch, k, dropout, n_out):
+            super().__init__()
+            self.conv = _nn.Sequential(_nn.Conv1d(c_in, ch, k, padding=k // 2), _nn.ReLU(),
+                                       _nn.Conv1d(ch, ch, k, padding=k // 2), _nn.ReLU())
+            self.drop = _nn.Dropout(dropout)
+            self.out = _nn.Linear(2 * ch, n_out)
+
+        def forward(self, x):                      # x: (n, 24, c) -> (n, c, 24)
+            h = self.conv(x.transpose(1, 2))
+            h = torch.cat([h.mean(2), h[:, :, -1]], 1)
+            return self.out(self.drop(h))
+except Exception:  # noqa: BLE001
+    torch = None
 import importlib.util
+import os
 import io
 import json
 import platform
@@ -121,6 +148,51 @@ def say(*a):
     LOG.write(text + "\n")
 
 
+# ---------------------------------------------------------------- checkpoints (resume after a stop)
+
+def ckpt_dir(set_name):
+    d = ROOT / "data/processed/ml_comparison_checkpoints" / (set_name.replace("+", "_plus") + ("_quick" if QUICK else ""))
+    d.mkdir(parents=True, exist_ok=True)
+    return d
+
+
+def safe(name):
+    return name.replace(" ", "_").replace("/", "_")
+
+
+def write_json_atomic(path, obj):
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(json.dumps(obj, default=float), encoding="utf-8")
+    os.replace(tmp, path)
+
+
+def dump_atomic(obj, path):
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    joblib.dump(obj, tmp, compress=3)
+    os.replace(tmp, path)
+
+
+def load_fold_results(set_name):
+    """Finished folds from earlier runs: {(model, setting, fold): row}."""
+    f = ckpt_dir(set_name) / "cv_folds.jsonl"
+    done = {}
+    if f.exists():
+        for line in f.read_text(encoding="utf-8").splitlines():
+            try:
+                r = json.loads(line)
+            except json.JSONDecodeError:      # a line cut off by a power cut: that fold is simply run again
+                continue
+            done[(r["model"], r["setting"], r["fold"])] = r
+    return done
+
+
+def append_fold_result(set_name, row):
+    with open(ckpt_dir(set_name) / "cv_folds.jsonl", "a", encoding="utf-8") as fh:
+        fh.write(json.dumps(row, default=float) + "\n")
+        fh.flush()
+        os.fsync(fh.fileno())
+
+
 # ---------------------------------------------------------------- model wrappers (one fit/predict_proba interface)
 
 class Encoded(BaseEstimator, ClassifierMixin):
@@ -180,25 +252,9 @@ class SeqCNN(BaseEstimator, ClassifierMixin):
         return (SEQ["x"][pos] - self.mu_) / self.sd_                 # (n, 24, channels)
 
     def _net(self, c_in, n_out):
-        import torch.nn as nn
-        k, ch = self.kernel, self.channels
-
-        class Net(nn.Module):
-            def __init__(s):
-                super().__init__()
-                s.conv = nn.Sequential(nn.Conv1d(c_in, ch, k, padding=k // 2), nn.ReLU(),
-                                       nn.Conv1d(ch, ch, k, padding=k // 2), nn.ReLU())
-                s.drop = nn.Dropout(self.dropout)
-                s.out = nn.Linear(2 * ch, n_out)
-
-            def forward(s, x):                       # x: (n, 24, c) -> (n, c, 24)
-                h = s.conv(x.transpose(1, 2))
-                h = torch_cat([h.mean(2), h[:, :, -1]])  # average over the window + the latest step
-                return s.out(s.drop(h))
-        return Net()
+        return CNNNet(c_in, self.channels, self.kernel, self.dropout, n_out)
 
     def fit(self, X, y):
-        import torch
         torch.manual_seed(self.seed)
         torch.set_num_threads(N_JOBS)
         rows = np.asarray(X).ravel().astype(np.int64)
@@ -226,7 +282,6 @@ class SeqCNN(BaseEstimator, ClassifierMixin):
         return self
 
     def predict_proba(self, X):
-        import torch
         rows = np.asarray(X).ravel().astype(np.int64)
         self.net_.eval()
         out = []
@@ -238,11 +293,6 @@ class SeqCNN(BaseEstimator, ClassifierMixin):
 
     def predict(self, X):
         return self.classes_[self.predict_proba(X).argmax(1)]
-
-
-def torch_cat(parts):
-    import torch
-    return torch.cat(parts, 1)
 
 
 SEQ = {}
@@ -266,6 +316,8 @@ def available():
     out = {}
     for name in ("lightgbm", "xgboost", "torch"):
         try:
+            if name == "torch" and torch is None:
+                raise ImportError("torch did not import at start-up")
             out[name] = __import__(name)
         except Exception as e:  # noqa: BLE001
             out[name] = None
@@ -344,31 +396,45 @@ def timed_proba(model, Xin):
     return proba, (time.perf_counter() - t) / len(Xin) * 1000.0 * 1000.0    # milliseconds per 1,000 readings
 
 
-def cross_validate(name, build, space, d, X, y, train_rows, trials, set_name):
+METRICS = ["balanced_accuracy", "macro_F1", "critical_recall", "healthy_false_alarm", "infer_ms_per_1000"]
+
+
+def cross_validate(name, build, space, d, X, y, train_rows, trials, set_name, done):
     groups = d.episode.to_numpy()[train_rows]
     folds = list(GroupKFold(n_splits=N_FOLDS).split(train_rows, groups=groups))
     settings = list(ParameterSampler(space, n_iter=N_ITER, random_state=SEED))
     best = None
     for k, params in enumerate(settings):
-        per_fold = []
-        t0 = time.perf_counter()
+        per_fold, seconds, resumed = [], 0.0, 0
+        pjson = json.dumps(params, default=str)
         for f, (tr, va) in enumerate(folds):
-            fit_rows = train_rows[tr]
-            fit_rows = fit_rows[d.step.to_numpy()[fit_rows] % CV_EVERY == 0]
-            val_rows = train_rows[va]
-            mdl = build(params).fit(model_input(name, X, fit_rows), y[fit_rows])
-            proba, ms = timed_proba(mdl, model_input(name, X, val_rows))
-            pred = np.asarray(mdl.classes_)[proba.argmax(1)]
-            s = scores(y[val_rows], pred, proba, mdl.classes_, d, val_rows)
-            s["infer_ms_per_1000"] = ms
+            old = done.get((name, k, f))
+            if old is not None and old.get("params") == pjson:
+                s = {m: old[m] for m in METRICS}
+                seconds += old.get("fold_seconds", 0.0)
+                resumed += 1
+            else:
+                t0 = time.perf_counter()
+                fit_rows = train_rows[tr]
+                fit_rows = fit_rows[d.step.to_numpy()[fit_rows] % CV_EVERY == 0]
+                val_rows = train_rows[va]
+                mdl = build(params).fit(model_input(name, X, fit_rows), y[fit_rows])
+                proba, ms = timed_proba(mdl, model_input(name, X, val_rows))
+                pred = np.asarray(mdl.classes_)[proba.argmax(1)]
+                s = scores(y[val_rows], pred, proba, mdl.classes_, d, val_rows)
+                s["infer_ms_per_1000"] = ms
+                fs = time.perf_counter() - t0
+                seconds += fs
+                append_fold_result(set_name, {"sensors": set_name, "model": name, "setting": k, "params": pjson,
+                                              "fold": f, **s, "fold_seconds": fs})
             per_fold.append(s)
-            trials.append({"sensors": set_name, "model": name, "setting": k, "params": json.dumps(params, default=str),
-                           "fold": f, **s})
+            trials.append({"sensors": set_name, "model": name, "setting": k, "params": pjson, "fold": f, **s})
         agg = pd.DataFrame(per_fold)
         row = {"params": params, **{f"cv_{c}_mean": agg[c].mean() for c in agg}, **{f"cv_{c}_std": agg[c].std() for c in agg},
-               "cv_minutes": (time.perf_counter() - t0) / 60}
+               "cv_minutes": seconds / 60}
+        note = f", {resumed} fold(s) from checkpoint" if resumed else ""
         say(f"    {name:<21} setting {k + 1}/{len(settings)}: balanced acc {row['cv_balanced_accuracy_mean']:.3f} "
-            f"± {row['cv_balanced_accuracy_std']:.3f}  ({row['cv_minutes']:.1f} min)  {json.dumps(params, default=str)}")
+            f"± {row['cv_balanced_accuracy_std']:.3f}  ({row['cv_minutes']:.1f} min{note})  {pjson}")
         if best is None or row["cv_balanced_accuracy_mean"] > best["cv_balanced_accuracy_mean"]:
             best = row
     return best
@@ -420,8 +486,11 @@ def main():
 
         say(" 1) Tuning on the TRAINING episodes (GroupKFold by episode)")
         cv_rows = []
+        done = load_fold_results(set_name)
+        if done:
+            say(f"  Resuming: {len(done)} finished fold(s) found in {ckpt_dir(set_name).relative_to(ROOT)}")
         for name, (build, space) in cands.items():
-            best = cross_validate(name, build, space, d, X, y, train_rows, trials, set_name)
+            best = cross_validate(name, build, space, d, X, y, train_rows, trials, set_name, done)
             cv_rows.append({"sensors": set_name, "model": name, **best})
         cv = pd.DataFrame(cv_rows).sort_values("cv_balanced_accuracy_mean", ascending=False)
         winner, tied = pick_winner(cv)
@@ -434,15 +503,25 @@ def main():
         say(f"  Within {TIE_BA} of the best (tie): {', '.join(tied)}  ->  WINNER ({set_name}): {winner}\n")
 
         say(" 2) Refit on all training episodes, test ONCE on the test episodes")
-        fitted = {}
+        fitted, ck = {}, ckpt_dir(set_name)
         for _, r in cv.iterrows():
             build = cands[r.model][0]
-            t = time.perf_counter()
-            mdl = build(r.params).fit(model_input(r.model, X, train_rows), y[train_rows])
-            train_min = (time.perf_counter() - t) / 60
-            proba, ms = timed_proba(mdl, model_input(r.model, X, test_rows))
-            pred = np.asarray(mdl.classes_)[proba.argmax(1)]
-            s = scores(y[test_rows], pred, proba, mdl.classes_, d, test_rows)
+            f_model, f_res = ck / f"final_{safe(r.model)}.joblib", ck / f"final_{safe(r.model)}.json"
+            pjson = json.dumps(r.params, default=str)
+            res = json.loads(f_res.read_text(encoding="utf-8")) if f_res.exists() else None
+            if res is not None and res.get("params") == pjson and f_model.exists():
+                mdl = joblib.load(f_model)
+                s, train_min, ms = res["scores"], res["train_minutes"], res["infer_ms_per_1000"]
+                say(f"    ({r.model}: loaded from checkpoint)")
+            else:
+                t = time.perf_counter()
+                mdl = build(r.params).fit(model_input(r.model, X, train_rows), y[train_rows])
+                train_min = (time.perf_counter() - t) / 60
+                proba, ms = timed_proba(mdl, model_input(r.model, X, test_rows))
+                pred = np.asarray(mdl.classes_)[proba.argmax(1)]
+                s = scores(y[test_rows], pred, proba, mdl.classes_, d, test_rows)
+                dump_atomic(mdl, f_model)
+                write_json_atomic(f_res, {"params": pjson, "scores": s, "train_minutes": train_min, "infer_ms_per_1000": ms})
             fitted[r.model] = mdl
             rows_out.append({**r.drop("params").to_dict(), "params": json.dumps(r.params, default=str),
                              "cv_rank": int(list(cv.model).index(r.model) + 1), "winner": r.model == winner,
@@ -458,19 +537,31 @@ def main():
         top3 = list(cv.model[:3])
         for name in top3:
             build, params = cands[name][0], cv.set_index("model").params[name]
-            mdl_val = build(params).fit(model_input(name, X, np.flatnonzero(~test & ~val)), y[~test & ~val])
-            proba_val = mdl_val.predict_proba(model_input(name, X, np.flatnonzero(val)))
-            rule = choose_rule_from_proba(d, val, proba_val, list(mdl_val.classes_))
+            f_top = ck / f"top3_{safe(name)}.json"
+            top = json.loads(f_top.read_text(encoding="utf-8")) if f_top.exists() else None
+            if top is not None and top.get("params") == json.dumps(params, default=str):
+                rule, fba = top["rule"], top["fault_type_balanced_accuracy"]
+                say(f"    ({name}: alarm rule and fault-type result loaded from checkpoint)")
+            else:
+                mdl_val = build(params).fit(model_input(name, X, np.flatnonzero(~test & ~val)), y[~test & ~val])
+                proba_val = mdl_val.predict_proba(model_input(name, X, np.flatnonzero(val)))
+                rule = choose_rule_from_proba(d, val, proba_val, list(mdl_val.classes_))
+                fba = None
+                del mdl_val
             proba_all = fitted[name].predict_proba(model_input(name, X, np.arange(len(d))))
             cls = list(fitted[name].classes_)
             systems[f"{name}, original rule"] = (T9.alarm_flags(proba_all, cls, None), T9.ALARM_RUN)
             systems[f"{name}, tuned rule"] = (T9.alarm_flags(proba_all, cls, rule["threshold"]), rule["run"])
-            sel = ((d.severity >= 1 / 3) | (d.fault == "NONE")).to_numpy()
-            yf = d.fault.to_numpy()
-            fr, te = np.flatnonzero(sel & ~test), np.flatnonzero(sel & test)
-            mf = build(params).fit(model_input(name, X, fr), yf[fr])
-            pf = mf.predict(model_input(name, X, te))
-            fba = balanced_accuracy_score(yf[te], pf)
+            if fba is None:
+                sel = ((d.severity >= 1 / 3) | (d.fault == "NONE")).to_numpy()
+                yf = d.fault.to_numpy()
+                fr, te = np.flatnonzero(sel & ~test), np.flatnonzero(sel & test)
+                mf = build(params).fit(model_input(name, X, fr), yf[fr])
+                pf = mf.predict(model_input(name, X, te))
+                fba = float(balanced_accuracy_score(yf[te], pf))
+                del mf
+                write_json_atomic(f_top, {"params": json.dumps(params, default=str), "rule": rule,
+                                          "fault_type_balanced_accuracy": fba})
             for row in rows_out:
                 if row["sensors"] == set_name and row["model"] == name:
                     row.update({"fault_type_balanced_accuracy": fba, "alarm_rule": T9.rule_text(rule)})
@@ -494,7 +585,9 @@ def main():
 
     if ONLY_SET:   # one of two parallel runs: keep this half; `--merge` writes the final files
         part = part_file(ONLY_SET)
-        joblib.dump({"rows": rows_out, "trials": trials, "winners": winners, "versions": vers, "log": LOG.getvalue()}, part)
+        run_log = ROOT / f"data/processed/ml_model_comparison_run_{ONLY_SET.replace('+', '_plus')}{'_quick' if QUICK else ''}.txt"
+        log = run_log.read_text(encoding="utf-8", errors="replace") if run_log.exists() else LOG.getvalue()
+        dump_atomic({"rows": rows_out, "trials": trials, "winners": winners, "versions": vers, "log": log}, part)
         say(f"saved part {part.relative_to(ROOT)}; when both sensor sets are done run:  python scripts/09b_compare_models.py --merge")
         return
     finish(rows_out, trials, winners, vers)

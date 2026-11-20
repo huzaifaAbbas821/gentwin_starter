@@ -17,3 +17,10 @@ models/
 
 # Platform demo database and session key (re-create with scripts/11_setup_platform.py)
 data/platform/
+
+# 8-model comparison: checkpoints (large fitted models) and per-set part files; final results are kept
+data/processed/ml_comparison_checkpoints/
+data/processed/ml_model_comparison_part_*.joblib
+data/processed/*_quick*
+docs/*_quick*
+docs/figures/*_quick*

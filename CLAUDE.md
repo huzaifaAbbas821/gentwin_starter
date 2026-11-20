@@ -57,8 +57,10 @@ python scripts\04_heat_split.py          # Module 2
 python scripts\05_temperatures.py        # Module 3
 python scripts\06_electrical.py          # Module 4
 python scripts\07_faults_check.py        # fault library + L3 vs Aalto (STEP 1-7)
-python scripts\08_generate_dataset.py    # 600 episodes x 300 readings (460 v2 seed 2026 + 140 healthy seed 2027)
-python scripts\09_train_models.py        # ~7 min on the office PC; chooses the alarm rule on validation
+python scripts\08_generate_dataset.py    # 1,900 episodes x 300 readings (v2 seed 2026, v3 2027, v4 2028)
+python scripts\09_train_models.py        # ~12 min on the office PC; chooses the alarm rule on validation
+RUN_MODEL_COMPARISON.bat                 # 8-model comparison (09b via 09c runner), overnight, resumes after a stop;
+                                         # office PC only (needs ~2-3 GB per run), no internet needed
 python scripts\10_apply_to_arc.py        # AI on the real logbook
 python scripts\11_setup_platform.py      # demo DB
 python scripts\12_run_platform.py        # http://127.0.0.1:5000  manager/manager123, ali/tech123
