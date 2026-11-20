@@ -12,3 +12,120 @@ Episodes 1900: train 1420, test 480 (same split as 09_train_models.py); readings
     Logistic Regression   setting 4/6: balanced acc 0.699 ± 0.010  (1.1 min)  {"C": 0.3}
     Logistic Regression   setting 5/6: balanced acc 0.699 ± 0.009  (0.9 min)  {"C": 0.01}
     Logistic Regression   setting 6/6: balanced acc 0.699 ± 0.010  (1.8 min)  {"C": 3.0}
+    Random Forest         setting 1/6: balanced acc 0.835 ± 0.005  (45.7 min)  {"n_estimators": 200, "min_samples_leaf": 5, "max_features": 0.3, "max_depth": 24}
+
+===== started 19 Nov 2026 14:54 =====
+GenTwin model comparison
+Python 3.12.10 on Windows 10
+Library versions: numpy 2.5.5, pandas 3.1.1, scikit-learn 1.4.2, lightgbm 4.7.0, xgboost 3.4.1, torch 2.15.0+cpu
+Settings per model 6, folds 5, fit on every 3rd reading inside CV, n_jobs 2, seed 0, tie margin 0.01
+Episodes 1900: train 1420, test 480 (same split as 09_train_models.py); readings train 426,000, test 144,000
+
+=== Sensor set: logbook+3 (13 gauges) ===
+ 1) Tuning on the TRAINING episodes (GroupKFold by episode)
+    Logistic Regression   setting 1/6: balanced acc 0.699 ± 0.010  (1.3 min)  {"C": 10.0}
+    Logistic Regression   setting 2/6: balanced acc 0.699 ± 0.010  (1.0 min)  {"C": 0.1}
+    Logistic Regression   setting 3/6: balanced acc 0.699 ± 0.009  (0.7 min)  {"C": 0.03}
+    Logistic Regression   setting 4/6: balanced acc 0.699 ± 0.010  (1.0 min)  {"C": 0.3}
+    Logistic Regression   setting 5/6: balanced acc 0.699 ± 0.009  (0.6 min)  {"C": 0.01}
+    Logistic Regression   setting 6/6: balanced acc 0.699 ± 0.010  (1.0 min)  {"C": 3.0}
+    Random Forest         setting 1/6: balanced acc 0.835 ± 0.005  (44.0 min)  {"n_estimators": 200, "min_samples_leaf": 5, "max_features": 0.3, "max_depth": 24}
+    Random Forest         setting 2/6: balanced acc 0.830 ± 0.005  (17.6 min)  {"n_estimators": 100, "min_samples_leaf": 20, "max_features": 0.3, "max_depth": 16}
+    Random Forest         setting 3/6: balanced acc 0.812 ± 0.007  (6.3 min)  {"n_estimators": 100, "min_samples_leaf": 50, "max_features": "sqrt", "max_depth": 16}
+    Random Forest         setting 4/6: balanced acc 0.834 ± 0.006  (22.8 min)  {"n_estimators": 100, "min_samples_leaf": 5, "max_features": 0.3, "max_depth": 24}
+
+===== started 19 Nov 2026 16:49 =====
+GenTwin model comparison
+Python 3.12.10 on Windows 10
+Library versions: numpy 2.5.5, pandas 3.1.1, scikit-learn 1.4.2, lightgbm 4.7.0, xgboost 3.4.1, torch 2.15.0+cpu
+Settings per model 6, folds 5, fit on every 3rd reading inside CV, n_jobs 2, seed 0, tie margin 0.01
+Episodes 1900: train 1420, test 480 (same split as 09_train_models.py); readings train 426,000, test 144,000
+
+=== Sensor set: logbook+3 (13 gauges) ===
+ 1) Tuning on the TRAINING episodes (GroupKFold by episode)
+  Resuming: 54 finished fold(s) found in data\processed\ml_comparison_checkpoints\logbook_plus3
+    Logistic Regression   setting 1/6: balanced acc 0.699 ± 0.010  (1.3 min, 5 fold(s) from checkpoint)  {"C": 10.0}
+    Logistic Regression   setting 2/6: balanced acc 0.699 ± 0.010  (1.0 min, 5 fold(s) from checkpoint)  {"C": 0.1}
+    Logistic Regression   setting 3/6: balanced acc 0.699 ± 0.009  (0.7 min, 5 fold(s) from checkpoint)  {"C": 0.03}
+    Logistic Regression   setting 4/6: balanced acc 0.699 ± 0.010  (1.0 min, 5 fold(s) from checkpoint)  {"C": 0.3}
+    Logistic Regression   setting 5/6: balanced acc 0.699 ± 0.009  (0.6 min, 5 fold(s) from checkpoint)  {"C": 0.01}
+    Logistic Regression   setting 6/6: balanced acc 0.699 ± 0.010  (1.0 min, 5 fold(s) from checkpoint)  {"C": 3.0}
+    Random Forest         setting 1/6: balanced acc 0.835 ± 0.005  (44.0 min, 5 fold(s) from checkpoint)  {"n_estimators": 200, "min_samples_leaf": 5, "max_features": 0.3, "max_depth": 24}
+    Random Forest         setting 2/6: balanced acc 0.830 ± 0.005  (17.6 min, 5 fold(s) from checkpoint)  {"n_estimators": 100, "min_samples_leaf": 20, "max_features": 0.3, "max_depth": 16}
+    Random Forest         setting 3/6: balanced acc 0.812 ± 0.007  (6.3 min, 5 fold(s) from checkpoint)  {"n_estimators": 100, "min_samples_leaf": 50, "max_features": "sqrt", "max_depth": 16}
+    Random Forest         setting 4/6: balanced acc 0.834 ± 0.006  (22.8 min, 5 fold(s) from checkpoint)  {"n_estimators": 100, "min_samples_leaf": 5, "max_features": 0.3, "max_depth": 24}
+    Random Forest         setting 5/6: balanced acc 0.828 ± 0.003  (20.7 min, 4 fold(s) from checkpoint)  {"n_estimators": 100, "min_samples_leaf": 50, "max_features": 0.3, "max_depth": 16}
+    Random Forest         setting 6/6: balanced acc 0.816 ± 0.005  (17.0 min)  {"n_estimators": 200, "min_samples_leaf": 20, "max_features": "sqrt", "max_depth": 16}
+    Extra Trees           setting 1/6: balanced acc 0.828 ± 0.004  (4.8 min)  {"n_estimators": 200, "min_samples_leaf": 5, "max_features": 0.3, "max_depth": 24}
+    Extra Trees           setting 2/6: balanced acc 0.799 ± 0.005  (1.8 min)  {"n_estimators": 100, "min_samples_leaf": 20, "max_features": 0.3, "max_depth": 16}
+    Extra Trees           setting 3/6: balanced acc 0.754 ± 0.009  (1.0 min)  {"n_estimators": 100, "min_samples_leaf": 50, "max_features": "sqrt", "max_depth": 16}
+    Extra Trees           setting 4/6: balanced acc 0.827 ± 0.004  (2.6 min)  {"n_estimators": 100, "min_samples_leaf": 5, "max_features": 0.3, "max_depth": 24}
+    Extra Trees           setting 5/6: balanced acc 0.793 ± 0.011  (1.7 min)  {"n_estimators": 100, "min_samples_leaf": 50, "max_features": 0.3, "max_depth": 16}
+    Extra Trees           setting 6/6: balanced acc 0.755 ± 0.013  (1.6 min)  {"n_estimators": 200, "min_samples_leaf": 20, "max_features": "sqrt", "max_depth": 16}
+    HistGradientBoosting  setting 1/6: balanced acc 0.818 ± 0.008  (10.7 min)  {"max_leaf_nodes": 63, "max_iter": 500, "learning_rate": 0.15, "l2_regularization": 1.0}
+    HistGradientBoosting  setting 2/6: balanced acc 0.828 ± 0.008  (4.6 min)  {"max_leaf_nodes": 15, "max_iter": 500, "learning_rate": 0.03, "l2_regularization": 1.0}
+    HistGradientBoosting  setting 3/6: balanced acc 0.820 ± 0.008  (2.7 min)  {"max_leaf_nodes": 15, "max_iter": 300, "learning_rate": 0.15, "l2_regularization": 1.0}
+    HistGradientBoosting  setting 4/6: balanced acc 0.817 ± 0.008  (5.2 min)  {"max_leaf_nodes": 63, "max_iter": 500, "learning_rate": 0.15, "l2_regularization": 0.0}
+    HistGradientBoosting  setting 5/6: balanced acc 0.822 ± 0.008  (3.1 min)  {"max_leaf_nodes": 63, "max_iter": 150, "learning_rate": 0.08, "l2_regularization": 0.0}
+    HistGradientBoosting  setting 6/6: balanced acc 0.827 ± 0.008  (3.3 min)  {"max_leaf_nodes": 63, "max_iter": 150, "learning_rate": 0.03, "l2_regularization": 0.0}
+    LightGBM              setting 1/6: balanced acc 0.826 ± 0.009  (3.5 min)  {"subsample_freq": 1, "subsample": 0.8, "num_leaves": 15, "n_estimators": 500, "learning_rate": 0.08, "colsample_bytree": 1.0}
+    LightGBM              setting 2/6: balanced acc 0.828 ± 0.009  (3.5 min)  {"subsample_freq": 1, "subsample": 0.8, "num_leaves": 63, "n_estimators": 300, "learning_rate": 0.03, "colsample_bytree": 0.7}
+    LightGBM              setting 3/6: balanced acc 0.829 ± 0.008  (1.6 min)  {"subsample_freq": 1, "subsample": 1.0, "num_leaves": 31, "n_estimators": 150, "learning_rate": 0.08, "colsample_bytree": 1.0}
+    LightGBM              setting 4/6: balanced acc 0.832 ± 0.008  (1.4 min)  {"subsample_freq": 1, "subsample": 0.8, "num_leaves": 31, "n_estimators": 150, "learning_rate": 0.03, "colsample_bytree": 0.7}
+    LightGBM              setting 5/6: balanced acc 0.829 ± 0.009  (1.9 min)  {"subsample_freq": 1, "subsample": 0.8, "num_leaves": 15, "n_estimators": 300, "learning_rate": 0.08, "colsample_bytree": 0.7}
+    LightGBM              setting 6/6: balanced acc 0.819 ± 0.009  (4.3 min)  {"subsample_freq": 1, "subsample": 0.8, "num_leaves": 63, "n_estimators": 300, "learning_rate": 0.15, "colsample_bytree": 1.0}
+    XGBoost               setting 1/6: balanced acc 0.834 ± 0.005  (2.9 min)  {"subsample": 0.8, "n_estimators": 150, "max_depth": 8, "learning_rate": 0.08, "colsample_bytree": 1.0}
+    XGBoost               setting 2/6: balanced acc 0.836 ± 0.006  (5.5 min)  {"subsample": 0.8, "n_estimators": 500, "max_depth": 6, "learning_rate": 0.03, "colsample_bytree": 0.7}
+    XGBoost               setting 3/6: balanced acc 0.835 ± 0.005  (2.0 min)  {"subsample": 1.0, "n_estimators": 300, "max_depth": 4, "learning_rate": 0.08, "colsample_bytree": 1.0}
+    XGBoost               setting 4/6: balanced acc 0.830 ± 0.005  (2.2 min)  {"subsample": 0.8, "n_estimators": 300, "max_depth": 4, "learning_rate": 0.03, "colsample_bytree": 0.7}
+    XGBoost               setting 5/6: balanced acc 0.836 ± 0.005  (1.7 min)  {"subsample": 0.8, "n_estimators": 150, "max_depth": 6, "learning_rate": 0.08, "colsample_bytree": 0.7}
+    XGBoost               setting 6/6: balanced acc 0.826 ± 0.006  (6.7 min)  {"subsample": 0.8, "n_estimators": 500, "max_depth": 6, "learning_rate": 0.15, "colsample_bytree": 1.0}
+    MLP                   setting 1/6: balanced acc 0.777 ± 0.007  (10.5 min)  {"learning_rate_init": 0.003, "hidden_layer_sizes": [128], "alpha": 0.001}
+    MLP                   setting 2/6: balanced acc 0.777 ± 0.006  (11.9 min)  {"learning_rate_init": 0.001, "hidden_layer_sizes": [128], "alpha": 0.001}
+    MLP                   setting 3/6: balanced acc 0.770 ± 0.006  (18.6 min)  {"learning_rate_init": 0.001, "hidden_layer_sizes": [128, 64], "alpha": 0.01}
+    MLP                   setting 4/6: balanced acc 0.766 ± 0.005  (20.4 min)  {"learning_rate_init": 0.001, "hidden_layer_sizes": [128, 64], "alpha": 0.001}
+    MLP                   setting 5/6: balanced acc 0.786 ± 0.005  (11.3 min)  {"learning_rate_init": 0.001, "hidden_layer_sizes": [64, 32], "alpha": 0.01}
+    MLP                   setting 6/6: balanced acc 0.792 ± 0.004  (5.9 min)  {"learning_rate_init": 0.003, "hidden_layer_sizes": [64], "alpha": 0.0001}
+    1D-CNN                setting 1/6: balanced acc 0.786 ± 0.008  (1.7 min)  {"lr": 0.001, "kernel": 5, "epochs": 3, "dropout": 0.0, "channels": 32}
+    1D-CNN                setting 2/6: balanced acc 0.801 ± 0.006  (1.4 min)  {"lr": 0.003, "kernel": 5, "epochs": 3, "dropout": 0.0, "channels": 32}
+    1D-CNN                setting 3/6: balanced acc 0.791 ± 0.006  (1.9 min)  {"lr": 0.001, "kernel": 3, "epochs": 3, "dropout": 0.0, "channels": 48}
+    1D-CNN                setting 4/6: balanced acc 0.798 ± 0.006  (2.2 min)  {"lr": 0.001, "kernel": 5, "epochs": 8, "dropout": 0.2, "channels": 16}
+    1D-CNN                setting 5/6: balanced acc 0.798 ± 0.010  (2.2 min)  {"lr": 0.001, "kernel": 5, "epochs": 5, "dropout": 0.0, "channels": 32}
+    1D-CNN                setting 6/6: balanced acc 0.804 ± 0.008  (2.2 min)  {"lr": 0.003, "kernel": 5, "epochs": 3, "dropout": 0.0, "channels": 48}
+
+  Cross-validation ranking (logbook+3):
+    XGBoost               balanced acc 0.836 ± 0.006 | Critical recall 0.945 | healthy false alarm 0.010 | 26.7 ms per 1,000 readings
+    Random Forest         balanced acc 0.835 ± 0.005 | Critical recall 0.949 | healthy false alarm 0.003 | 14.3 ms per 1,000 readings
+    LightGBM              balanced acc 0.832 ± 0.008 | Critical recall 0.943 | healthy false alarm 0.013 | 45.7 ms per 1,000 readings
+    Extra Trees           balanced acc 0.828 ± 0.004 | Critical recall 0.945 | healthy false alarm 0.007 | 16.5 ms per 1,000 readings
+    HistGradientBoosting  balanced acc 0.828 ± 0.008 | Critical recall 0.935 | healthy false alarm 0.017 | 78.3 ms per 1,000 readings
+    1D-CNN                balanced acc 0.804 ± 0.008 | Critical recall 0.918 | healthy false alarm 0.060 | 28.1 ms per 1,000 readings
+    MLP                   balanced acc 0.792 ± 0.004 | Critical recall 0.911 | healthy false alarm 0.060 | 1.9 ms per 1,000 readings
+    Logistic Regression   balanced acc 0.699 ± 0.009 | Critical recall 0.790 | healthy false alarm 0.053 | 1.8 ms per 1,000 readings
+  Within 0.01 of the best (tie): Random Forest, Extra Trees, XGBoost, LightGBM, HistGradientBoosting  ->  WINNER (logbook+3): Random Forest
+
+ 2) Refit on all training episodes, test ONCE on the test episodes
+    XGBoost               test balanced acc 0.836, macro F1 0.836, Critical recall 0.934, healthy false alarm 0.02, train 3.1 min, 26.6 ms per 1,000 readings
+    Random Forest         test balanced acc 0.833, macro F1 0.838, Critical recall 0.936, healthy false alarm 0.01, train 35.6 min, 12.0 ms per 1,000 readings
+    LightGBM              test balanced acc 0.834, macro F1 0.832, Critical recall 0.939, healthy false alarm 0.01, train 0.5 min, 37.2 ms per 1,000 readings
+    Extra Trees           test balanced acc 0.822, macro F1 0.825, Critical recall 0.928, healthy false alarm 0.01, train 2.9 min, 12.8 ms per 1,000 readings
+    HistGradientBoosting  test balanced acc 0.831, macro F1 0.832, Critical recall 0.933, healthy false alarm 0.00, train 2.1 min, 71.9 ms per 1,000 readings
+    1D-CNN                test balanced acc 0.798, macro F1 0.780, Critical recall 0.957, healthy false alarm 0.07, train 1.1 min, 21.8 ms per 1,000 readings
+    MLP                   test balanced acc 0.804, macro F1 0.805, Critical recall 0.897, healthy false alarm 0.04, train 3.2 min, 1.5 ms per 1,000 readings
+    Logistic Regression   test balanced acc 0.697, macro F1 0.688, Critical recall 0.763, healthy false alarm 0.01, train 0.6 min, 1.5 ms per 1,000 readings
+
+ 3) Top 3 (by cross-validation): early warning as in 09_train_models.py, and the fault-type task
+    XGBoost: fault type balanced acc 0.976; alarm rule chosen on validation: top class High/Critical, 3 readings in a row
+    Random Forest: fault type balanced acc 0.981; alarm rule chosen on validation: chance of High+Critical >= 0.6, 3 readings in a row
+    LightGBM: fault type balanced acc 0.977; alarm rule chosen on validation: top class High/Critical, 3 readings in a row
+                                  episodes  warned_before_critical  warned_a_day_ahead  median_lead_readings  healthy_episodes  healthy_with_false_alarm  faulty_alarm_before_onset  any_false_alarm
+system                                                                                                                                                                                              
+Gauge alarms (ARC normal ranges)       181                    0.30                0.22                   2.0               100                      0.07                       0.06             0.06
+XGBoost, original rule                 181                    0.99                0.94                  51.0               100                      0.02                       0.00             0.01
+XGBoost, tuned rule                    181                    0.99                0.94                  51.0               100                      0.02                       0.00             0.01
+Random Forest, original rule           181                    0.99                0.93                  50.0               100                      0.01                       0.00             0.00
+Random Forest, tuned rule              181                    0.97                0.91                  47.5               100                      0.00                       0.00             0.00
+LightGBM, original rule                181                    0.99                0.94                  52.0               100                      0.01                       0.01             0.01
+LightGBM, tuned rule                   181                    0.99                0.94                  52.0               100                      0.01                       0.01             0.01
+
+saved part data\processed\ml_model_comparison_part_logbook_plus3.joblib; when both sensor sets are done run:  python scripts/09b_compare_models.py --merge

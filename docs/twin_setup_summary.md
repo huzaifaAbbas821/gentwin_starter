@@ -579,6 +579,45 @@ GEN-05 (air filter, extra sensors) 13 Jul 04:00, each with the right suggested f
 Critical point. GEN-04 has a few single High readings on 3 and 6–7 Jul (suggesting turbocharger), but the tuned rule
 does not open an alert for them. 30 automated platform checks pass.
 
+## Model comparison: 8 models for the health class (done, 19 Nov 2026)
+
+Code: `scripts/09b_compare_models.py` (comparison), `scripts/09c_run_overnight.py` + `RUN_MODEL_COMPARISON.bat`
+(unattended run with checkpoints). Results: `docs/model_comparison.md` (report and why the winner won),
+`data/processed/ml_model_comparison.csv`, `ml_model_comparison_trials.csv` (all 480 setting × fold results),
+`ml_model_comparison_log.txt`, `docs/figures/ml_model_comparison.png`. Library versions: `requirements-lock.txt`.
+
+**Method (fixed before the run).** Dataset v4, same features and train/test split as `09_train_models.py`. Eight
+models: Logistic Regression, Random Forest, Extra Trees, HistGradientBoosting, LightGBM, XGBoost, MLP, 1D-CNN (PyTorch,
+last 24 readings), all class-balanced. Each got 6 random settings, scored with 5-fold GroupKFold by episode on the
+training episodes only (fitted on every 3rd reading inside cross-validation, scored on all readings). Winner = best mean
+balanced accuracy; models within 0.01 are a tie, broken by Critical recall, then healthy false alarms, then speed.
+Test episodes used once. Run on the office PC: 14:54–21:28, stopped once and resumed from checkpoints.
+
+| Model | CV balanced acc, logbook | Test, logbook | CV balanced acc, +3 | Test, +3 |
+|---|---|---|---|---|
+| **XGBoost** (winner, logbook) | 0.657 ± 0.006 | 0.652 | 0.836 ± 0.006 | 0.836 |
+| **Random Forest** (winner, +3) | 0.655 ± 0.005 | 0.649 | 0.835 ± 0.005 | 0.833 |
+| LightGBM | 0.652 ± 0.008 | 0.650 | 0.832 ± 0.008 | 0.834 |
+| Extra Trees | 0.652 ± 0.009 | 0.644 | 0.828 ± 0.004 | 0.822 |
+| HistGradientBoosting (platform model) | 0.646 ± 0.008 | 0.646 | 0.828 ± 0.008 | 0.831 |
+| 1D-CNN | 0.620 ± 0.008 | 0.619 | 0.804 ± 0.008 | 0.798 |
+| MLP | 0.596 ± 0.009 | 0.604 | 0.792 ± 0.004 | 0.804 |
+| Logistic Regression | 0.509 ± 0.014 | 0.496 | 0.699 ± 0.009 | 0.697 |
+
+**Why these winners.** Logbook: XGBoost has the best cross-validation balanced accuracy; Random Forest, LightGBM and
+Extra Trees tie with it (within 0.01) and XGBoost has the highest Critical recall of the four (0.726). It trains in
+1.4 min, predicts in 11.5 ms per 1,000 readings, the file is 1.9 MB. Test: Critical recall 0.703; early warning with
+its validation-chosen alarm rule 75% before Critical, 70% a day ahead, 2% healthy false alarms (gauge alarms 30%, 22%,
+7%). +3 sensors: five models tie; Random Forest has the highest Critical recall (0.949) and wins by the fixed rule,
+although XGBoost is 0.001 higher in balanced accuracy and far lighter (3.1 vs 35.6 min training; the Random Forest
+file is 100 MB).
+
+**Findings.** (1) Among tree ensembles the model family hardly matters (top five within 0.011 / 0.008). (2) The neural
+networks are clearly lower (gap 0.04–0.06, several times the fold spread of about 0.008); the CNN also has more healthy
+false alarms (28% vs 9% for XGBoost, logbook). (3) The sensors matter far more than the model: +3 sensors add about
+0.18 for every model. (4) The platform keeps the `09_train_models.py` models; the winners are saved as
+`models/health_*_best.joblib` and are not used until the student decides to switch.
+
 ## Next
 
 Retrain with technician labels; give the twin a sea-water / engine-room temperature input; thesis write-up and defense demo script.
