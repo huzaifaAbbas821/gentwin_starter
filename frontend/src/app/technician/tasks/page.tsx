@@ -15,7 +15,7 @@ type Tab = (typeof TABS)[number];
 export default function MyTasksPage() {
   const { id } = useTechnician();
   const { workOrders, generators, acceptTask } = useStore();
-  const loading = useSimulatedLoad(300);
+  const loading = useSimulatedLoad();
   const initial = useQueryParam("tab");
   const [picked, setPicked] = useState<Tab | null>(null);
   const tab: Tab = picked ?? (TABS.includes(initial as Tab) ? (initial as Tab) : "Active");
@@ -44,7 +44,7 @@ export default function MyTasksPage() {
       <div className="space-y-3">
         {loading ? <Skeleton className="h-32 w-full" /> : data.length === 0 ? <EmptyState title="No tasks here" text="Try another tab or clear the filters." /> : data.map((w) => (
           <TaskCard key={w.id} wo={w}>
-            {w.status === "Assigned" && <Button size="sm" variant="accent" onClick={() => { const e = acceptTask(w.id); toast(e ?? `${w.id} accepted`); }}>Accept</Button>}
+            {w.status === "Assigned" && <Button size="sm" variant="accent" onClick={async () => { const e = await acceptTask(w.id); toast(e ?? `${w.id} accepted`); }}>Accept</Button>}
             <LinkButton size="sm" variant="outline" href={`/technician/tasks/${w.id}`}>Details</LinkButton>
             {["Accepted", "In Progress", "On Hold"].includes(w.status) && <LinkButton size="sm" variant="outline" href={`/technician/maintenance/${w.id}`}>Maintenance update</LinkButton>}
           </TaskCard>

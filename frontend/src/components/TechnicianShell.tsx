@@ -19,10 +19,10 @@ import {
   Zap,
 } from "lucide-react";
 import { useStore } from "@/lib/store";
-import { useMounted } from "@/lib/hooks";
+import { useLiveSync, useMounted } from "@/lib/hooks";
 import { APP_NAME } from "@/lib/config";
 import { OPEN_STATUSES } from "@/lib/technician";
-import { ago } from "@/lib/utils";
+import { ago, fmt } from "@/lib/utils";
 import { Skeleton, StatusBadge, Toaster, cn } from "./ui";
 
 const NAV = [
@@ -47,7 +47,11 @@ export default function TechnicianShell({ children }: { children: ReactNode }) {
   const mounted = useMounted();
   const router = useRouter();
   const pathname = usePathname();
-  const { user, logout, technicians, notifications, workOrders, markRead, markAllRead } = useStore();
+  const { user, logout, technicians, techNotifications, workOrders, markTechRead, markAllTechRead, loaded } = useStore();
+  useLiveSync();
+  // the bell shows THIS technician's notifications (the original build showed the manager's list here)
+  const markRead = (nid: string) => markTechRead(nid);
+  const markAllRead = () => markAllTechRead(user?.id ?? "");
 
   // Menus remember the path they were opened on, so they close automatically after navigating
   const [navAt, setNavAt] = useState<string | null>(null);
@@ -70,11 +74,11 @@ export default function TechnicianShell({ children }: { children: ReactNode }) {
     if (!mounted) return;
     if (!user) router.replace("/login");
     else if (user.role !== "technician") router.replace("/manager/dashboard");
-    else if (!tech?.active) {
+    else if (loaded && !tech?.active) {   // decide only after the technician list has arrived from the backend
       logout();
       router.replace("/login");
     }
-  }, [mounted, user, tech?.active, router, logout]);
+  }, [mounted, user, tech?.active, loaded, router, logout]);
 
   // Gate client render only after mounting to prevent SSR segment drop
     const skeleton = <div className="space-y-3 p-6"><Skeleton className="h-10 w-64" /><Skeleton className="h-40 w-full" /></div>;
@@ -82,7 +86,7 @@ export default function TechnicianShell({ children }: { children: ReactNode }) {
   // does by rendering its children. The page itself is safe without a user because useTechnician() returns a placeholder until mounted.
   if (!mounted) return <>{skeleton}<div hidden aria-hidden>{children}</div></>;
   if (!allowed || !tech) return skeleton;
-  const mine = notifications;
+  const mine = techNotifications.filter((n) => n.recipientId === user?.id);
   const unread = mine.filter((n) => !n.read).length;
   const newTasks = workOrders.filter((w) => w.assignedTo === user?.id && w.status === "Assigned").length;
   const openTasks = workOrders.filter((w) => w.assignedTo === user?.id && OPEN_STATUSES.includes(w.status)).length;
@@ -141,7 +145,7 @@ export default function TechnicianShell({ children }: { children: ReactNode }) {
           })}
         </nav>
         <div className="border-t border-paper/20 p-3 text-xs opacity-70">
-          {openTasks} open task(s) · Mock-data build
+          {openTasks} open task(s) · demo clock {fmt(useStore.getState().serverNow)}
         </div>
       </aside>
       {navOpen && <div className="fixed inset-0 z-30 bg-ink/60 lg:hidden" onClick={() => setNavOpen(false)} />}

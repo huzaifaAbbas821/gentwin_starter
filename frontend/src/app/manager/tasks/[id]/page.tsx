@@ -2,20 +2,21 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { Badge, Button, Card, ConfirmDialog, EmptyState, Field, Input, LinkButton, Options, PageHeader, Select, SeverityBadge, StatusBadge, toast } from "@/components/ui";
+import { Badge, Button, Card, ConfirmDialog, EmptyState, Field, Input, LinkButton, Options, PageHeader, Select, SeverityBadge, StatusBadge, toast, Skeleton } from "@/components/ui";
 import { useStore } from "@/lib/store";
 import { availableQty } from "@/lib/services";
 import { fmt, fmtDate } from "@/lib/utils";
 
 export default function TaskDetail() {
   const { id } = useParams<{ id: string }>();
-  const { workOrders, technicians, parts, partRequests, generators, setTaskStatus, addTaskNote, allocatePart, simulateTechnician } = useStore();
+  const { loaded, workOrders, technicians, parts, partRequests, generators, setTaskStatus, addTaskNote, allocatePart, simulateTechnician } = useStore();
   const wo = workOrders.find((w) => w.id === id);
   const [note, setNote] = useState("");
   const [partId, setPartId] = useState("");
   const [qty, setQty] = useState(1);
   const [partErr, setPartErr] = useState("");
   const [cancelOpen, setCancelOpen] = useState(false);
+  if (!wo && !loaded) return <div className="space-y-3"><Skeleton className="h-10 w-72" /><Skeleton className="h-64 w-full" /></div>;
   if (!wo) return <EmptyState title="Work order not found" />;
 
   const tech = technicians.find((t) => t.id === wo.assignedTo);
@@ -59,7 +60,7 @@ export default function TaskDetail() {
                 <Field label="Allocate part"><Select value={partId || parts[0]?.id} onChange={(e) => setPartId(e.target.value)}>{parts.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}</Select></Field>
                 {selPart && <div className="text-xs">Available now: <b>{availableQty(selPart, workOrders)} {selPart.unit}</b> (on hand {selPart.quantity})</div>}
                 <Field label="Quantity" error={partErr}><Input type="number" min={1} value={qty} onChange={(e) => setQty(Number(e.target.value))} /></Field>
-                <Button size="sm" onClick={() => { const err = allocatePart(wo.id, partId || parts[0].id, qty); setPartErr(err ?? ""); if (!err) toast("Part allocated"); }}>Allocate</Button>
+                <Button size="sm" onClick={async () => { const err = await allocatePart(wo.id, partId || parts[0].id, qty); setPartErr(err ?? ""); if (!err) toast("Part allocated"); }}>Allocate</Button>
               </div>)}
           </Card>
           <Card><h2 className="mb-2 font-bold">Part requests</h2>

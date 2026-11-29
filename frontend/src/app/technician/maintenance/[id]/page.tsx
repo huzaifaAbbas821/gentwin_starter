@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { Pause, Play, Trash2 } from "lucide-react";
-import { Badge, Button, Card, ConfirmDialog, EmptyState, Field, Input, LinkButton, Modal, Options, PageHeader, Select, SeverityBadge, StatusBadge, Textarea, toast } from "@/components/ui";
+import { Badge, Button, Card, ConfirmDialog, EmptyState, Field, Input, LinkButton, Modal, Options, PageHeader, Select, SeverityBadge, StatusBadge, Textarea, toast , Skeleton } from "@/components/ui";
 import { useStore } from "@/lib/store";
 import { useTechnician } from "@/lib/use-technician";
 import { FAULT_CATALOG, READING_META, TASK_OUTCOMES } from "@/lib/config";
@@ -10,11 +10,14 @@ import { reservedQty } from "@/lib/services";
 import { fmt } from "@/lib/utils";
 import type { TaskOutcome } from "@/lib/types";
 
+const useLoaded = () => useStore((s) => s.loaded);
+
 export default function MaintenanceUpdatePage() {
+  const loadedState = useLoaded();
   const { id: woId } = useParams<{ id: string }>();
   const router = useRouter();
   const { id: me } = useTechnician();
-  const { workOrders, faults, parts, startWork, holdTask, resumeTask, addProgressNote, recordPartUsage, removePartUsage, completeTask } = useStore();
+  const { workOrders, faults, parts, generators, startWork, holdTask, resumeTask, addProgressNote, recordPartUsage, removePartUsage, completeTask } = useStore();
 
   // progress note
   const [text, setText] = useState("");
@@ -38,11 +41,13 @@ export default function MaintenanceUpdatePage() {
   const [confirmOpen, setConfirmOpen] = useState(false);
 
   const wo = workOrders.find((w) => w.id === woId);
+  if (!wo && !loadedState) return <div className="space-y-3"><Skeleton className="h-10 w-72" /><Skeleton className="h-64 w-full" /></div>;
   if (!wo || wo.assignedTo !== me) return <EmptyState title="Task not available" text="This work order does not exist or is not assigned to you." />;
 
   const fault = faults.find((f) => f.id === wo.faultId);
-  const sub = fault?.subsystem ?? "Engine";
-  const readingFields = Object.entries(READING_META).filter(([, m]) => m.subsystem === sub);
+  const unit = generators.find((g) => g.id === wo?.assetId);
+  /** gauges this generator has (the 3 extra sensors only on units fitted with them) */
+  const readingFields = Object.entries(READING_META).filter(([, m]) => !m.extra || unit?.sensorSet === "logbook+3");
   const faultTypes = Object.keys(FAULT_CATALOG).filter((c) => FAULT_CATALOG[c].severity !== "Normal" && c !== fault?.faultType);
   const pname = (pid: string) => parts.find((p) => p.id === pid)?.name ?? pid;
   const room = (pid: string) => { const p = parts.find((x) => x.id === pid); if (!p) return 0; return p.quantity - reservedQty(pid, workOrders.filter((x) => x.id !== wo.id)) - (wo.usedParts.find((u) => u.partId === pid)?.qty ?? 0); };
@@ -51,21 +56,21 @@ export default function MaintenanceUpdatePage() {
   const working = wo.status === "In Progress";
   const closed = wo.status === "Completed" || wo.status === "Cancelled";
 
-  function saveNote() {
+  async function saveNote() {
     const r: Record<string, number> = {};
     for (const [k, v] of Object.entries(readings)) if (v.trim() !== "" && Number.isFinite(Number(v))) r[k] = Number(v);
-    const e = addProgressNote(wo!.id, { text, diagnosis, newFaultType: newType || undefined, readings: r });
+    const e = await addProgressNote(wo!.id, { text, diagnosis, newFaultType: newType || undefined, readings: r });
     if (e) return setNoteErr(e);
     setText(""); setDiagnosis("Not assessed"); setNewType(""); setReadings({}); setNoteErr(""); toast("Progress update sent to manager");
   }
-  function addPart() { const e = recordPartUsage(wo!.id, selPartId, qty); setPartErr(e ?? ""); if (!e) { toast("Part usage recorded"); setQty(1); } }
-  function doHold() { const e = holdTask(wo!.id, holdReason); if (e) return setHoldErr(e); setHoldOpen(false); setHoldReason(""); toast("Task placed on hold"); }
+  async function addPart() { const e = await recordPartUsage(wo!.id, selPartId, qty); setPartErr(e ?? ""); if (!e) { toast("Part usage recorded"); setQty(1); } }
+  async function doHold() { const e = await holdTask(wo!.id, holdReason); if (e) return setHoldErr(e); setHoldOpen(false); setHoldReason(""); toast("Task placed on hold"); }
   function askComplete() {
     if (summary.trim().length < 20) return setDoneErr("Describe the work performed (min 20 characters).");
     setDoneErr(""); setConfirmOpen(true);
   }
-  function doComplete() {
-    const e = completeTask(wo!.id, { summary, outcome, recommendations: recs });
+  async function doComplete() {
+    const e = await completeTask(wo!.id, { summary, outcome, recommendations: recs });
     setConfirmOpen(false); if (e) return setDoneErr(e);
     toast("Task completed – manager, stock and history updated"); router.push(`/technician/tasks/${wo!.id}`);
   }
@@ -80,11 +85,11 @@ export default function MaintenanceUpdatePage() {
 
       {wo.status === "Accepted" && (
         <Card className="mb-5 border-2 border-accent"><h2 className="mb-1 font-bold">Ready to start?</h2><p className="mb-3 text-sm">Starting work marks the generator <b>Under Maintenance</b> and the fault <b>Under Maintenance</b> for your manager.</p>
-          <Button variant="accent" onClick={() => { const e = startWork(wo.id); toast(e ?? "Work started"); }}><Play size={16} />Start work</Button></Card>
+          <Button variant="accent" onClick={async () => { const e = await startWork(wo.id); toast(e ?? "Work started"); }}><Play size={16} />Start work</Button></Card>
       )}
       {wo.status === "On Hold" && (
         <Card className="mb-5 border-2 border-accent"><h2 className="mb-1 font-bold">Task is on hold</h2><p className="mb-3 text-sm">{holdEntry?.text ?? "Placed on hold."}</p>
-          <Button variant="accent" onClick={() => { const e = resumeTask(wo.id); toast(e ?? "Work resumed"); }}><Play size={16} />Resume work</Button></Card>
+          <Button variant="accent" onClick={async () => { const e = await resumeTask(wo.id); toast(e ?? "Work resumed"); }}><Play size={16} />Resume work</Button></Card>
       )}
 
       <div className="grid gap-5 lg:grid-cols-3">
@@ -100,7 +105,7 @@ export default function MaintenanceUpdatePage() {
                 </div>
                 <details className="rounded-md border border-ink/25 p-3">
                   <summary className="cursor-pointer text-sm font-medium">Record readings (optional)</summary>
-                  <p className="mt-1 text-xs opacity-70">Placeholder channels for the {sub.toLowerCase()} – the final list comes from the confirmed dataset schema.</p>
+                  <p className="mt-1 text-xs opacity-70">The same gauges as the logbook (plus the 3 extra sensors if this unit has them). Values are saved in the task timeline.</p>
                   <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3">
                     {readingFields.map(([k, m]) => <Field key={k} label={`${m.label}${m.unit ? ` (${m.unit})` : ""}`}><Input type="number" step="any" value={readings[k] ?? ""} onChange={(e) => setReadings({ ...readings, [k]: e.target.value })} /></Field>)}
                   </div>

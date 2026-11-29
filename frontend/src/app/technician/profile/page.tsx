@@ -28,7 +28,7 @@ export default function TechnicianProfile() {
   const [prefs, setPrefs] = useState({ assignments: true, parts: true, manager: true });
   const { register, handleSubmit, setValue, formState: { errors, isDirty } } = useForm<FormValues>({ resolver: zodResolver(schema), defaultValues: { phone: tech.phone, baseLocation: tech.baseLocation, lat: tech.lat, lng: tech.lng } });
 
-  const onSubmit = (v: FormValues) => { saveTechnician({ ...tech, ...v }); toast("Profile updated"); };
+  const onSubmit = async (v: FormValues) => { await saveTechnician({ ...tech, ...v }); toast("Profile updated"); };
   function locate() {
     if (!navigator.geolocation) return toast("Location is not available on this device");
     navigator.geolocation.getCurrentPosition(
@@ -45,7 +45,7 @@ export default function TechnicianProfile() {
         <Card className="space-y-3">
           <h2 className="font-bold">Availability</h2>
           <div className="flex items-center gap-2"><StatusBadge status={tech.availability} /><span className="text-xs opacity-70">The manager sees this when assigning work.</span></div>
-          <Field label="Set my status"><Select value={tech.availability} onChange={(e) => { saveTechnician({ ...tech, availability: e.target.value as Availability }); toast(`Availability set to ${e.target.value}`); }}><Options list={AVAILABILITIES} /></Select></Field>
+          <Field label="Set my status"><Select value={tech.availability} onChange={async (e) => { await saveTechnician({ ...tech, availability: e.target.value as Availability }); toast(`Availability set to ${e.target.value}`); }}><Options list={AVAILABILITIES} /></Select></Field>
           <div><div className="mb-1 flex justify-between text-sm"><span>Workload</span><b>{load} / {tech.maxConcurrent}</b></div><ProgressBar value={load} max={tech.maxConcurrent} accent /></div>
         </Card>
 

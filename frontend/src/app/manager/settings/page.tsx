@@ -24,8 +24,8 @@ export default function SettingsPage() {
 
         <Card>
           <h2 className="mb-3 font-bold">Project configuration (fixed)</h2>
-          <p className="text-sm">Generator model: <Badge tone="accent">{GENERATOR_MODEL}</Badge></p>
-          <p className="mt-2 text-xs opacity-70">Change <code>GENERATOR_MODEL</code> in <code>src/lib/config.ts</code> once the supervisor confirms the make, model and rating. Users cannot pick arbitrary brands.</p>
+          <p className="text-sm">Generator model: <Badge tone="accent">{GENERATOR_MODEL}</Badge> (260 ekW / 325 kVA, 1800 rpm)</p>
+          <p className="mt-2 text-xs opacity-70">The digital twin and the AI are built for this one engine model (the first defense panel asked for one specific model). Fault classes and gauges come from <code>backend/catalog.py</code>.</p>
         </Card>
 
         <Card>
@@ -38,12 +38,12 @@ export default function SettingsPage() {
 
         <Card>
           <h2 className="mb-3 font-bold">Demo data</h2>
-          <p className="mb-3 text-sm">All data is mock and stored in this browser. Reset restores the original seed scenario.</p>
+          <p className="mb-3 text-sm">All data lives in the backend database (data/platform/backend.db). Reset rebuilds the demo: six generators, the first week of readings, no faults or work orders yet (takes about a minute).</p>
           <Button variant="outline" onClick={() => setConfirm(true)}>Reset demo data</Button>
         </Card>
       </div>
-      <ConfirmDialog open={confirm} title="Reset all demo data?" message="Every change you made (assets, tasks, parts, assignments) will be replaced by the original seed data." confirmLabel="Reset"
-        onCancel={() => setConfirm(false)} onConfirm={() => { resetDemo(); setConfirm(false); toast("Demo data reset"); }} />
+      <ConfirmDialog open={confirm} title="Reset all demo data?" message="Every fault, work order, assignment and part change will be deleted and the demo clock goes back to 8 July 2025." confirmLabel="Reset"
+        onCancel={() => setConfirm(false)} onConfirm={async () => { setConfirm(false); toast("Rebuilding the demo…"); await resetDemo(); toast("Demo data reset"); }} />
     </>
   );
 }

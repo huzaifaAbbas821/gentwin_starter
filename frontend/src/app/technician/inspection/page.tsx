@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { nowIso } from "@/lib/clock";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -32,7 +33,7 @@ export default function InspectionPage() {
   const preset = myOpen.find((w) => w.id === taskParam);
   const assets = generators.filter((g) => g.active);
   const [photos, setPhotos] = useState<string[]>([]);
-  const [now] = useState(() => new Date().toISOString());
+  const [now] = useState(() => nowIso());
   const [doneId, setDoneId] = useState<{ id: string; flagged: boolean; wo: string } | null>(null);
 
   const { register, handleSubmit, control, setValue, reset, formState: { errors } } = useForm<FormValues>({
@@ -42,12 +43,13 @@ export default function InspectionPage() {
   const checklist = useWatch({ control, name: "checklist" });
   const condition = useWatch({ control, name: "condition" });
 
-  function onSubmit(v: FormValues) {
+  async function onSubmit(v: FormValues) {
     const flagged = v.checklist.includes("Needs attention") || v.condition === "Poor";
-    const iid = submitInspection({
+    const iid = await submitInspection({
       assetId: v.assetId, workOrderId: v.workOrderId || undefined, technicianId: id, condition: v.condition, notes: v.notes.trim(), photos,
       checklist: INSPECTION_CHECKLIST.map((item, i) => ({ item, state: v.checklist[i] as ChecklistState })),
     });
+    if (!iid) return;
     toast(`Inspection ${iid} submitted`); setDoneId({ id: iid, flagged, wo: v.workOrderId }); setPhotos([]);
     reset({ assetId: v.assetId, workOrderId: "", notes: "", checklist: INSPECTION_CHECKLIST.map(() => "") });
   }

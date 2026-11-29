@@ -15,7 +15,7 @@ import type { Availability } from "@/lib/types";
 export default function TechnicianDashboard() {
   const { id, tech } = useTechnician();
   const { workOrders, techNotifications, partRequests, saveTechnician, acceptTask, markTechRead } = useStore();
-  const loading = useSimulatedLoad(300);
+  const loading = useSimulatedLoad();
 
   const mine = workOrders.filter((w) => w.assignedTo === id);
   const open = mine.filter((w) => OPEN_STATUSES.includes(w.status)).sort(byUrgency);
@@ -28,7 +28,7 @@ export default function TechnicianDashboard() {
   const load = workloadOf(id, workOrders);
   const next = open[0];
 
-  const setAvailability = (a: Availability) => { saveTechnician({ ...tech, availability: a }); toast(`Availability set to ${a}`); };
+  const setAvailability = async (a: Availability) => { await saveTechnician({ ...tech, availability: a }); toast(`Availability set to ${a}`); };
 
   return (
     <>
@@ -60,7 +60,7 @@ export default function TechnicianDashboard() {
           <div className="flex items-center justify-between"><h2 className="font-bold">Assigned work orders</h2><Link href="/technician/tasks" className="text-sm underline">All tasks</Link></div>
           {loading ? <Skeleton className="h-32 w-full" /> : open.length === 0 ? <EmptyState title="No open work orders" text="New assignments from your manager will appear here." /> : open.map((w) => (
             <TaskCard key={w.id} wo={w}>
-              {w.status === "Assigned" && <Button size="sm" variant="accent" onClick={() => { const e = acceptTask(w.id); toast(e ?? `${w.id} accepted`); }}>Accept</Button>}
+              {w.status === "Assigned" && <Button size="sm" variant="accent" onClick={async () => { const e = await acceptTask(w.id); toast(e ?? `${w.id} accepted`); }}>Accept</Button>}
               <LinkButton size="sm" variant="outline" href={`/technician/tasks/${w.id}`}>Open</LinkButton>
               {["In Progress", "On Hold", "Accepted"].includes(w.status) && <LinkButton size="sm" variant="outline" href={`/technician/maintenance/${w.id}`}>Update</LinkButton>}
             </TaskCard>

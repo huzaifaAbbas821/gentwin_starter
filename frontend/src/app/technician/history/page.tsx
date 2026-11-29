@@ -16,7 +16,7 @@ export default function TechnicianHistory() {
   const { id } = useTechnician();
   const router = useRouter();
   const { workOrders, history, generators } = useStore();
-  const loading = useSimulatedLoad(300);
+  const loading = useSimulatedLoad();
   const [asset, setAsset] = useState("all");
   const [sev, setSev] = useState("all");
 

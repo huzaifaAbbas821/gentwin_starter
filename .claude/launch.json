@@ -2,6 +2,18 @@
   "version": "0.0.1",
   "configurations": [
     {
+      "name": "gentwin-backend",
+      "runtimeExecutable": "C:\\Users\\Huzaifa Office\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "runtimeArgs": ["scripts\\13_run_backend.py"],
+      "port": 8000
+    },
+    {
+      "name": "gentwin-frontend",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "frontend", "run", "dev"],
+      "port": 3000
+    },
+    {
       "name": "gentwin-platform",
       "runtimeExecutable": "C:\\Users\\Huzaifa Office\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
       "runtimeArgs": ["scripts\\12_run_platform.py", "--no-browser"],

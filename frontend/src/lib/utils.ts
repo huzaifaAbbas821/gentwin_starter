@@ -1,8 +1,12 @@
-import { format, formatDistanceToNow } from "date-fns";
+import { format, formatDistance } from "date-fns";
+import { nowDate } from "./clock";
 
-export const fmt = (iso?: string) => (iso ? format(new Date(iso), "dd MMM yyyy, HH:mm") : "—");
-export const fmtDate = (iso?: string) => (iso ? format(new Date(iso), "dd MMM yyyy") : "—");
-export const ago = (iso?: string) => (iso ? formatDistanceToNow(new Date(iso), { addSuffix: true }) : "—");
+export const fmt = (iso?: string | null) => (iso ? format(new Date(iso), "dd MMM yyyy, HH:mm") : "—");
+export const fmtDate = (iso?: string | null) => (iso ? format(new Date(iso), "dd MMM yyyy") : "—");
+/** "3 hours ago" measured against the platform's demo clock. */
+export const ago = (iso?: string | null) => (iso ? formatDistance(new Date(iso), nowDate(), { addSuffix: true }) : "—");
+export const pct = (p?: number | null) => (p == null ? "—" : p > 0.99 ? ">99%" : `${Math.round(p * 100)}%`);
+export const hours = (h?: number | null) => (h == null ? "—" : h < 36 ? `about ${Math.max(1, Math.round(h))} h` : `about ${(h / 24).toFixed(1)} days`);
 
 export function downloadCsv(filename: string, rows: Record<string, string | number>[]) {
   if (!rows.length) return;

@@ -1,3 +1,4 @@
+import { todayIso } from "./clock";
 import { SEV_RANK } from "./config";
 import { ACTIVE_STATUSES } from "./services";
 import type { Part, WorkOrder } from "./types";
@@ -7,7 +8,7 @@ export const OPEN_STATUSES = ACTIVE_STATUSES;
 /** Statuses where the technician is actually working on site. */
 export const WORKING_STATUSES = ["Accepted", "In Progress", "On Hold"] as const;
 
-export const today = () => new Date().toISOString().slice(0, 10);
+export const today = () => todayIso();
 export const isClosed = (w: WorkOrder) => w.status === "Completed" || w.status === "Cancelled";
 export const isOverdue = (w: WorkOrder) => !isClosed(w) && w.dueDate < today();
 

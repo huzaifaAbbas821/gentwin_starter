@@ -9,6 +9,7 @@ import { useQueryParam } from "@/lib/hooks";
 import { DEFAULT_WEIGHTS, WEIGHT_LABELS, recommendTechnicians, type Weights } from "@/lib/services";
 import { FAULT_CATALOG } from "@/lib/config";
 import { ago } from "@/lib/utils";
+import { daysAheadIso } from "@/lib/clock";
 
 export default function RecommendationsPage() {
   const { workOrders, faults, generators, technicians, createWorkOrder, assignWorkOrder } = useStore();
@@ -34,13 +35,14 @@ export default function RecommendationsPage() {
   const override = !!pick && !!top && pick.tech.id !== top.tech.id;
   const total = Object.values(weights).reduce((a, b) => a + b, 0) || 1;
 
-  function createFromFault(fid: string) {
+  async function createFromFault(fid: string) {
     const f = faults.find((x) => x.id === fid)!;
-    const id = createWorkOrder({
+    const id = await createWorkOrder({
       assetId: f.assetId, faultId: f.id, title: `${f.faultType} – ${f.assetId}`, description: FAULT_CATALOG[f.faultType]?.action ?? f.description, severity: f.severity,
       priority: f.severity === "Critical" ? "Urgent" : f.severity === "High" ? "High" : "Medium",
-      requiredSkills: FAULT_CATALOG[f.faultType]?.skills ?? [], dueDate: new Date(Date.now() + (f.severity === "Critical" ? 1 : f.severity === "High" ? 3 : 7) * 864e5).toISOString().slice(0, 10), notes: "",
+      requiredSkills: FAULT_CATALOG[f.faultType]?.skills ?? [], dueDate: daysAheadIso(f.severity === "Critical" ? 1 : f.severity === "High" ? 3 : 7), notes: "",
     });
+    if (!id) return;
     setSelWo(id); setChosen(null); toast(`Work order ${id} created`);
   }
 
@@ -116,7 +118,7 @@ export default function RecommendationsPage() {
                 {!pick ? <p className="text-sm">Select a technician above to approve.</p> : (
                   <div className="space-y-3">
                     <p className="text-sm">Selected: <b>{pick.tech.name}</b> (score {pick.score}). {override ? <Badge tone="dashed">Override of top recommendation ({top?.tech.name})</Badge> : <Badge tone="outline"><Check size={12} />Follows recommendation</Badge>}</p>
-                    {!pick.eligible && <p className="text-sm font-semibold">⚠ This technician is currently unavailable or lacks a required skill.</p>}
+                    {!pick.eligible && <p className="text-sm font-semibold">⚠ This technician is unavailable, lacks a required skill, or is more than 1,000 km from the site.</p>}
                     {(override || !pick.eligible) && <Field label="Reason for override (required, min 5 characters)"><Textarea value={reason} onChange={(e) => setReason(e.target.value)} /></Field>}
                     <div className="flex justify-end"><Button variant="accent" disabled={(override || !pick.eligible) && reason.trim().length < 5} onClick={() => setConfirm(true)}>Approve & dispatch</Button></div>
                   </div>
@@ -130,7 +132,7 @@ export default function RecommendationsPage() {
 
       <ConfirmDialog open={confirm} title="Dispatch work order?" message={`${wo?.id} will be assigned to ${pick?.tech.name} and appear in their account. This decision is logged with a timestamp.`} confirmLabel="Approve & dispatch"
         onCancel={() => setConfirm(false)}
-        onConfirm={() => { if (wo && pick) { assignWorkOrder(wo.id, pick.tech.id, { recommendedId: top?.tech.id, score: pick.score, overrideReason: override || !pick.eligible ? reason : undefined }); toast(`${wo.id} dispatched to ${pick.tech.name}`); setChosen(null); setReason(""); setCompare([]); } setConfirm(false); }} />
+        onConfirm={async () => { if (wo && pick) { await assignWorkOrder(wo.id, pick.tech.id, { recommendedId: top?.tech.id, score: pick.score, overrideReason: override || !pick.eligible ? reason : undefined }); toast(`${wo.id} dispatched to ${pick.tech.name}`); setChosen(null); setReason(""); setCompare([]); } setConfirm(false); }} />
     </>
   );
 }

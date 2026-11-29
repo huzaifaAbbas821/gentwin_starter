@@ -1,32 +1,8 @@
-import { FAULT_CATALOG, PERTURB, READING_META } from "./config";
-import type { Availability, DataSource, DiagnosticRecord, Part, Severity, Subsystem, TaskStatus, Technician, WorkOrder } from "./types";
+import type { Availability, Part, TaskStatus, Technician, WorkOrder } from "./types";
 
 const r2 = (n: number) => Math.round(n * 100) / 100;
 
-/* ---------- Diagnostics (mock inference) ---------- */
-export function buildReadings(faultClass: string, jitter = false, subsystem?: Subsystem) {
-  const out: Record<string, number> = {};
-  for (const [key, m] of Object.entries(READING_META)) {
-    if (subsystem && m.subsystem !== subsystem) continue;
-    const delta = PERTURB[faultClass]?.[key] ?? 0;
-    const noise = jitter ? m.normal * (Math.random() - 0.5) * 0.04 : 0;
-    out[key] = r2(m.normal + delta + noise);
-  }
-  return out;
-}
-export const assessSeverity = (c: string): Severity => FAULT_CATALOG[c]?.severity ?? "Warning";
-
-export function simulateDiagnostic(assetId: string, subsystem: Subsystem, faultClass: string, dataSource: DataSource): Omit<DiagnosticRecord, "id"> {
-  return {
-    assetId, subsystem, predictedClass: faultClass, dataSource,
-    timestamp: new Date().toISOString(),
-    confidence: r2(0.72 + Math.random() * 0.26),
-    severity: assessSeverity(faultClass),
-    modelName: subsystem === "Alternator" ? "RandomForest-MCSA (mock)" : "LightGBM-Engine (mock)",
-    modelVersion: "0.1-mock", validation: "Valid",
-    inputSummary: buildReadings(faultClass, true, subsystem),
-  };
-}
+/* Diagnostics now come from the real model on the backend (backend/mlbridge.py): no mock inference here. */
 
 /* ---------- Workload and inventory helpers ---------- */
 export const ACTIVE_STATUSES: TaskStatus[] = ["Assigned", "Accepted", "In Progress", "On Hold"];
@@ -42,7 +18,10 @@ export const availableQty = (p: Part, wos: WorkOrder[]) => p.quantity - reserved
 export interface Weights { skill: number; availability: number; proximity: number; workload: number; experience: number }
 export const DEFAULT_WEIGHTS: Weights = { skill: 35, availability: 20, proximity: 15, workload: 15, experience: 15 };
 export const WEIGHT_LABELS: Record<keyof Weights, string> = { skill: "Skill match", availability: "Availability", proximity: "Proximity", workload: "Workload capacity", experience: "Experience" };
-const MAX_KM = 40;
+/** proximity score falls to 0 at this distance; the fleet spans Islamabad, Rawalpindi, Lahore, Faisalabad (and the ship) */
+const MAX_KM = 300;
+/** farther than this a technician cannot reach the site within a day (e.g. the ship's crew in Cartagena for a Lahore unit) */
+export const REACH_KM = 1000;
 
 export interface Candidate {
   tech: Technician; score: number; factors: Weights; distanceKm: number;
@@ -70,6 +49,6 @@ export function recommendTechnicians(requiredSkills: string[], site: { lat: numb
       experience: Math.min(t.experienceYears / 10, 1),
     };
     const score = ((Object.keys(w) as (keyof Weights)[]).reduce((s, k) => s + w[k] * factors[k], 0) / total) * 100;
-    return { tech: t, score: Math.round(score * 10) / 10, factors, distanceKm: r2(dist), openTasks: open, matchedSkills: matched, eligible: AV[t.availability] > 0 && matched.length > 0 };
+    return { tech: t, score: Math.round(score * 10) / 10, factors, distanceKm: r2(dist), openTasks: open, matchedSkills: matched, eligible: AV[t.availability] > 0 && matched.length > 0 && dist <= REACH_KM };
   }).sort((a, b) => Number(b.eligible) - Number(a.eligible) || b.score - a.score);
 }

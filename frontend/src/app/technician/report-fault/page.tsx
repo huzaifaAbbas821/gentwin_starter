@@ -14,7 +14,7 @@ import { fmt } from "@/lib/utils";
 
 const schema = z.object({
   assetId: z.string().min(1, "Select the generator"),
-  subsystem: z.enum(["Alternator", "Engine"]),
+  subsystem: z.enum(["Engine", "Electrical", "Instrumentation"]),
   faultType: z.string().min(1, "Select a fault category"),
   component: z.string(),
   symptoms: z.string().min(10, "Describe the symptoms (min 10 characters)"),
@@ -40,7 +40,7 @@ export default function ReportFaultPage() {
   const faultTypes = Object.keys(FAULT_CATALOG).filter((c) => FAULT_CATALOG[c].subsystem === sub && FAULT_CATALOG[c].severity !== "Normal");
   const components = [...new Set(parts.map((p) => p.component))];
 
-  function onSubmit(v: FormValues) {
+  async function onSubmit(v: FormValues) {
     const description = [
       v.symptoms.trim(),
       `Urgency: ${v.urgency}.`, `Operational impact: ${v.impact}.`,
@@ -48,7 +48,8 @@ export default function ReportFaultPage() {
       preset ? `Observed during ${preset.id}.` : "",
       photos.length ? `Photos attached: ${photos.length}.` : "",
     ].filter(Boolean).join(" ");
-    const fid = reportManualFault({ assetId: v.assetId, faultType: v.faultType, description });
+    const fid = await reportManualFault({ assetId: v.assetId, faultType: v.faultType, description });
+    if (!fid) return;
     toast(`Fault ${fid} sent to your manager`); setDoneId(fid); setPhotos([]);
     reset({ assetId: v.assetId, subsystem: v.subsystem, faultType: "", component: "", symptoms: "", urgency: "", impact: "" });
   }
@@ -63,7 +64,7 @@ export default function ReportFaultPage() {
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
         <Card className="grid gap-3 sm:grid-cols-2">
           <Field label="Generator asset" error={errors.assetId?.message}><Select {...register("assetId")}>{assets.map((g) => <option key={g.id} value={g.id}>{g.id} · {g.siteName}</option>)}</Select></Field>
-          <Field label="Subsystem"><Select {...register("subsystem", { onChange: () => setValue("faultType", "") })}><option>Engine</option><option>Alternator</option></Select></Field>
+          <Field label="Subsystem"><Select {...register("subsystem", { onChange: () => setValue("faultType", "") })}><option>Engine</option><option>Electrical</option><option>Instrumentation</option></Select></Field>
           <Field label="Fault category" error={errors.faultType?.message}><Select {...register("faultType")}><option value="">Select…</option><Options list={faultTypes} /></Select></Field>
           <Field label="Component / area (optional)"><Select {...register("component")}><option value="">Not sure</option><Options list={components} /></Select></Field>
           <Field label="Urgency" error={errors.urgency?.message}><Select {...register("urgency")}><option value="">Select…</option><Options list={URGENCY_LEVELS} /></Select></Field>

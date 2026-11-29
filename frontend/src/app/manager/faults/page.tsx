@@ -34,10 +34,11 @@ export default function FaultsPage() {
     { id: "t", header: "Reported", accessorFn: (f) => f.reportedAt, cell: ({ row }) => fmt(row.original.reportedAt) },
   ];
 
-  function submitManual() {
+  async function submitManual() {
     if (form.description.trim().length < 10) return setErr("Describe the symptoms (min 10 characters).");
     const asset = form.assetId || generators[0]?.id;
-    const id = reportManualFault({ ...form, assetId: asset });
+    const id = await reportManualFault({ ...form, assetId: asset });
+    if (!id) return;
     toast(`Manual fault ${id} logged`); setNewOpen(false); setForm({ ...form, description: "" }); setErr("");
   }
 

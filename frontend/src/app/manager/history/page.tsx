@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { SUBSYSTEMS } from "@/lib/config";
 import type { ColumnDef } from "@tanstack/react-table";
 import { Download } from "lucide-react";
 import { Badge, Button, Card, Field, Input, Options, PageHeader, Select, SeverityBadge } from "@/components/ui";
@@ -41,7 +42,7 @@ export default function HistoryPage() {
         <Field label="To"><Input type="date" value={f.to} onChange={set("to")} /></Field>
         <Field label="Asset"><Select value={f.asset} onChange={set("asset")}><option value="all">All</option><Options list={generators.map((g) => g.id)} /></Select></Field>
         <Field label="Event type"><Select value={f.type} onChange={set("type")}><option value="all">All</option><Options list={["Diagnostic", "Fault", "Task", "Parts", "Assignment", "Generator"]} /></Select></Field>
-        <Field label="Subsystem"><Select value={f.sub} onChange={set("sub")}><option value="all">All</option><Options list={["Alternator", "Engine"]} /></Select></Field>
+        <Field label="Subsystem"><Select value={f.sub} onChange={set("sub")}><option value="all">All</option><Options list={SUBSYSTEMS} /></Select></Field>
         <Field label="Fault type"><Select value={f.fault} onChange={set("fault")}><option value="all">All</option><Options list={Object.keys(FAULT_CATALOG).filter((c) => FAULT_CATALOG[c].severity !== "Normal")} /></Select></Field>
         <Field label="Severity"><Select value={f.sev} onChange={set("sev")}><option value="all">All</option><Options list={SEVERITIES} /></Select></Field>
         <Field label="Technician"><Select value={f.tech} onChange={set("tech")}><option value="all">All</option>{technicians.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}</Select></Field>

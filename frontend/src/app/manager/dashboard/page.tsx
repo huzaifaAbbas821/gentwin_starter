@@ -1,12 +1,13 @@
 "use client";
 import { useState } from "react";
+import { nowMs } from "@/lib/clock";
 import Link from "next/link";
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { ClipboardList, Inbox, OctagonAlert, Siren, UserCheck, Users, Zap } from "lucide-react";
 import { Card, Field, Options, PageHeader, ProgressBar, Select, SeverityBadge, Skeleton, StatCard, StatusBadge } from "@/components/ui";
 import { useStore } from "@/lib/store";
 import { useSimulatedLoad } from "@/lib/hooks";
-import { ago, fmt } from "@/lib/utils";
+import { ago, fmt, pct } from "@/lib/utils";
 import { READING_META, SEVERITIES, SEV_RANK, TASK_STATUSES } from "@/lib/config";
 import { ACTIVE_STATUSES, workloadOf } from "@/lib/services";
 import type { Severity } from "@/lib/types";
@@ -21,7 +22,7 @@ export default function DashboardPage() {
   const sites = [...new Set(generators.map((g) => g.siteName))];
   const assets = generators.filter((g) => g.active && (site === "all" || g.siteName === site) && (assetId === "all" || g.id === assetId));
   const ids = new Set(assets.map((g) => g.id));
-  const inRange = (iso: string) => days === "all" || Date.now() - new Date(iso).getTime() <= Number(days) * 864e5;
+  const inRange = (iso: string) => days === "all" || nowMs() - new Date(iso).getTime() <= Number(days) * 864e5;
 
   const recentDiag = diagnostics.filter((d) => ids.has(d.assetId) && inRange(d.timestamp)).slice(0, 6);
   const openFaults = faults.filter((f) => ids.has(f.assetId) && f.status !== "Resolved");
@@ -82,7 +83,7 @@ export default function DashboardPage() {
             {recentDiag.length === 0 && <li className="py-3 text-sm opacity-70">No events in this period.</li>}
             {recentDiag.map((d) => (
               <li key={d.id} className="flex flex-wrap items-center justify-between gap-2 py-2 text-sm">
-                <div><span className="font-semibold">{d.assetId}</span> · {d.subsystem} · {d.predictedClass}<div className="text-xs opacity-70">{fmt(d.timestamp)} · {Math.round(d.confidence * 100)}% confidence</div></div>
+                <div><span className="font-semibold">{d.assetId}</span> · {d.subsystem} · {d.predictedClass}<div className="text-xs opacity-70">{fmt(d.timestamp)} · {pct(d.confidence)} confidence</div></div>
                 <SeverityBadge severity={d.severity} />
               </li>
             ))}

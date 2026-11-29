@@ -1,30 +1,33 @@
 "use client";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { Card, EmptyState, LinkButton, PageHeader, SeverityBadge, StatusBadge } from "@/components/ui";
+import { Card, EmptyState, LinkButton, PageHeader, SeverityBadge, StatusBadge, Skeleton } from "@/components/ui";
 import MapClient from "@/components/MapClient";
+import GaugeChart from "@/components/GaugeChart";
+import AiPanel from "@/components/AiPanel";
 import { useStore } from "@/lib/store";
-import { READING_META } from "@/lib/config";
+import { READING_META, SOURCE_LABEL } from "@/lib/config";
 import { ago, fmt, fmtDate } from "@/lib/utils";
 
 export default function GeneratorDetail() {
   const { id } = useParams<{ id: string }>();
-  const { generators, faults, workOrders, history, technicians } = useStore();
+  const { generators, faults, workOrders, history, technicians, loaded } = useStore();
   const g = generators.find((x) => x.id === id);
+  if (!g && !loaded) return <div className="space-y-3"><Skeleton className="h-10 w-72" /><Skeleton className="h-64 w-full" /></div>;
   if (!g) return <EmptyState title="Asset not found" text="It may have been removed or the ID is wrong." />;
 
   const gFaults = faults.filter((f) => f.assetId === g.id);
   const gTasks = workOrders.filter((w) => w.assetId === g.id);
   const timeline = history.filter((h) => h.assetId === g.id).slice(0, 12);
-  const info: [string, string | number][] = [["Model", g.model], ["Serial number", g.serialNumber || "—"], ["Rated capacity", `${g.ratedCapacityKva} kVA`], ["Site", g.siteName], ["Address", g.address], ["Coordinates", `${g.lat}, ${g.lng}`], ["Installed", fmtDate(g.installDate)], ["Last diagnostic", `${fmt(g.lastDiagnosticAt)} (${ago(g.lastDiagnosticAt)})`]];
+  const info: [string, string | number][] = [["Model", g.model], ["Serial number", g.serialNumber || "—"], ["Rated capacity", `${g.ratedCapacityKva} kVA`], ["Site", g.siteName], ["Address", g.address], ["Coordinates", `${g.lat}, ${g.lng}`], ["Installed", fmtDate(g.installDate)], ["Readings from", SOURCE_LABEL[g.dataSource ?? "MANUAL"]], ["Sensors", g.sensorSet === "logbook+3" ? "Logbook + 3 extra sensors" : "Logbook gauges"], ["Latest reading", `${fmt(g.lastDiagnosticAt)} (${ago(g.lastDiagnosticAt)})`]];
 
   return (
     <>
       <PageHeader title={g.id} subtitle={`${g.siteName} · ${g.model}`}
-        actions={<><LinkButton href="/manager/diagnostics" variant="outline">Run simulated diagnostic</LinkButton><LinkButton href="/manager/generators" variant="outline">Back to list</LinkButton></>} />
+        actions={<><LinkButton href="/manager/diagnostics" variant="outline">Run diagnostic</LinkButton><LinkButton href="/manager/generators" variant="outline">Back to list</LinkButton></>} />
       <div className="mb-4 flex flex-wrap gap-3 text-sm">
         <span className="flex items-center gap-2">Operating status: <StatusBadge status={g.operationalStatus} /></span>
-        <span className="flex items-center gap-2">Diagnostic health: <SeverityBadge severity={g.health} /></span>
+        <span className="flex items-center gap-2">Health (AI / open faults): <SeverityBadge severity={g.health} /></span>
         {!g.active && <StatusBadge status="Stopped" />}
       </div>
 
@@ -37,11 +40,14 @@ export default function GeneratorDetail() {
           <MapClient height="260px" points={[{ id: g.id, lat: g.lat, lng: g.lng, kind: "generator", severity: g.health, label: g.id, popup: <div className="text-sm"><b>{g.id}</b><br />{g.siteName}<br />{g.operationalStatus} · {g.health}</div> }]} />
         </Card>
 
+        <Card className="lg:col-span-2"><h2 className="mb-1 font-bold">Gauges against the healthy digital twin</h2><p className="mb-3 text-xs opacity-70">The AI only looks at the gap between each reading and what the healthy twin expects at the same load.</p><GaugeChart assetId={g.id} /></Card>
+        <Card className="lg:col-span-2"><h2 className="mb-3 font-bold">What the AI says now</h2><AiPanel assetId={g.id} /></Card>
+
         <Card className="lg:col-span-2"><h2 className="mb-3 font-bold">Latest readings</h2>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-6">
             {Object.entries(g.latestReadings).map(([k, v]) => <div key={k} className="rounded border border-ink/20 p-2"><div className="text-xs opacity-70">{READING_META[k]?.label ?? k}</div><div className="font-bold">{v} <span className="text-xs font-normal">{READING_META[k]?.unit}</span></div></div>)}
           </div>
-          <p className="mt-2 text-xs opacity-70">Placeholder channels – final list depends on the confirmed dataset and instrumentation.</p>
+          <p className="mt-2 text-xs opacity-70">The gauges of the ARC Gloria logbook{g.sensorSet === "logbook+3" ? " plus fuel flow, exhaust thermocouple and boost pressure" : ""}.</p>
         </Card>
 
         <Card><h2 className="mb-3 font-bold">Faults ({gFaults.length})</h2>

@@ -76,7 +76,7 @@ export default function TechniciansPage() {
     { header: "Exp (yrs)", accessorFn: (t) => t.experienceYears },
     {
       id: "av", header: "Availability", accessorFn: (t) => t.availability,
-      cell: ({ row }) => <Select aria-label={`Availability for ${row.original.name}`} className="w-32 py-1" value={row.original.availability} onChange={(e) => { saveTechnician({ ...row.original, availability: e.target.value as Technician["availability"] }); toast("Availability updated"); }}><Options list={AVAILABILITIES} /></Select>,
+      cell: ({ row }) => <Select aria-label={`Availability for ${row.original.name}`} className="w-32 py-1" value={row.original.availability} onChange={async (e) => { await saveTechnician({ ...row.original, availability: e.target.value as Technician["availability"] }); toast("Availability updated"); }}><Options list={AVAILABILITIES} /></Select>,
     },
     { id: "load", header: "Workload", accessorFn: (t) => workloadOf(t.id, workOrders), cell: ({ row }) => `${workloadOf(row.original.id, workOrders)} / ${row.original.maxConcurrent}` },
     { header: "Location", accessorFn: (t) => t.baseLocation },

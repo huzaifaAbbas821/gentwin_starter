@@ -2,11 +2,11 @@
 import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Bell, ChevronRight, ClipboardList, FileText, History as HistoryIcon, Inbox, LayoutDashboard, LogOut, MapPin, Menu, Package, Settings, Sparkles, Stethoscope, TriangleAlert, UserCheck, Users, X, Zap } from "lucide-react";
+import { Bell, BrainCircuit, ChevronRight, ClipboardList, Clock, FileText, FlaskConical, History as HistoryIcon, Inbox, LayoutDashboard, LogOut, MapPin, Menu, Package, Settings, Sparkles, Stethoscope, TriangleAlert, UserCheck, Users, X, Zap } from "lucide-react";
 import { useStore } from "@/lib/store";
-import { useMounted } from "@/lib/hooks";
+import { useLiveSync, useMounted } from "@/lib/hooks";
 import { APP_NAME } from "@/lib/config";
-import { ago } from "@/lib/utils";
+import { ago, fmt } from "@/lib/utils";
 import { Skeleton, Toaster, cn } from "./ui";
 
 const NAV = [
@@ -14,6 +14,8 @@ const NAV = [
   { href: "/manager/generators", label: "Generator Assets", icon: Zap },
   { href: "/manager/map", label: "Fleet Map", icon: MapPin },
   { href: "/manager/diagnostics", label: "Diagnostics", icon: Stethoscope },
+  { href: "/manager/ai-model", label: "AI Model", icon: BrainCircuit },
+  { href: "/manager/simulation", label: "Simulation (demo)", icon: FlaskConical },
   { href: "/manager/faults", label: "Faults", icon: TriangleAlert },
   { href: "/manager/alerts", label: "Alerts & Notifications", icon: Bell },
   { href: "/manager/technicians", label: "Technicians", icon: Users },
@@ -31,17 +33,22 @@ export default function ManagerShell({ children }: { children: ReactNode }) {
   const mounted = useMounted();
   const router = useRouter();
   const pathname = usePathname();
-  const { user, logout, notifications, partRequests, markRead, markAllRead } = useStore();
-  const [navOpen, setNavOpen] = useState(false);
-  const [bellOpen, setBellOpen] = useState(false);
-  const [profileOpen, setProfileOpen] = useState(false);
+  const { user, logout, notifications, partRequests, markRead, markAllRead, serverNow, backendError } = useStore();
+  useLiveSync();
+  // menus remember the page they were opened on, so they close by themselves after navigating
+  const [navAt, setNavAt] = useState<string | null>(null);
+  const [bellAt, setBellAt] = useState<string | null>(null);
+  const [profileAt, setProfileAt] = useState<string | null>(null);
+  const navOpen = navAt === pathname, bellOpen = bellAt === pathname, profileOpen = profileAt === pathname;
+  const setNavOpen = (o: boolean) => setNavAt(o ? pathname : null);
+  const setBellOpen = (o: boolean) => setBellAt(o ? pathname : null);
+  const setProfileOpen = (o: boolean) => setProfileAt(o ? pathname : null);
 
   useEffect(() => {
     if (!mounted) return;
     if (!user) router.replace("/login");
     else if (user.role !== "manager") router.replace("/technician/dashboard");
   }, [mounted, user, router]);
-  useEffect(() => { setNavOpen(false); setBellOpen(false); setProfileOpen(false); }, [pathname]);
 
   if (mounted && (!user || user.role !== "manager")) return <div className="p-10"><Skeleton className="h-10 w-64" /></div>;
 
@@ -72,7 +79,7 @@ export default function ManagerShell({ children }: { children: ReactNode }) {
             );
           })}
         </nav>
-        <div className="border-t border-paper/20 p-3 text-xs opacity-70">Mock-data build · backend not connected</div>
+        <div className="border-t border-paper/20 p-3 text-xs">{backendError ? <span className="font-semibold text-accent">Backend not reachable – start START_GENTWIN.bat</span> : <><div className="flex items-center gap-1 opacity-80"><Clock size={12} />Demo clock</div><div className="font-semibold">{fmt(serverNow)}</div><Link href="/manager/simulation" className="underline opacity-70">advance</Link></>}</div>
       </aside>
       {navOpen && <div className="fixed inset-0 z-30 bg-ink/60 lg:hidden" onClick={() => setNavOpen(false)} />}
 
@@ -115,7 +122,7 @@ export default function ManagerShell({ children }: { children: ReactNode }) {
           {profileOpen && (
             <div className="absolute right-0 mt-2 w-48 rounded-lg border border-ink bg-paper py-1 text-sm shadow-xl">
               <Link href="/manager/settings" className="block px-3 py-2 hover:bg-ink/10">Profile & settings</Link>
-              <button onClick={() => { logout(); router.replace("/login"); }} className="flex w-full items-center gap-2 px-3 py-2 hover:bg-ink/10"><LogOut size={15} />Log out</button>
+              <button onClick={async () => { await logout(); router.replace("/login"); }} className="flex w-full items-center gap-2 px-3 py-2 hover:bg-ink/10"><LogOut size={15} />Log out</button>
             </div>
           )}
         </div>

@@ -1,36 +1,23 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# GenTwin frontend (Next.js 16)
 
-## Getting Started
+Manager and technician web app of the GenTwin platform. It is connected to the GenTwin backend
+(`../backend`, Flask on port 8000): every page reads and changes data through `/api`, which `next.config.ts`
+forwards to the backend. The AI (digital twin + XGBoost) runs in the backend.
 
-First, run the development server:
+**Start everything:** double-click `START_GENTWIN.bat` in the project folder, or in two windows:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+python scripts\13_run_backend.py
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+```bash
+cd frontend && npm run dev
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Then open http://localhost:3000 — manager `manager@gentwin.pk` / `manager123`, technician `imran@gentwin.pk` / `tech123`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `src/lib/store.ts` — state; every action is sent to `POST /api/action/<name>`
+- `src/lib/api.ts` — backend client; `src/lib/clock.ts` — the backend's demo clock
+- `src/lib/catalog.generated.ts` — the 10 faults and the gauges (written by `scripts/14_export_frontend_catalog.py`)
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Full description: `../docs/GenTwin_full_platform.md`.

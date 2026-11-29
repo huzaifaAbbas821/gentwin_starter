@@ -3,15 +3,18 @@ import { useState } from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { Check, MapPin, Package, PhoneCall, Wrench } from "lucide-react";
-import { Badge, Button, Card, EmptyState, Field, LinkButton, Modal, PageHeader, SeverityBadge, StatusBadge, Textarea, cn, toast } from "@/components/ui";
+import { Badge, Button, Card, EmptyState, Field, LinkButton, Modal, PageHeader, SeverityBadge, StatusBadge, Textarea, cn, toast , Skeleton } from "@/components/ui";
 import MapClient from "@/components/MapClient";
 import { useStore } from "@/lib/store";
 import { useTechnician } from "@/lib/use-technician";
 import { ALLOW_DECLINE, READING_META } from "@/lib/config";
 import { LIFECYCLE, isOverdue, lifecycleIndex } from "@/lib/technician";
-import { fmt, fmtDate } from "@/lib/utils";
+import { fmt, fmtDate, pct } from "@/lib/utils";
+
+const useLoaded = () => useStore((s) => s.loaded);
 
 export default function TechnicianTaskDetail() {
+  const loadedState = useLoaded();
   const { id: woId } = useParams<{ id: string }>();
   const router = useRouter();
   const { id: me, tech } = useTechnician();
@@ -22,6 +25,7 @@ export default function TechnicianTaskDetail() {
 
   const wo = workOrders.find((w) => w.id === woId);
   // A technician only sees tasks assigned to them (a declined / reassigned task disappears from their account)
+  if (!wo && !loadedState) return <div className="space-y-3"><Skeleton className="h-10 w-72" /><Skeleton className="h-64 w-full" /></div>;
   if (!wo || wo.assignedTo !== me) return <EmptyState title="Task not available" text="This work order does not exist or is not assigned to you." />;
 
   const gen = generators.find((g) => g.id === wo.assetId);
@@ -35,9 +39,9 @@ export default function TechnicianTaskDetail() {
   const closed = wo.status === "Completed" || wo.status === "Cancelled";
   const working = ["In Progress", "On Hold"].includes(wo.status);
 
-  function doAccept() { const e = acceptTask(wo!.id); toast(e ?? "Task accepted"); }
-  function doStart() { const e = startWork(wo!.id); if (e) return toast(e); toast("Work started – generator set to Under Maintenance"); router.push(`/technician/maintenance/${wo!.id}`); }
-  function doDecline() { const e = declineTask(wo!.id, reason); if (e) return setErr(e); toast("Assignment declined – manager notified"); router.replace("/technician/tasks"); }
+  async function doAccept() { const e = await acceptTask(wo!.id); toast(e ?? "Task accepted"); }
+  async function doStart() { const e = await startWork(wo!.id); if (e) return toast(e); toast("Work started – generator set to Under Maintenance"); router.push(`/technician/maintenance/${wo!.id}`); }
+  async function doDecline() { const e = await declineTask(wo!.id, reason); if (e) return setErr(e); toast("Assignment declined – manager notified"); router.replace("/technician/tasks"); }
 
   return (
     <>
@@ -74,7 +78,7 @@ export default function TechnicianTaskDetail() {
             <h2 className="mb-2 font-bold">Diagnostic summary</h2>
             {dx ? (
               <>
-                <div className="flex flex-wrap items-center gap-2 text-sm"><b>{dx.predictedClass}</b><SeverityBadge severity={dx.severity} /><span className="opacity-70">{Math.round(dx.confidence * 100)}% confidence · {dx.modelName} v{dx.modelVersion} · {dx.dataSource.replace("_", " ")} · {fmt(dx.timestamp)}</span></div>
+                <div className="flex flex-wrap items-center gap-2 text-sm"><b>{dx.predictedClass}</b><SeverityBadge severity={dx.severity} /><span className="opacity-70">{pct(dx.confidence)} confidence · {dx.modelName} v{dx.modelVersion} · {dx.dataSource.replace("_", " ")} · {fmt(dx.timestamp)}</span></div>
                 <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
                   {Object.entries(dx.inputSummary).map(([k, v]) => <div key={k} className="rounded border border-ink/20 p-2"><div className="text-xs opacity-70">{READING_META[k]?.label ?? k}</div><div className="font-bold">{v} <span className="text-xs font-normal">{READING_META[k]?.unit}</span></div></div>)}
                 </div>
@@ -134,7 +138,7 @@ export default function TechnicianTaskDetail() {
 
           <Card>
             <h2 className="mb-2 flex items-center gap-2 font-bold"><PhoneCall size={16} />Site contact</h2>
-            <p className="text-sm">Site contact details are shared by your manager for privacy. Contact: <a className="underline" href="mailto:manager@dgpdm.pk">manager@dgpdm.pk</a></p>
+            <p className="text-sm">Site contact details are shared by your manager for privacy. Contact: <a className="underline" href="mailto:manager@gentwin.pk">manager@gentwin.pk</a></p>
           </Card>
 
           <Card>

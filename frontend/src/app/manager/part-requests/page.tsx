@@ -27,11 +27,11 @@ export default function PartRequestsPage() {
   const data = partRequests.filter((r) => tab === "All" || r.status === "Pending");
 
   function open(r: PartRequest) { setSelId(r.id); setDecision("Approved"); setQty(r.qty); setNote(""); setErr(""); }
-  function submit() {
+  async function submit() {
     if (!sel) return;
     if (decision === "Rejected" && note.trim().length < 3) return setErr("Give a reason for rejection.");
     if (decision === "Partially Approved" && (qty < 1 || qty >= sel.qty)) return setErr(`Partial quantity must be between 1 and ${sel.qty - 1}.`);
-    const e = decidePartRequest(sel.id, decision, decision === "Approved" ? sel.qty : qty, note);
+    const e = await decidePartRequest(sel.id, decision, decision === "Approved" ? sel.qty : qty, note);
     if (e) return setErr(e);
     toast(`Request ${decision.toLowerCase()}`); setSelId(null);
   }

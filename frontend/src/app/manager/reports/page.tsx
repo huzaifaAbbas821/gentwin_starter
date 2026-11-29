@@ -1,5 +1,6 @@
 "use client";
 import { Bar, BarChart, CartesianGrid, Cell, Legend, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { SUBSYSTEMS } from "@/lib/config";
 import { Download, Printer } from "lucide-react";
 import { Button, Card, PageHeader, StatCard } from "@/components/ui";
 import { useStore } from "@/lib/store";
@@ -19,7 +20,7 @@ export default function ReportsPage() {
   const lowCount = parts.filter((p) => availableQty(p, workOrders) <= p.minStock).length;
 
   const bySeverity = SEVERITIES.filter((s) => s !== "Normal").map((s) => ({ name: s, count: faults.filter((f) => f.severity === s).length }));
-  const bySubsystem = (["Alternator", "Engine"] as const).map((s) => ({ name: s, value: faults.filter((f) => f.subsystem === s).length }));
+  const bySubsystem = SUBSYSTEMS.map((s) => ({ name: s, value: faults.filter((f) => f.subsystem === s).length }));
   const byTech = technicians.map((t) => ({
     name: t.name.split(" ")[0],
     completed: workOrders.filter((w) => w.assignedTo === t.id && w.status === "Completed").length,

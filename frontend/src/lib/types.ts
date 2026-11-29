@@ -2,13 +2,16 @@ export type Role = "manager" | "technician";
 export type Severity = "Normal" | "Warning" | "High" | "Critical";
 export type OperationalStatus = "Running" | "Stopped" | "Under Maintenance" | "Unknown";
 export type Availability = "Available" | "Busy" | "Unavailable" | "On Leave";
-export type Subsystem = "Alternator" | "Engine";
+/** Engine faults, the battery-charging circuit (Electrical) and gauge drift (Instrumentation). */
+export type Subsystem = "Engine" | "Electrical" | "Instrumentation";
 export type FaultSource = "ML Diagnostic" | "Manual Report";
 export type FaultStatus = "Open" | "Acknowledged" | "Under Maintenance" | "Resolved";
 export type TaskStatus = "Draft" | "Pending Assignment" | "Assigned" | "Accepted" | "In Progress" | "On Hold" | "Completed" | "Cancelled";
 export type Priority = "Low" | "Medium" | "High" | "Urgent";
 export type RequestStatus = "Pending" | "Approved" | "Rejected" | "Partially Approved" | "Fulfilled";
-export type DataSource = "CSV_UPLOAD" | "SIMULATION" | "API" | "SENSOR_GATEWAY";
+/** Where a generator's readings come from: the real ARC Gloria logbook, the digital twin, or typed/uploaded readings. */
+export type DataSource = "LOGBOOK_REPLAY" | "DIGITAL_TWIN" | "MANUAL";
+export type SensorSet = "logbook" | "logbook+3";
 export type NotificationType = "fault" | "assignment" | "acceptance" | "progress" | "part_request" | "completion" | "system";
 export type HistoryType = "Diagnostic" | "Fault" | "Task" | "Parts" | "Assignment" | "Generator";
 
@@ -19,8 +22,15 @@ export interface GeneratorAsset {
   model: string; serialNumber: string; ratedCapacityKva: number;
   siteName: string; address: string; lat: number; lng: number; installDate: string;
   operationalStatus: OperationalStatus; health: Severity; active: boolean; notes: string;
-  lastDiagnosticAt: string; latestReadings: Record<string, number>;
+  lastDiagnosticAt: string | null; latestReadings: Record<string, number>;
+  /** from the backend: which gauges the unit has, where readings come from, and what the AI says now */
+  sensorSet?: SensorSet; dataSource?: DataSource; aiHealth?: Severity; ai?: AiSummary;
 }
+export interface AiSummary {
+  health: Severity; learning: boolean; readings: number; suggestedFault: string | null;
+  toCriticalHours: number | null; probabilities: Partial<Record<Severity, number>>;
+}
+export interface Signal { gauge: string; change: number; z: number }
 export interface Technician {
   id: string; name: string; phone: string; email: string; skills: string[]; certifications: string[];
   experienceYears: number; availability: Availability; maxConcurrent: number;
@@ -30,18 +40,27 @@ export interface DiagnosticRecord {
   id: string; assetId: string; timestamp: string; subsystem: Subsystem; predictedClass: string;
   confidence: number; severity: Severity; dataSource: DataSource; modelName: string; modelVersion: string;
   validation: "Valid" | "Valid with warnings" | "Invalid"; inputSummary: Record<string, number>;
+  /** XGBoost class probabilities, hours to Critical, the gauges that moved most, and why the record was made */
+  probabilities?: Partial<Record<Severity, number>>; toCriticalHours?: number | null; signals?: Signal[];
+  learning?: boolean; trigger?: string;
+}
+/** A technician's final finding, kept as a label for retraining (closed loop). */
+export interface Label {
+  id: string; at: string; workOrderId: string; assetId: string; faultId: string; aiFault?: string | null; finalFault: string;
+  diagnosisChanged: boolean; source: FaultSource; outcome: string; technicianId?: string;
 }
 export interface AuditEntry { id: string; at: string; by: string; action: string }
 export interface Fault {
   id: string; assetId: string; faultType: string; subsystem: Subsystem; severity: Severity;
   source: FaultSource; status: FaultStatus; reportedAt: string; reportedBy: string; description: string;
   diagnosticId?: string; workOrderId?: string; audit: AuditEntry[];
+  alertId?: number; aiFault?: string; diagnosisByTechnician?: boolean;
 }
 export interface TimelineEntry { id: string; at: string; by: string; text: string; status?: TaskStatus }
 export interface PartAllocation { partId: string; qty: number }
 export interface WorkOrder {
   id: string; assetId: string; faultId?: string; title: string; description: string; severity: Severity;
-  priority: Priority; status: TaskStatus; requiredSkills: string[]; assignedTo?: string; dueDate: string;
+  priority: Priority; status: TaskStatus; requiredSkills: string[]; assignedTo?: string | null; dueDate: string;
   createdAt: string; completedAt?: string; notes: string; allocations: PartAllocation[];
   usedParts: PartAllocation[]; workSummary?: string; timeline: TimelineEntry[];
 }

@@ -33,8 +33,8 @@ export default function TechnicianPartRequests() {
 
   const mine = partRequests.filter((r) => r.technicianId === id).filter((r) => (tab === "All" ? true : tab === "Pending" ? r.status === "Pending" : r.status !== "Pending")).sort((a, b) => b.requestedAt.localeCompare(a.requestedAt));
 
-  function submit() {
-    const e = submitPartRequest({ workOrderId: woId, partId: selId, qty, reason });
+  async function submit() {
+    const e = await submitPartRequest({ workOrderId: woId, partId: selId, qty, reason });
     setErr(e ?? "");
     if (!e) { toast("Part request sent to your manager"); setReason(""); setQty(1); }
   }

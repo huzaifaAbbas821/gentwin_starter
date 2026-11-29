@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { daysAheadIso } from "@/lib/clock";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
@@ -33,7 +34,7 @@ function WoForm({ onClose }: { onClose: () => void }) {
   const { generators, faults, createWorkOrder } = useStore();
   const { register, handleSubmit, watch, setValue, formState: { errors } } = useForm<FormValues>({
     resolver: zodResolver(schema),
-    defaultValues: { assetId: generators[0]?.id ?? "", faultId: "", title: "", description: "", severity: "Warning", priority: "Medium", requiredSkills: [], dueDate: new Date(Date.now() + 3 * 864e5).toISOString().slice(0, 10), notes: "" },
+    defaultValues: { assetId: generators[0]?.id ?? "", faultId: "", title: "", description: "", severity: "Warning", priority: "Medium", requiredSkills: [], dueDate: daysAheadIso(3), notes: "" },
   });
   const [assetId, faultId, skills] = [watch("assetId"), watch("faultId"), watch("requiredSkills")];
   const options = faults.filter((f) => f.assetId === assetId && f.status !== "Resolved" && !f.workOrderId);
@@ -46,7 +47,7 @@ function WoForm({ onClose }: { onClose: () => void }) {
     setValue("priority", f.severity === "Critical" ? "Urgent" : f.severity === "High" ? "High" : "Medium");
   }, [faultId, faults, setValue]);
 
-  const onSubmit = (v: FormValues) => { const id = createWorkOrder({ ...v, faultId: v.faultId || undefined }); toast(`Work order ${id} created`); onClose(); router.push(`/manager/tasks/${id}`); };
+  const onSubmit = async (v: FormValues) => { const id = await createWorkOrder({ ...v, faultId: v.faultId || undefined }); if (!id) return; toast(`Work order ${id} created`); onClose(); router.push(`/manager/tasks/${id}`); };
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="grid gap-3 sm:grid-cols-2">
       <Field label="Asset" error={errors.assetId?.message}><Select {...register("assetId")}>{generators.filter((g) => g.active).map((g) => <option key={g.id}>{g.id}</option>)}</Select></Field>
