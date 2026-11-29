@@ -349,6 +349,23 @@ Key documents: `docs/twin_setup_summary.md` (full log), `docs/model_comparison.m
 | 17 Nov 2026 | Full reproduction on the office PC, fixes, AI v3 (honest early warning, validation-chosen alarm rule) |
 | 19 Nov 2026 | Dataset v4 (570,000 readings), comparison of eight models (overnight run) |
 | 20 Nov 2026 | Detailed metrics, platform switched to XGBoost |
+| 29 Nov 2026 | Team-mate's Next.js frontend + new backend + XGBoost: the full platform (section 18) |
+
+## 18. The full platform — team-mate's frontend + real backend + AI (29 Nov 2026)
+
+The team-mate built a Next.js frontend (about 30 manager and technician pages) that ran on mock data in the browser,
+with a random "model" and placeholder fault classes. It is now a complete system:
+- **Backend** (`backend/`, Flask + SQLite): login, generators, faults, work orders, technicians, parts, notifications —
+  all stored on the server; the workflow rules are enforced there (only managers assign; technicians act on their own tasks).
+- **Real AI:** every new reading goes through the digital twin and XGBoost; when the alarm rule fires, a **fault is
+  created automatically**.
+- **Real data:** ARC-P / ARC-S replay the ship's logbook; GEN-03…06 come from the twin.
+- **Closed loop:** "Fault rectified" closes the AI alert, resets the AI baseline, removes the twin fault if it was the one
+  repaired, and stores the technician's diagnosis as a label.
+- **New pages:** *AI Model* (the trained model's accuracy, precision, recall, F1, confusion matrix) and *Simulation*.
+- **Tests:** 22 backend checks passed; the full flow ran in the browser for both roles; the AI opened the same three
+  faults as the first platform (GEN-04 on 12 July, GEN-03 and GEN-05 on 13 July).
+- **Run:** `START_GENTWIN.bat` (details: `docs/GenTwin_full_platform.md`).
 
 ## Remaining work
 1. Study every module (with MCQ checks) and prepare for panel questions.

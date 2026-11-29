@@ -347,6 +347,21 @@ Ahem documents: `docs/twin_setup_summary.md` (poora log), `docs/model_comparison
 | 17 Nov 2026 | Office PC par sab reproduce, ghaltiyan theek, AI v3 (imaandar early warning, validation rule) |
 | 19 Nov 2026 | Dataset v4 (570,000 readings), 8 models ka muqabla (raat bhar run) |
 | 20 Nov 2026 | Tafseeli metrics, platform par XGBoost |
+| 29 Nov 2026 | Dost ka Next.js frontend + naya backend + XGBoost: poora platform (Hissa 18) |
+
+## Hissa 18: Poora platform — dost ka frontend + asal backend + AI (29 Nov 2026)
+
+Dost ne Next.js frontend banaya tha (manager aur technician ke 30 pages), lekin us mein sab kuch **nakli** tha: data
+browser ke andar, "AI" random, faults hamare nahi. Ab:
+- **Backend** (`backend/`, Flask + SQLite): login, generators, faults, work orders, technicians, parts, notifications —
+  sab server ke database mein; usool server par (sirf manager assign kare, technician sirf apna kaam).
+- **Asal AI:** har nayi reading par digital twin + XGBoost; alarm rule poora ho to **fault khud banta hai**.
+- **Asal data:** ARC-P / ARC-S par jahaz ka asli logbook, GEN-03…06 twin se.
+- **Closed loop:** "Fault rectified" par AI alert band, AI dobara seekhta hai, twin ka fault theek, label save.
+- **Naye pages:** *AI Model* (asal accuracy, precision, recall, F1, confusion matrix) aur *Simulation*.
+- **Test:** backend ke 22 checks pass; browser mein manager aur technician dono ka poora flow chala; AI ne wohi 3 faults
+  pakre jo pehle platform ne (GEN-04 12 July, GEN-03 aur GEN-05 13 July).
+- **Chalana:** `START_GENTWIN.bat` (tafseel: `docs/GenTwin_full_platform.md`).
 
 ## Aage kya baqi hai
 1. Har module ko achhi tarah samajhna (MCQ ke saath) aur panel ke sawalon ki tayyari.

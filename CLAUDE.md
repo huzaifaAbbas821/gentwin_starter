@@ -41,8 +41,12 @@ twin/params/ fitted parameters (json)
 scripts/     00_check_setup, 01_clean_arc_gloria, 02_aalto_signatures, 03_calibrate_fuel, 04_heat_split,
              05_temperatures, 06_electrical, 07_faults_check, 08_generate_dataset, 09_train_models,
              10_apply_to_arc, 11_setup_platform, 12_run_platform
-webapp/      Flask platform: app.py (routes), ai.py, db.py (SQLite), sim.py, recommend.py, knowledge.py,
-             setup_demo.py, templates/, static/ (d3 + fonts bundled, works offline)
+webapp/      first platform (Flask + Jinja, kept for reference); its ai.py, sim.py, db.py, knowledge.py are reused
+             by backend/
+backend/     API for the new frontend: app.py (Flask routes), workflow.py (action rules), mlbridge.py (AI -> faults,
+             charts), store.py (SQLite data/platform/backend.db), seed.py (demo), catalog.py (faults, gauges)
+frontend/    team-mate's Next.js 16 app (manager + technician), connected to backend/ via /api (next.config.ts);
+             lib/store.ts calls the API; lib/catalog.generated.ts written by scripts/14_export_frontend_catalog.py
 data/        raw/ (not in Git), processed/, synthetic/ (dataset, not in Git), platform/ (demo DB, not in Git)
 models/      trained joblib models (not in Git; re-create with 09)
 docs/        proposal PDF, feasibility/timeline docx, twin_setup_summary.md (progress log), figures/
@@ -63,7 +67,9 @@ RUN_MODEL_COMPARISON.bat                 # 8-model comparison (09b via 09c runne
                                          # office PC only (needs ~2-3 GB per run), no internet needed
 python scripts\10_apply_to_arc.py        # AI on the real logbook
 python scripts\11_setup_platform.py      # demo DB
-python scripts\12_run_platform.py        # http://127.0.0.1:5000  manager/manager123, ali/tech123
+python scripts\12_run_platform.py        # old platform http://127.0.0.1:5000  manager/manager123, ali/tech123
+START_GENTWIN.bat                        # NEW full platform: backend :8000 + frontend :3000 (needs Node.js)
+                                         # manager@gentwin.pk/manager123, imran@gentwin.pk/tech123; see docs/GenTwin_full_platform.md
 ```
 
 ## Key results (official = the student's laptop run; another sklearn version differs by up to 0.04)
@@ -98,7 +104,8 @@ python scripts\12_run_platform.py        # http://127.0.0.1:5000  manager/manage
 
 ## Status and next tasks
 
-Done: twin, faults, dataset, AI, platform (tested end to end). Remaining, in this order:
+Done: twin, faults, dataset, AI, first platform, and the full platform (team-mate's Next.js frontend + backend/ API +
+XGBoost; 22 backend checks and a browser run of both roles passed, 29 Nov 2026). Remaining, in this order:
 1. Teach the student every module (Roman Urdu, examples, MCQ checks, likely panel questions).
 2. Thesis/report chapters + defense slides + 5-minute demo script.
 3. Optional future work: retrain with technician labels (CSV from the Reports page); add sea-water/engine-room

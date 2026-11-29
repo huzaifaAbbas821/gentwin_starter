@@ -672,6 +672,29 @@ Without real fault labels this cannot be scored: flags remain leads for a techni
 GEN-05 (air filter, extra sensors) 13 Jul 03:00, each with the right suggested fault, about 3–4 days before the twin's
 Critical point; no early alert on GEN-04. 30 automated platform checks pass.
 
+## Full platform: team-mate's Next.js frontend + new backend + XGBoost (done, 29 Nov 2026)
+
+Details: `docs/GenTwin_full_platform.md`. Code: `backend/` (Flask API, SQLite `data/platform/backend.db`),
+`frontend/` (Next.js 16), `scripts/13_run_backend.py`, `scripts/14_export_frontend_catalog.py`, `START_GENTWIN.bat`.
+
+The team-mate's frontend (manager and technician modules) ran on mock data in the browser with a random "model" and
+placeholder fault classes. It is now connected to a backend that stores every record in SQLite and enforces the
+workflow rules on the server (only managers assign; technicians act only on their own tasks and from the allowed
+status). The AI side reuses the tested code of the first platform (`webapp/ai.py`, `webapp/sim.py`): every new
+reading goes through the physics-residual features and the XGBoost models; when the validation-chosen alarm rule
+fires, the backend creates a Fault, a DiagnosticRecord, a notification and a history entry. Completing a task with
+"Fault rectified" closes the alert, resets the AI baseline and (twin units) removes the simulated fault only if it
+was the one repaired; the technician's final diagnosis is stored as a label. The frontend now shows the 10 twin
+faults and the logbook gauges, the Caterpillar 3406C, the demo clock, a gauge-vs-healthy-twin chart with the AI health
+strip, and two new pages (AI Model with the trained model's metrics; Simulation).
+
+**Checks (29 Nov 2026).** Backend test (22 checks) passed: after +7 days the AI opened exactly three faults — GEN-04 oil
+cooler 12 Jul 23:00, GEN-03 cooling-water pump 13 Jul 00:00, GEN-05 air filter 13 Jul 03:00 (all High), the same as the
+first platform; the full technician cycle ended with the fault resolved, a label stored and GEN-03 healthy again.
+The same flow was run in the browser with both roles. TypeScript clean; ESLint 0 errors (the frontend as received had 3).
+Fixed in the team-mate's code: the technician bell showed the manager's notifications; technicians over 1,000 km away
+were recommended for a site (now not eligible); a menu effect flagged by the linter.
+
 ## Next
 
 Retrain with technician labels; give the twin a sea-water / engine-room temperature input; thesis write-up and defense demo script.
