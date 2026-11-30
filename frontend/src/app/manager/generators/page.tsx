@@ -79,7 +79,7 @@ export default function GeneratorsPage() {
     { id: "op", header: "Operating status", accessorFn: (g) => g.operationalStatus, cell: ({ row }) => <StatusBadge status={row.original.operationalStatus} /> },
     { id: "health", header: "Health", accessorFn: (g) => g.health, cell: ({ row }) => <SeverityBadge severity={row.original.health} /> },
     { id: "last", header: "Last diagnostic", accessorFn: (g) => g.lastDiagnosticAt, cell: ({ row }) => ago(row.original.lastDiagnosticAt) },
-    { id: "active", header: "Record", accessorFn: (g) => (g.active ? "Active" : "Deactivated"), cell: ({ row }) => <StatusBadge status={row.original.active ? "Running" : "Stopped"} /> },
+    { id: "active", header: "Record", accessorFn: (g) => (g.active ? "Active" : "Deactivated"), cell: ({ row }) => <span className={`rounded border px-2 py-0.5 text-xs font-semibold ${row.original.active ? "border-ink/40" : "border-dashed border-ink/40 opacity-60"}`}>{row.original.active ? "Active" : "Deactivated"}</span> },
     {
       id: "actions", header: "", enableSorting: false, cell: ({ row }) => (
         <div className="flex gap-1">

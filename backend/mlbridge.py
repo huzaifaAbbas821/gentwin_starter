@@ -99,7 +99,9 @@ def generator_live_fields(con, st, doc):
     open_sev = [f["severity"] for f in st["faults"] if f["assetId"] == doc["id"] and f["status"] != "Resolved"]
     health = max([s["health"], *open_sev], key=SEVERITY.get)
     return {**doc, "health": health, "aiHealth": s["health"], "latestReadings": reading_summary(gen, r),
-            "lastDiagnosticAt": iso(s["last_ts"]) or doc.get("lastDiagnosticAt"),
+            # while the AI relearns after a repair it has no current reading: show the latest diagnostic record instead
+            "lastDiagnosticAt": iso(s["last_ts"]) or max((d["timestamp"] for d in st["diagnostics"] if d["assetId"] == doc["id"]),
+                                                         default=doc.get("lastDiagnosticAt")),
             "ai": {"health": s["health"], "learning": s["learning"], "readings": s["n"],
                    "suggestedFault": fault_name(s["fault"]) if s["fault"] else None,
                    "toCriticalHours": None if s["to_critical"] is None else round(float(s["to_critical"]), 1),

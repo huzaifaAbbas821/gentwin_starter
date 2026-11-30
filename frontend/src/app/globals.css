@@ -15,4 +15,13 @@ body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
 .leaflet-container { font-family: inherit; background: var(--color-paper); }
 .leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--color-paper); color: var(--color-ink); }
 
+/* Small, quick animations: dialogs and messages appear instead of popping in */
+@keyframes gt-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes gt-pop { from { opacity: 0; transform: translateY(8px) scale(0.98); } to { opacity: 1; transform: none; } }
+@keyframes gt-toast { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: none; } }
+.anim-fade { animation: gt-fade 120ms ease-out; }
+.anim-pop { animation: gt-pop 160ms ease-out; }
+.anim-toast { animation: gt-toast 180ms ease-out; }
+@media (prefers-reduced-motion: reduce) { .anim-fade, .anim-pop, .anim-toast { animation: none; } }
+
 @media print { aside, header, .print\:hidden { display: none !important; } }

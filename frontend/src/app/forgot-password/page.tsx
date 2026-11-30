@@ -10,7 +10,7 @@ export default function ForgotPassword() {
     <div className="flex min-h-screen items-center justify-center p-6">
       <Card className="w-full max-w-md p-6">
         <h1 className="text-2xl font-bold">Reset password</h1>
-        {sent ? <p className="my-4 text-sm">If an account exists for <b>{email}</b>, a reset link will be sent. (UI placeholder – email delivery is backend work.)</p> : (
+        {sent ? <p className="my-4 text-sm">This demo has no email server, so no link is sent to <b>{email}</b>. Sign in with one of the demo accounts on the sign-in page, or ask your manager.</p> : (
           <form onSubmit={(e: FormEvent) => { e.preventDefault(); setSent(true); }} className="mt-4 space-y-4">
             <Field label="Account email"><Input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} /></Field>
             <Button type="submit" className="w-full">Send reset link</Button>

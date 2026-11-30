@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { Pause, Play, Trash2 } from "lucide-react";
-import { Badge, Button, Card, ConfirmDialog, EmptyState, Field, Input, LinkButton, Modal, Options, PageHeader, Select, SeverityBadge, StatusBadge, Textarea, toast , Skeleton } from "@/components/ui";
+import { Badge, Button, Card, ConfirmDialog, EmptyState, Field, Input, LinkButton, Modal, Options, PageHeader, Select, SeverityBadge, StatusBadge, Textarea, toast, notify , Skeleton } from "@/components/ui";
 import { useStore } from "@/lib/store";
 import { useTechnician } from "@/lib/use-technician";
 import { FAULT_CATALOG, READING_META, TASK_OUTCOMES } from "@/lib/config";
@@ -85,11 +85,11 @@ export default function MaintenanceUpdatePage() {
 
       {wo.status === "Accepted" && (
         <Card className="mb-5 border-2 border-accent"><h2 className="mb-1 font-bold">Ready to start?</h2><p className="mb-3 text-sm">Starting work marks the generator <b>Under Maintenance</b> and the fault <b>Under Maintenance</b> for your manager.</p>
-          <Button variant="accent" onClick={async () => { const e = await startWork(wo.id); toast(e ?? "Work started"); }}><Play size={16} />Start work</Button></Card>
+          <Button variant="accent" onClick={async () => { const e = await startWork(wo.id); notify(e, "Work started"); }}><Play size={16} />Start work</Button></Card>
       )}
       {wo.status === "On Hold" && (
         <Card className="mb-5 border-2 border-accent"><h2 className="mb-1 font-bold">Task is on hold</h2><p className="mb-3 text-sm">{holdEntry?.text ?? "Placed on hold."}</p>
-          <Button variant="accent" onClick={async () => { const e = await resumeTask(wo.id); toast(e ?? "Work resumed"); }}><Play size={16} />Resume work</Button></Card>
+          <Button variant="accent" onClick={async () => { const e = await resumeTask(wo.id); notify(e, "Work resumed"); }}><Play size={16} />Resume work</Button></Card>
       )}
 
       <div className="grid gap-5 lg:grid-cols-3">

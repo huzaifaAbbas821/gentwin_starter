@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { Search } from "lucide-react";
-import { Button, EmptyState, Input, LinkButton, Options, PageHeader, Select, Skeleton, Tabs, toast } from "@/components/ui";
+import { Button, EmptyState, Input, LinkButton, Options, PageHeader, Select, Skeleton, Tabs, toast, notify } from "@/components/ui";
 import TaskCard from "@/components/TaskCard";
 import { useStore } from "@/lib/store";
 import { useTechnician } from "@/lib/use-technician";
@@ -44,7 +44,7 @@ export default function MyTasksPage() {
       <div className="space-y-3">
         {loading ? <Skeleton className="h-32 w-full" /> : data.length === 0 ? <EmptyState title="No tasks here" text="Try another tab or clear the filters." /> : data.map((w) => (
           <TaskCard key={w.id} wo={w}>
-            {w.status === "Assigned" && <Button size="sm" variant="accent" onClick={async () => { const e = await acceptTask(w.id); toast(e ?? `${w.id} accepted`); }}>Accept</Button>}
+            {w.status === "Assigned" && <Button size="sm" variant="accent" onClick={async () => { const e = await acceptTask(w.id); notify(e, `${w.id} accepted`); }}>Accept</Button>}
             <LinkButton size="sm" variant="outline" href={`/technician/tasks/${w.id}`}>Details</LinkButton>
             {["Accepted", "In Progress", "On Hold"].includes(w.status) && <LinkButton size="sm" variant="outline" href={`/technician/maintenance/${w.id}`}>Maintenance update</LinkButton>}
           </TaskCard>

@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { AlertTriangle, CheckCircle2, ClipboardList, Inbox, Package, PlayCircle, TriangleAlert } from "lucide-react";
-import { Button, Card, EmptyState, Field, LinkButton, Options, PageHeader, ProgressBar, Select, Skeleton, StatCard, StatusBadge, toast } from "@/components/ui";
+import { Button, Card, EmptyState, Field, LinkButton, Options, PageHeader, ProgressBar, Select, Skeleton, StatCard, StatusBadge, toast, notify } from "@/components/ui";
 import TaskCard from "@/components/TaskCard";
 import { useStore } from "@/lib/store";
 import { useTechnician } from "@/lib/use-technician";
@@ -60,7 +60,7 @@ export default function TechnicianDashboard() {
           <div className="flex items-center justify-between"><h2 className="font-bold">Assigned work orders</h2><Link href="/technician/tasks" className="text-sm underline">All tasks</Link></div>
           {loading ? <Skeleton className="h-32 w-full" /> : open.length === 0 ? <EmptyState title="No open work orders" text="New assignments from your manager will appear here." /> : open.map((w) => (
             <TaskCard key={w.id} wo={w}>
-              {w.status === "Assigned" && <Button size="sm" variant="accent" onClick={async () => { const e = await acceptTask(w.id); toast(e ?? `${w.id} accepted`); }}>Accept</Button>}
+              {w.status === "Assigned" && <Button size="sm" variant="accent" onClick={async () => { const e = await acceptTask(w.id); notify(e, `${w.id} accepted`); }}>Accept</Button>}
               <LinkButton size="sm" variant="outline" href={`/technician/tasks/${w.id}`}>Open</LinkButton>
               {["In Progress", "On Hold", "Accepted"].includes(w.status) && <LinkButton size="sm" variant="outline" href={`/technician/maintenance/${w.id}`}>Update</LinkButton>}
             </TaskCard>

@@ -11,7 +11,7 @@ export const cn = clsx;
 /* ---------- Buttons ---------- */
 type Variant = "primary" | "accent" | "outline" | "ghost";
 const btn = (variant: Variant = "primary", size: "sm" | "md" = "md") =>
-  cn("inline-flex items-center justify-center gap-2 rounded-md font-medium transition disabled:cursor-not-allowed disabled:opacity-40",
+  cn("inline-flex items-center justify-center gap-2 rounded-md font-medium transition active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-40 disabled:active:scale-100",
     size === "sm" ? "px-2.5 py-1 text-xs" : "px-4 py-2 text-sm",
     { primary: "bg-ink text-paper hover:bg-ink/85", accent: "bg-accent text-ink hover:bg-accent/80", outline: "border border-ink/50 hover:bg-ink/10", ghost: "hover:bg-ink/10" }[variant]);
 
@@ -110,10 +110,17 @@ export function Modal({ open, onClose, title, children, wide }: { open: boolean;
     window.addEventListener("keydown", h);
     return () => window.removeEventListener("keydown", h);
   }, [open, onClose]);
+  // the page behind an open dialog does not scroll
+  useEffect(() => {
+    if (!open) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => { document.body.style.overflow = prev; };
+  }, [open]);
   if (!open) return null;
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-ink/60 p-4" onMouseDown={onClose}>
-      <div role="dialog" aria-modal="true" aria-label={title} onMouseDown={(e) => e.stopPropagation()} className={cn("my-8 w-full rounded-lg border border-ink bg-paper shadow-xl", wide ? "max-w-4xl" : "max-w-xl")}>
+    <div className="anim-fade fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-ink/60 p-4" onMouseDown={onClose}>
+      <div role="dialog" aria-modal="true" aria-label={title} onMouseDown={(e) => e.stopPropagation()} className={cn("anim-pop my-8 w-full rounded-lg border border-ink bg-paper shadow-xl", wide ? "max-w-4xl" : "max-w-xl")}>
         <div className="flex items-center justify-between border-b border-ink/25 px-5 py-3"><h2 className="text-lg font-bold">{title}</h2><button onClick={onClose} aria-label="Close" className="rounded p-1 hover:bg-ink/10"><X size={18} /></button></div>
         <div className="p-5">{children}</div>
       </div>
@@ -130,13 +137,20 @@ export function ConfirmDialog({ open, title, message, confirmLabel = "Confirm", 
 }
 
 /* ---------- Toasts ---------- */
-const useToast = create<{ items: { id: number; msg: string }[] }>(() => ({ items: [] }));
-export function toast(msg: string) {
+type ToastKind = "ok" | "error";
+const useToast = create<{ items: { id: number; msg: string; kind: ToastKind }[] }>(() => ({ items: [] }));
+/** Show a short message bottom-right. Errors get a warning sign and stay longer (they were shown with a ✓ before). */
+export function toast(msg: string, kind: ToastKind = "ok") {
   const id = Date.now() + Math.random();
-  useToast.setState((s) => ({ items: [...s.items, { id, msg }] }));
-  setTimeout(() => useToast.setState((s) => ({ items: s.items.filter((i) => i.id !== id) })), 3500);
+  useToast.setState((s) => ({ items: [...s.items, { id, msg, kind }] }));
+  setTimeout(() => useToast.setState((s) => ({ items: s.items.filter((i) => i.id !== id) })), kind === "error" ? 6000 : 3500);
 }
+/** For actions that return an error message or null: show the error, or the success text. */
+export const notify = (error: string | null | undefined, ok: string) => (error ? toast(error, "error") : toast(ok));
 export function Toaster() {
   const items = useToast((s) => s.items);
-  return <div aria-live="polite" className="fixed bottom-4 right-4 z-[60] flex flex-col gap-2">{items.map((t) => <div key={t.id} className="flex items-center gap-2 rounded-md border border-accent bg-ink px-4 py-2 text-sm text-paper shadow-lg"><span className="text-accent">✓</span>{t.msg}</div>)}</div>;
+  return <div aria-live="polite" className="fixed bottom-4 right-4 z-[60] flex flex-col gap-2">{items.map((t) => (
+    <div key={t.id} role={t.kind === "error" ? "alert" : undefined} className={cn("anim-toast flex max-w-sm items-center gap-2 rounded-md border px-4 py-2 text-sm shadow-lg", t.kind === "error" ? "border-accent bg-accent text-ink" : "border-accent bg-ink text-paper")}>
+      <span className={t.kind === "error" ? "font-bold" : "text-accent"}>{t.kind === "error" ? "⚠" : "✓"}</span>{t.msg}
+    </div>))}</div>;
 }

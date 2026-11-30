@@ -26,11 +26,18 @@ if not exist "frontend\node_modules" (
 )
 
 start "GenTwin backend - keep open" cmd /k ""%PYEXE%" -W ignore scripts\13_run_backend.py"
-start "GenTwin frontend - keep open" cmd /k "cd /d frontend && npm run dev"
+rem Production mode (build once, then serve): pages open in well under a second. "npm run dev" compiles each page
+rem the first time it is opened (several seconds) - use it only while changing the frontend code.
+start "GenTwin frontend - keep open" cmd /k "cd /d frontend && npm run build && npm run start"
 
 echo Starting the backend and the frontend...
-echo The first start builds the demo database (about 1 minute) and compiles the pages.
-timeout /t 15 /nobreak >nul
+echo The frontend is built first (about 30 seconds to 2 minutes); the first start also builds the demo database.
+set /a WAITED=0
+:wait_frontend
+timeout /t 5 /nobreak >nul
+set /a WAITED+=5
+curl -s -o nul http://localhost:3000/login >nul 2>nul
+if errorlevel 1 if %WAITED% lss 300 goto wait_frontend
 start "" http://localhost:3000
 echo.
 echo GenTwin is running:  http://localhost:3000

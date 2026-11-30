@@ -16,7 +16,7 @@ export default function SimulationPage() {
   const [busy, setBusy] = useState(false);
   const [form, setForm] = useState({ assetId: "GEN-06", fault: "Battery charging failure", days: 5, shape: "steady" as "steady" | "speeding", target: "Exhaust_Temp" });
 
-  const load = useCallback(() => { api.sim().then(setSim).catch((e) => toast(String(e.message ?? e))); }, []);
+  const load = useCallback(() => { api.sim().then(setSim).catch((e) => toast(String(e.message ?? e), "error")); }, []);
   useEffect(() => { load(); }, [load, serverNow]);
 
   async function advance(h: number) {
@@ -27,7 +27,7 @@ export default function SimulationPage() {
   }
   async function start() {
     const e = await startSimFault(form.assetId, form.fault, form.days, form.shape, form.fault === "Gauge drift" ? form.target : undefined);
-    if (e) return toast(e);
+    if (e) return toast(e, "error");
     toast(`${form.fault} started on ${form.assetId}. Advance the clock and watch the AI.`); load();
   }
   const twins = sim?.generators.filter((g) => g.source === "DIGITAL_TWIN") ?? [];

@@ -4,6 +4,16 @@ import { flexRender, getCoreRowModel, getFilteredRowModel, getPaginationRowModel
 import { ArrowDown, ArrowUp, Search } from "lucide-react";
 import { Button, EmptyState, Input, Skeleton } from "./ui";
 
+/**
+ * Render a cell by CALLING its function, not mounting it as a component (what flexRender does). The pages define
+ * their columns inline, so every render makes new cell functions; as components React would see a new type each
+ * time and rebuild every row's HTML on each live refresh (every 8 s): open dropdowns closed, hover and focus were
+ * lost. Called as plain functions, React only updates what really changed. (No cell uses React hooks.)
+ */
+function renderCell<C>(cell: unknown, ctx: C): ReactNode {
+  return typeof cell === "function" ? (cell as (c: C) => ReactNode)(ctx) : (cell as ReactNode);
+}
+
 export function DataTable<T>({ data, columns, searchPlaceholder = "Search…", pageSize = 8, toolbar, onRowClick, loading, emptyTitle = "Nothing to show" }: {
   data: T[]; columns: ColumnDef<T>[]; searchPlaceholder?: string; pageSize?: number; toolbar?: ReactNode;
   onRowClick?: (row: T) => void; loading?: boolean; emptyTitle?: string;
@@ -40,7 +50,7 @@ export function DataTable<T>({ data, columns, searchPlaceholder = "Search…", p
             {loading ? Array.from({ length: 4 }).map((_, i) => <tr key={i}><td colSpan={columns.length} className="p-2"><Skeleton className="h-6 w-full" /></td></tr>)
               : table.getRowModel().rows.map((r) => (
                 <tr key={r.id} onClick={() => onRowClick?.(r.original)} className={`border-t border-ink/15 odd:bg-ink/[0.03] ${onRowClick ? "cursor-pointer hover:bg-accent/20" : ""}`}>
-                  {r.getVisibleCells().map((c) => <td key={c.id} className="px-3 py-2 align-middle">{flexRender(c.column.columnDef.cell, c.getContext())}</td>)}
+                  {r.getVisibleCells().map((c) => <td key={c.id} className="px-3 py-2 align-middle">{renderCell(c.column.columnDef.cell, c.getContext())}</td>)}
                 </tr>))}
           </tbody>
         </table>

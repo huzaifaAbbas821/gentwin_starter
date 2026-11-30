@@ -66,7 +66,7 @@ type State = { user: User | null; token: string | null; serverNow: string | null
 export const useStore = create<State>()(
   persist(
     (set, get) => {
-      const apply = (s: ServerState) => { syncClock(s.serverNow); set({ ...pickData(s), serverNow: s.serverNow, loaded: true, backendError: null }); };
+      const apply = (s: ServerState) => { syncClock(s.serverNow); set({ ...pickData(s, get()), serverNow: s.serverNow, loaded: true, backendError: null }); };
       const signedOut = () => { setToken(null); set({ user: null, token: null, ...EMPTY, loaded: false }); };
 
       /** Send one action; returns {result} or {error}. A refused action shows its message as a toast unless quiet. */
@@ -74,13 +74,13 @@ export const useStore = create<State>()(
         try {
           const r = await api.action<ServerState, R>(name, args);
           apply(r.state);
-          if (r.error && !quiet) toast(r.error);
+          if (r.error && !quiet) toast(r.error, "error");
           return r.error ? { error: r.error } : { result: r.result };
         } catch (e) {
           const msg = e instanceof Error ? e.message : String(e);
           if (e instanceof ApiError && e.status === 401) signedOut();
           set({ backendError: msg });
-          if (!quiet) toast(msg);
+          if (!quiet) toast(msg, "error");
           return { error: msg };
         }
       }
@@ -129,7 +129,7 @@ export const useStore = create<State>()(
         markRead: (nid) => fire("markRead", [nid]),
         markAllRead: () => fire("markAllRead", []),
         simulateTechnician: (woId, action) => fire("simulateTechnician", [woId, action]),
-        resetDemo: async () => { try { await api.reset(); await get().refresh(); } catch (e) { toast(e instanceof Error ? e.message : String(e)); } },
+        resetDemo: async () => { try { await api.reset(); await get().refresh(); } catch (e) { toast(e instanceof Error ? e.message : String(e), "error"); } },
         advanceClock: async (h) => (await run<{ readings: number; newFaults: number; clock: string }>("advanceClock", [h])).result ?? null,
         startSimFault: (assetId, fault, days, shape, sensTarget) => err("startSimFault", [assetId, fault, days, shape, sensTarget ?? null]),
 
@@ -156,9 +156,23 @@ export const useStore = create<State>()(
   ),
 );
 
-function pickData(s: ServerState): Data {
+/**
+ * The lists of a new server state, keeping the OLD objects wherever nothing changed (structural sharing). The live
+ * refresh every 8 s usually brings identical data; without this every list would be new and every page would
+ * re-render. Unchanged items keep their identity, so only what really changed is redrawn.
+ */
+function pickData(s: ServerState, prev: Data): Data {
   const out = { ...EMPTY };
-  for (const k of Object.keys(EMPTY) as (keyof Data)[]) (out as Record<string, unknown>)[k] = s[k] ?? [];
+  for (const k of Object.keys(EMPTY) as (keyof Data)[]) {
+    const next = (s[k] ?? []) as { id?: string }[];
+    const old = prev[k] as { id?: string }[];
+    if (JSON.stringify(next) === JSON.stringify(old)) { (out as Record<string, unknown>)[k] = old; continue; }
+    const byId = new Map(old.map((x) => [x.id, x]));
+    (out as Record<string, unknown>)[k] = next.map((x) => {
+      const o = x.id === undefined ? undefined : byId.get(x.id);
+      return o && JSON.stringify(o) === JSON.stringify(x) ? o : x;
+    });
+  }
   return out;
 }
 

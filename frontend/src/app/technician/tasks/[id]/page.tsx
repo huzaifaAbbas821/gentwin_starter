@@ -3,7 +3,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { Check, MapPin, Package, PhoneCall, Wrench } from "lucide-react";
-import { Badge, Button, Card, EmptyState, Field, LinkButton, Modal, PageHeader, SeverityBadge, StatusBadge, Textarea, cn, toast , Skeleton } from "@/components/ui";
+import { Badge, Button, Card, EmptyState, Field, LinkButton, Modal, PageHeader, SeverityBadge, StatusBadge, Textarea, cn, toast, notify , Skeleton } from "@/components/ui";
 import MapClient from "@/components/MapClient";
 import { useStore } from "@/lib/store";
 import { useTechnician } from "@/lib/use-technician";
@@ -39,7 +39,7 @@ export default function TechnicianTaskDetail() {
   const closed = wo.status === "Completed" || wo.status === "Cancelled";
   const working = ["In Progress", "On Hold"].includes(wo.status);
 
-  async function doAccept() { const e = await acceptTask(wo!.id); toast(e ?? "Task accepted"); }
+  async function doAccept() { const e = await acceptTask(wo!.id); notify(e, "Task accepted"); }
   async function doStart() { const e = await startWork(wo!.id); if (e) return toast(e); toast("Work started – generator set to Under Maintenance"); router.push(`/technician/maintenance/${wo!.id}`); }
   async function doDecline() { const e = await declineTask(wo!.id, reason); if (e) return setErr(e); toast("Assignment declined – manager notified"); router.replace("/technician/tasks"); }
 
