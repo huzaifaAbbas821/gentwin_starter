@@ -79,7 +79,12 @@ class State:
         self.dirty = set()
 
     def public(self):
-        return {k: self.data[k] for k in KINDS}
+        out = {k: self.data[k] for k in KINDS}
+        # timelines newest first by their own time (records are not always added in time order, e.g. an AI health
+        # change is found when the demo clock moves, after later events); ties keep the order they were added in
+        out["diagnostics"] = sorted(out["diagnostics"], key=lambda d: d.get("timestamp") or "", reverse=True)
+        out["history"] = sorted(out["history"], key=lambda h: h.get("at") or "", reverse=True)
+        return out
 
 
 STATE = State()

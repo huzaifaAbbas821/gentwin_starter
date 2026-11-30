@@ -109,6 +109,21 @@ def generator_live_fields(con, st, doc):
 
 # ---------------------------------------------------------------- AI -> faults
 
+def health_since(con, gen, health):
+    """Time of the reading from which the AI's steady health (the least severe of the last ALARM_RUN readings, as in
+    ai.status) has been `health` without a break. The AI only runs when the demo clock moves, often days at a time,
+    so the record of a health change must carry this reading time, not the time of the latest reading."""
+    rows = con.execute("SELECT ts, health FROM predictions WHERE generator_id = ? AND ts > ? ORDER BY ts",
+                       (gen["id"], gen["baseline_from"] or "0000")).fetchall()
+    sev = [SEVERITY[r["health"]] for r in rows]
+    since = None
+    for i in range(len(rows) - 1, ai.ALARM_RUN - 2, -1):
+        if min(sev[max(0, i - ai.ALARM_RUN + 1):i + 1]) != SEVERITY[health]:
+            break
+        since = rows[i]["ts"]
+    return since
+
+
 def sync_ai(con, st):
     """Turn new or changed alerts into faults, and AI health changes into diagnostic records."""
     now = now_iso(con)
@@ -123,6 +138,7 @@ def sync_ai(con, st):
         key = f"health:{gen['code']}"
         if not s["learning"] and s["last_ts"] and meta.get(key, {}).get("value") != s["health"]:
             dx = diagnostic_record(con, st, gen, f"AI health changed to {s['health']}")
+            dx["timestamp"] = iso(health_since(con, gen, s["health"]) or s["last_ts"])
             st["diagnostics"].insert(0, dx)
             st.touch("diagnostics")
             st["history"].insert(0, _hist(dx["timestamp"], "Diagnostic", gen["code"], f"AI: {dx['predictedClass']}",

@@ -695,6 +695,16 @@ The same flow was run in the browser with both roles. TypeScript clean; ESLint 0
 Fixed in the team-mate's code: the technician bell showed the manager's notifications; technicians over 1,000 km away
 were recommended for a site (now not eligible); a menu effect flagged by the linter.
 
+**QA pass (30 Nov 2026, gstack /qa-only, report `.gstack/qa-reports/`).** 8 of 8 checks passed (login, all 17 manager
+and 8 technician pages without console errors, map after navigation, form validation, technician blocked from manager
+pages and actions, 375 px phone width). Two medium issues fixed: (1) diagnostics and history are now sent newest first
+(`backend/store.py`); (2) an "AI health changed" record now carries the time of the reading from which the AI's steady
+health held (`health_since` in `backend/mlbridge.py`), not the time of the latest reading. On a copy of the demo
+database the GEN-03 High record moves from 15 Jul 00:00 to 13 Jul 00:00 (its alarm time) and GEN-04 from 15 Jul 00:00
+to 12 Jul 22:00 (alarm 12 Jul 23:00). Records made before the fix keep their old time until the demo is reset.
+Four low issues remain open (sidebar hides Reports/Settings at 720 px height; GEN-05 "Last diagnostic" empty after
+repair; "Record" column says Running instead of Active; forgot-password and notification settings are placeholders).
+
 ## Next
 
 Retrain with technician labels; give the twin a sea-water / engine-room temperature input; thesis write-up and defense demo script.
