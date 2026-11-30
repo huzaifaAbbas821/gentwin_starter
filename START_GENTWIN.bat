@@ -1,7 +1,7 @@
 @echo off
 rem GenTwin: start the whole platform (backend API + web frontend) and open it in the browser.
 rem Double-click this file. Two windows open (backend, frontend): keep them open; close them to stop.
-rem   Backend  : Flask API + XGBoost model + digital twin      http://127.0.0.1:8000
+rem   Backend  : Flask API + XGBoost model + digital twin      http://127.0.0.1:8010
 rem   Frontend : Next.js web app (manager and technician)       http://localhost:3000
 rem Logins: manager@gentwin.pk / manager123 ; technicians e.g. imran@gentwin.pk / tech123
 setlocal

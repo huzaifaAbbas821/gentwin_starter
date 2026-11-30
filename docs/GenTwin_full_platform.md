@@ -43,7 +43,7 @@ healthy.
         ▼
  Next.js frontend  (frontend/)  ── /api/* is forwarded (next.config.ts rewrites) ──┐
                                                                                      ▼
-                                              Flask backend API  (backend/app.py, port 8000)
+                                              Flask backend API  (backend/app.py, port 8010)
                                                ├─ workflow.py   business rules of every action
                                                ├─ mlbridge.py   AI results → faults, diagnostics, charts
                                                ├─ store.py      SQLite: data/platform/backend.db

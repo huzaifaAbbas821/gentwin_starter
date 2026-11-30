@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 /** The GenTwin backend (Flask, backend/app.py). Change with BACKEND_URL=... if it runs elsewhere. */
-const BACKEND_URL = process.env.BACKEND_URL ?? "http://127.0.0.1:8000";
+const BACKEND_URL = process.env.BACKEND_URL ?? "http://127.0.0.1:8010";
 
 const nextConfig: NextConfig = {
   /* config options here */

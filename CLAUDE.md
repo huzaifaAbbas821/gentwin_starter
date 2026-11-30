@@ -68,7 +68,7 @@ RUN_MODEL_COMPARISON.bat                 # 8-model comparison (09b via 09c runne
 python scripts\10_apply_to_arc.py        # AI on the real logbook
 python scripts\11_setup_platform.py      # demo DB
 python scripts\12_run_platform.py        # old platform http://127.0.0.1:5000  manager/manager123, ali/tech123
-START_GENTWIN.bat                        # NEW full platform: backend :8000 + frontend :3000 (needs Node.js)
+START_GENTWIN.bat                        # NEW full platform: backend :8010 + frontend :3000 (needs Node.js)
                                          # manager@gentwin.pk/manager123, imran@gentwin.pk/tech123; see docs/GenTwin_full_platform.md
 ```
 

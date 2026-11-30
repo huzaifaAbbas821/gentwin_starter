@@ -1,7 +1,7 @@
 # GenTwin frontend (Next.js 16)
 
 Manager and technician web app of the GenTwin platform. It is connected to the GenTwin backend
-(`../backend`, Flask on port 8000): every page reads and changes data through `/api`, which `next.config.ts`
+(`../backend`, Flask on port 8010): every page reads and changes data through `/api`, which `next.config.ts`
 forwards to the backend. The AI (digital twin + XGBoost) runs in the backend.
 
 **Start everything:** double-click `START_GENTWIN.bat` in the project folder, or in two windows:

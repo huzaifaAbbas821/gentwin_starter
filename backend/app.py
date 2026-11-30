@@ -1,6 +1,6 @@
 """GenTwin backend: the REST API behind the Next.js frontend (frontend/).
 
-Start:  python scripts/13_run_backend.py      (http://127.0.0.1:8000; the frontend proxies /api to it)
+Start:  python scripts/13_run_backend.py      (http://127.0.0.1:8010; the frontend proxies /api to it)
 
 Endpoints (JSON; all except /api/login and /api/health need "Authorization: Bearer <token>")
   POST /api/login                {email, password} -> {token, user}
